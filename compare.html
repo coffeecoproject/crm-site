@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>方案对比｜【公司名称】</title>
+<meta name="description" content="在线表格、成品软件（如通用 CRM、进销存）与定制 CRM 对比：适用情况、业务流程、数据核算、费用测算和升级维护，供企业选择 CRM 或企业数据中台建设方案时参考。">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F2F4F7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111318'/%3E%3Cpath d='M5 5h13v10H5z' fill='%232A55F0'/%3E%3Cpath d='M18 5h9v10h-9z' fill='%23B9D2FF'/%3E%3Cpath d='M5 15h8v12H5z' fill='%23FFD23D'/%3E%3Cpath d='M13 15h14v12H13z' fill='%23FF5B2E'/%3E%3C/svg%3E">
+<script>document.documentElement.className='js'</script>
+<style>
+/* ---------- 底子：和首页同一套 ---------- */
+/* 间距只用三个数：--m 左右边距，--sec 每段上下留白，--gap 标题、图、说明之间 */
+:root{color-scheme:light;color-scheme:only light;--bg:#F2F4F7;--fg:#111318;--fg2:#434A57;--line:#C6CDD7;--m:20px;--sec:48px;--gap:24px;--nav:56px;--tabs:52px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg);scroll-padding-top:calc(var(--nav) + var(--tabs))}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font:400 17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","HarmonyOS Sans SC","MiSans","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+h1,h2,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2{font-weight:600;white-space:nowrap}
+h1{font-size:clamp(35px,12vw,60px);line-height:1.16;letter-spacing:-.035em}
+h2{font-size:clamp(26px,8.3vw,40px);line-height:1.2;letter-spacing:-.025em}
+b{font-weight:600}
+a{color:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #2A55F0;outline-offset:3px;border-radius:8px}
+.nb{white-space:nowrap}
+
+/* 三种方案三种颜色，全页一致；段落标签和切换用黑色，不和方案抢颜色 */
+.p1{--p:#62CE93;--pt:#111318}
+.p2{--p:#FF8A2B;--pt:#111318}
+.p3{--p:#2F62F6;--pt:#fff}
+.dep,.tabs{--c:#111318;--t:#fff}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- 顶栏 ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:9;height:var(--nav);padding:0 var(--m);display:flex;align-items:center;gap:8px;background:var(--bg)}
+.logo{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:16px;text-decoration:none;margin-right:auto;white-space:nowrap}
+.logo svg{width:26px;height:26px;flex:none}
+.links{display:none}
+/* 手机上的菜单：不用脚本也能展开 */
+.menu summary{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;border-radius:12px;list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.menu nav{position:fixed;top:var(--nav);left:0;right:0;display:grid;padding:0 var(--m) 10px;background:var(--bg);border-bottom:3px solid var(--fg)}
+.menu nav a{display:flex;align-items:center;min-height:50px;border-top:1px solid var(--line);font-size:18px;font-weight:600;text-decoration:none}
+.menu nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:14px;background:var(--fg);color:var(--bg);font-weight:600;font-size:17px;text-decoration:none;white-space:nowrap;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.s{min-height:44px;padding:0 16px;font-size:15px;border-radius:12px}
+
+/* ---------- 开头：一张总表，先给答案 ---------- */
+main{padding-top:var(--nav)}
+.hero{display:grid;gap:var(--gap);padding:24px var(--m) max(0px,calc(var(--sec) - var(--tabs)))}
+.hero p{margin-top:14px;font-size:18px;color:var(--fg2)}
+.map{border:4px solid #111318;border-radius:18px;background:#111318;overflow:hidden;font-weight:600}
+.map>*{display:grid;grid-template-columns:minmax(46px,15%) repeat(3,minmax(0,1fr));min-height:50px;border-top:2px solid #111318;color:inherit;text-decoration:none;white-space:nowrap}
+.map .mh{max-width:none;margin:0;border:0;color:inherit;font-size:17px}
+.map>*>*{display:grid;place-items:center;background:var(--p);color:var(--pt)}
+.map a{font-size:16px}
+.map a>b{color:#fff}
+.map a .p1{background:#E2F5EA;color:#111318}
+.map a .p2{background:#FFEAD8;color:#111318}
+.map .mh b{border-bottom:3px solid #111318}
+.map .mo{position:relative;grid-template-columns:minmax(46px,15%) 1fr}
+.mo span{justify-items:start;padding:0 40px 0 14px;background:#fff;color:#111318}
+.mo svg{position:absolute;right:13px;top:calc(50% - 10px);width:20px;height:20px;background:none!important;color:#111318;transition:transform .2s}
+.map a:focus-visible{outline-offset:-5px;outline-color:#fff;box-shadow:inset 0 0 0 9px #111318}
+
+/* ---------- 切换：一直留在顶上 ---------- */
+.tabs{position:sticky;top:var(--nav);z-index:8;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs ul{display:flex;justify-content:space-between;max-width:520px;padding:0 calc(var(--m) - 10px)}
+.js .tabs{transition:opacity .2s}
+.js .tabs:not(.show){opacity:0;visibility:hidden}
+.tabs a{display:grid;place-items:center;height:var(--tabs);font-size:15px;font-weight:600;text-decoration:none}
+.tabs span{padding:3px 7px;white-space:nowrap;border:2px solid transparent;border-radius:99px;transition:background-color .2s,color .2s}
+.tabs a[aria-current]{color:var(--t)}
+.tabs a[aria-current] span{background:var(--c);border-color:#111318}
+
+/* ---------- 每一段 ---------- */
+.dep{padding:var(--sec) var(--m)}
+.tag{display:inline-block;margin-bottom:12px;padding:2px 13px;border:2px solid #111318;border-radius:99px;background:var(--c);color:var(--t);font-weight:600;font-size:16px}
+/* 隔一屏用栏目的颜色铺满 */
+#fit{--bd:#FFD23D}#data{--bd:#B9D2FF}#keep{--bd:#FFA9C4}
+.band{background:var(--bd)}
+.band .tag{background:#fff;color:#111318}
+.band .rows p,.band .rows b span{color:inherit}
+.band .rows li+li::before{border-color:rgba(17,19,24,.28)}
+#faq .tag{background:#fff;color:#111318}
+.pic{margin-top:var(--gap);container-type:inline-size}
+.rows{margin:calc(var(--gap) - 8px) 0 -12px}
+.rows li{position:relative;display:grid;grid-template-columns:18px 1fr;gap:2px 11px;padding:12px;margin:0 -12px;border-radius:12px;transition:background-color .2s}
+.rows li+li::before{content:"";position:absolute;inset:0 12px auto;border-top:1px solid var(--line)}
+.rows b span{font-weight:400;color:var(--fg2)}
+.rows p{grid-column:2;color:var(--fg2)}
+.hd p{margin-top:12px}
+.rows p,.hero p,.hd p,.end p,.faq p,.faq summary,.ct td,.res,.note{word-break:keep-all;overflow-wrap:anywhere}
+.rows li.on{background:#fff}
+.rows li.on::before,.rows li.on+li::before{opacity:0}
+.n{width:18px;height:18px;margin-top:.3em;border:2px solid #111318;border-radius:5px;background:var(--p)}
+
+/* ---------- 示意图：一种方案一行，左边是方案，右边是做法 ---------- */
+.scr{padding:5px;border-radius:18px;background:#111318;font-size:14px;font-size:clamp(14px,2.45cqi,18px);line-height:1.4;font-weight:600;--d0:.45s}
+.scr[data-on]{--d0:.05s}
+.scr p{margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;height:2.7em;padding:0 1em;color:#fff}
+.bd{display:grid;gap:5px;color:#111318}
+.pl{display:grid;grid-template-columns:3.3em minmax(0,1fr);border-radius:10px;background:#fff;overflow:hidden;transition:opacity .25s}
+.pl>em{display:grid;place-items:center;align-content:center;background:var(--p);color:var(--pt);font-style:normal;line-height:1.35;text-align:center}
+.pl>div{display:grid;align-content:center;gap:.6em;min-height:6.4em;padding:.9em 1em}
+.pl b{font-weight:600}
+.nt{color:#434A57}
+.ic{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.hot{background:#FFD23D!important}
+.scr .bs{padding:.3em .7em;border-radius:7px;background:#2F62F6;color:#fff;text-align:center}
+.chs{display:flex;flex-wrap:wrap;gap:.3em}
+.chs span{padding:0 .42em;border-radius:5px;background:#E6EAF0;white-space:nowrap}
+/* 流程：虚线要自己设置，灰底是标准步骤，黄色是企业自己的条件 */
+.st,.shs,.eq{display:flex;align-items:center;white-space:nowrap}
+.st span,.eq span{padding:.28em .4em;border:2px solid #111318;border-radius:7px;background:#fff}
+.st s,.shs s{flex:1;min-width:.35em;border-top:2px solid #111318}
+.ds span{border-style:dashed;border-color:#7C8592}
+.ds s,.shs s{border-top-style:dashed;border-top-color:#7C8592}
+.std span{background:#E6EAF0}
+.lk{display:flex;align-items:center;gap:.35em;white-space:nowrap;color:#111318}
+/* 数据：几张表、两套软件、一套数据 */
+.sh{width:3.4em;height:3.2em;border:2px solid #111318;border-radius:7px;text-align:center;line-height:1.5em;background:
+  linear-gradient(#111318 0 0) 0 1.5em/100% 2px no-repeat,
+  linear-gradient(#C6CDD7 0 0) 0 2.2em/100% 1px no-repeat,
+  linear-gradient(#C6CDD7 0 0) 50% 100%/1px 1.4em no-repeat,#fff}
+.pl>.two{grid-template-columns:repeat(3,auto);align-content:stretch;gap:.5em}
+.two p{display:grid;align-content:start;gap:.35em;padding:.4em .55em .55em;border:2px solid #111318;border-radius:8px;white-space:nowrap}
+.eq i{flex:1;font-style:normal;text-align:center}
+/* 升级：三年下来各自的变化 */
+.yrs{display:grid;grid-template-columns:3.3em repeat(3,minmax(0,1fr));gap:.4em;padding:0 1em .3em 0;color:#fff;text-align:center}
+.yrs i{margin-right:.4em}
+.pl>.y3{grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:.5em .4em}
+.y3 p{display:grid;justify-items:center;gap:.3em;white-space:nowrap}
+.y3 .nt{grid-column:1/-1}
+.sq{display:grid;grid-template-columns:repeat(3,1em);gap:.2em}
+.sq s{height:1em;border:2px solid #111318;border-radius:4px;background:var(--p)}
+.sq .nw{background:#FFD23D}
+.y3 .ud{width:fit-content;justify-self:center;grid-auto-flow:column;align-items:center;gap:.15em;padding:.2em .4em;border:2px solid #111318;border-radius:7px;background:#E6EAF0}
+.ud .ic{width:1em;height:1em}
+
+/* ---------- 费用测算 ---------- */
+.cell{padding:.9em 1em;border-radius:10px;background:#fff}
+.set{display:grid;gap:.95em}
+.ctl{display:grid;grid-template-columns:1fr auto;align-items:baseline}
+.ctl output{font-size:1.5em;line-height:1.1}
+.ctl input{grid-column:1/-1;width:100%;height:44px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
+.ctl input::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(#111318 0 0) 0/var(--at,12.8%) 100% no-repeat #D5DAE2}
+.ctl input::-moz-range-track{height:6px;border-radius:9px;background:linear-gradient(#111318 0 0) 0/var(--at,12.8%) 100% no-repeat #D5DAE2}
+.ctl input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border:3px solid #fff;border-radius:50%;background:#111318;box-shadow:0 0 0 2px #111318}
+.ctl input::-moz-range-thumb{width:22px;height:22px;border:3px solid #fff;border-radius:50%;background:#111318;box-shadow:0 0 0 2px #111318}
+fieldset{min-width:0;margin:0;padding:0;border:0}
+legend{padding:0;margin-bottom:.4em}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid #111318;border-radius:10px;overflow:hidden}
+.seg label{position:relative;display:grid;white-space:nowrap;cursor:pointer}
+.seg label+label{border-left:2px solid #111318}
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:44px;transition:background-color .15s,color .15s}
+.seg input:checked+span{background:#111318;color:#fff}
+.seg input:focus-visible+span{outline:3px solid #2A55F0;outline-offset:-6px;border-radius:8px}
+.scr .by{margin-top:.5em;font-weight:400;color:#434A57}
+.cht{display:grid;gap:.85em}
+.lg{display:flex;flex-wrap:wrap;align-items:center;gap:.1em 1em}
+.lg b{width:100%;font-weight:600}
+.lg span{display:flex;align-items:center;gap:.4em}
+.lg span::before{content:"";width:.85em;height:.85em;border-radius:3px;background:var(--p)}
+.yr{display:grid;grid-template-columns:4em minmax(0,1fr);align-items:center;gap:2px 0}
+.yr b{grid-row:span 2;font-weight:600;white-space:nowrap}
+.yr p{display:flex;align-items:center;gap:.5em;border-left:2px solid #C6CDD7}
+.yr i{height:1.05em;width:calc((100% - 3.2em)*var(--v));min-width:3px;border-radius:0 4px 4px 0;background:var(--p);transition:width .35s cubic-bezier(.3,0,.2,1)}
+.yr em{font-style:normal;line-height:1.25;font-variant-numeric:tabular-nums}
+.scr .res{background:var(--p,#FFD23D);color:var(--pt,#111318);font-size:1.12em;transition:background-color .2s}
+.res small{display:block;font-size:max(13px,.86em);font-weight:400}
+.note{font-weight:400;color:#434A57;line-height:1.6}
+.js .nj,html:not(.js) .set{display:none}
+
+/* ---------- 适用情况：选三项，给出适合的方案 ---------- */
+html:not(.js) #fit .pic{display:none}
+.pick legend i{font-style:normal;font-weight:400}
+.opt{display:grid;border:2px solid #111318;border-radius:10px;overflow:hidden}
+.opt label{position:relative;display:grid;cursor:pointer}
+.opt label+label{border-top:2px solid #111318}
+.opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opt span{display:grid;align-items:center;min-height:44px;padding:0 2.6em 0 .9em;transition:background-color .15s,color .15s}
+.opt span::after{content:"";position:absolute;right:.9em;top:calc(50% - .6em);width:1.2em;height:1.2em;border:2px solid #111318;border-radius:5px;background:#fff}
+.opt input:checked+span{background:#111318;color:#fff}
+.opt label+label input:checked+span{box-shadow:inset 0 1px #7A8291}
+.opt input:checked+span::before{content:"";position:absolute;z-index:1;right:1.33em;top:calc(50% - .42em);width:.36em;height:.68em;border:solid #111318;border-width:0 2.4px 2.4px 0;transform:rotate(45deg)}
+.opt input:focus-visible+span{outline:3px solid #2A55F0;outline-offset:-6px;border-radius:8px}
+/* 手机上结果留在屏幕底边，一边选一边看 */
+.pick .bd{display:flex;flex-direction:column}
+.out{position:sticky;bottom:8px;z-index:3;background:var(--p,#E6EAF0);color:var(--pt,#111318);box-shadow:0 0 0 5px #111318;transition:background-color .2s}
+.ans{display:flex;justify-content:space-between;align-items:baseline;gap:.6em;white-space:nowrap}
+.ans b{font-weight:600;font-size:1.6em;line-height:1.3}
+.why,.keep p{font-weight:400;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.keep b{display:block;margin-bottom:.2em}
+.keep p{color:#434A57}
+.pick[data-empty] .ans b{display:none}
+
+/* 指到哪一种方案，图上就亮哪一行 */
+.scr[data-on="1"] [data-r]:not([data-r="1"]),.scr[data-on="2"] [data-r]:not([data-r="2"]),.scr[data-on="3"] [data-r]:not([data-r="3"]){opacity:.45}
+
+/* ---------- 其他差异：手机上一项一组，电脑上是一张表 ---------- */
+.ct{margin-top:var(--gap)}
+.ct table,.ct tbody,.ct tr,.ct th,.ct td{display:block}
+.ct thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ct tbody tr{padding:12px 0 13px;border-top:1px solid var(--line)}
+.ct tbody tr:last-child{border-bottom:1px solid var(--line)}
+.ct th{font-weight:600;text-align:left}
+.ct tbody th{margin-bottom:3px;font-size:18px}
+.ct td{display:grid;grid-template-columns:6.7em minmax(0,1fr);color:var(--fg2);line-height:1.6}
+.ct td::before{content:attr(data-p);padding-left:22px;color:var(--fg);white-space:nowrap;background:linear-gradient(var(--p) 0 0) 0 .4em/13px 13px no-repeat}
+
+/* ---------- 常见问题 ---------- */
+.faq{margin-top:var(--gap)}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:58px;padding:8px 0;font-weight:600;font-size:18px;line-height:1.4;list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:11px;height:11px;margin:-6px 5px 0 0;border:solid #111318;border-width:0 2.6px 2.6px 0;transform:rotate(45deg);transition:transform .2s}
+.faq [open] summary::after{transform:translateY(5px) rotate(225deg)}
+.faq p{padding:0 34px 18px 0;color:var(--fg2)}
+
+/* ---------- 动效：总表一行行落下；图出现时一行行落好；指到哪一行，那一行再演一遍 ---------- */
+@keyframes land{from{opacity:0;transform:translateY(22px)}}
+@keyframes drop{from{opacity:0;transform:translateY(-26px)}}
+@keyframes show{from{opacity:0}}
+@keyframes grow{from{transform:scaleX(0)}}
+.map>*{animation:drop .45s cubic-bezier(.2,.8,.2,1) both}
+.map>:nth-child(2){animation-delay:.06s}.map>:nth-child(3){animation-delay:.12s}.map>:nth-child(4){animation-delay:.18s}.map>:nth-child(5){animation-delay:.24s}.map>:nth-child(6){animation-delay:.3s}.map>:nth-child(7){animation-delay:.36s}
+.js .pic:not(.seen) [data-r]{opacity:0}
+.seen [data-r]{animation:land .5s cubic-bezier(.2,.8,.2,1) both}
+.seen [data-r="2"]{animation-delay:.1s}.seen [data-r="3"]{animation-delay:.2s}
+.run .a1{animation:show .25s var(--d0) both}.run .a2{animation:show .25s calc(var(--d0) + .22s) both}.run .a3{animation:show .25s calc(var(--d0) + .44s) both}
+.seen .yr i{transform-origin:left;animation:grow .5s .1s cubic-bezier(.3,0,.2,1) both}
+
+/* ---------- 结尾 ---------- */
+.end{padding:var(--sec) var(--m);background:#FFD23D}
+.end p{margin-top:14px;color:#3B3524}
+.plan{margin-top:calc(var(--gap) + 8px);padding:0 8px 8px;border-radius:18px;background:#111318;color:#fff;font-weight:600;font-size:15px}
+.plan ul{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.plan li{min-height:76px;padding:10px 12px;border:2px dashed var(--c);border-radius:10px}
+.cp{display:grid;place-items:center;width:100%;min-height:48px;margin:8px 0 0;padding:0 12px;border:0;border-radius:10px;background:#fff;color:#111318;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html:not(.js) .cp{display:none}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:20px}
+.go a:not(.btn){display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px}
+footer{display:flex;flex-wrap:wrap;gap:4px 20px;padding:20px var(--m) calc(20px + env(safe-area-inset-bottom));font-size:14px;line-height:24px;color:var(--fg2)}
+footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
+.sprite{position:absolute;width:0;height:0}
+
+@media (max-width:359px){.pl>.two{gap:.35em}.two p{align-content:space-between;padding:.4em .45em .55em}.two b{white-space:normal;word-break:keep-all}.st span{padding:.28em .15em}}
+@media (max-width:350px){.rows p,.ct td{font-size:16px}.map .mh{font-size:15px}.map a{font-size:15px}.mo span{padding-right:34px;font-size:14px}.faq summary{font-size:16px}.faq p{padding-right:0}}
+@media (min-width:640px) and (max-width:959px) and (min-height:521px){
+  :root{--m:max(40px,calc((100vw - 760px)/2));--sec:68px;--gap:32px}
+  .hero{padding-top:36px}
+  .tag{margin-bottom:14px}
+  .hero p,.hd p,.end p{margin-top:16px}
+}
+/* ---------- 电脑：左边文字，右边图 ---------- */
+@media (min-width:960px),(min-width:640px) and (max-height:520px){
+  :root{--nav:72px;--tabs:56px;--m:clamp(28px,5.5vw,112px);--sec:clamp(60px,10.5vh,112px)}
+  body{font-size:clamp(16px,1.25vw,20px)}
+  h1{font-size:clamp(44px,min(5.6vw,11vh),104px)}
+  h2{font-size:clamp(32px,min(3.3vw,7vh),60px)}
+  .links a{display:flex;align-items:center;min-height:44px;padding:0 11px;text-decoration:none;white-space:nowrap}
+  .links a:hover{text-decoration:underline;text-underline-offset:6px}
+  .links a[aria-current]{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+  .hero,.dep{grid-template-columns:minmax(0,41fr) minmax(0,55fr);column-gap:4vw}
+  .hero{align-items:center;min-height:calc(100vh - var(--nav) - var(--tabs));min-height:calc(100svh - var(--nav) - var(--tabs));padding-top:8px;padding-bottom:36px}
+  .hero p{margin-top:24px;font-size:clamp(17px,1.45vw,23px);max-width:21em}
+  .map{border-width:5px;border-radius:22px}
+  .map>*{min-height:clamp(54px,9.2vh,96px);border-top-width:3px}
+  .map .mh{font-size:clamp(18px,1.6vw,28px)}
+  .map a{font-size:clamp(17px,1.4vw,25px)}
+  .mo span{padding:0 60px 0 20px}
+  .mo svg{right:20px;top:calc(50% - 13px);width:26px;height:26px}
+  .tabs ul{justify-content:flex-start;gap:4px;max-width:none;padding:0 calc(var(--m) - 14px)}
+  .tabs a{font-size:17px;padding:0 3px}
+  .tabs span{padding:3px 14px}
+  .dep{display:grid;grid-template-rows:1fr auto auto 1fr}
+  .hd{grid-area:2/1}
+  .hd p{margin-top:20px;font-size:clamp(17px,1.45vw,23px)}
+  .rows{grid-area:3/1;margin:26px 0 -13px}
+  .pic{grid-area:1/2/5/3;margin:0;align-self:center}
+  #fit{grid-template-rows:0 auto auto 1fr}
+  #fit .pic{align-self:start}
+  .rows li{grid-template-columns:20px 1fr;padding:13px 16px;margin:0 -16px;gap:3px 14px;cursor:default}
+  .rows li+li::before{inset:0 16px auto}
+  .n{width:20px;height:20px}
+  .scr{border-radius:22px;padding:7px}
+  .bd{gap:7px}
+  .pl{grid-template-columns:5.2em minmax(0,1fr)}
+  .pl>div{min-height:7.6em;padding:1.1em 1.5em}
+  .yrs{grid-template-columns:5.2em repeat(3,minmax(0,1fr));padding:0 1.5em .3em 0}
+  .yrs i{margin-right:1.1em}
+  .cell{padding:1.1em 1.2em}
+  .pick .bd{gap:7px}
+  .out{position:static;box-shadow:none}
+  .keep p{min-height:3.1em}
+  /* 测算的条件和图左右放，调条件时能同时看到图 */
+  .calc .bd{grid-template-columns:1fr 1fr}
+  .calc .res,.calc .note{grid-column:1/-1}
+  .cht{align-content:space-between}
+  .st span,.eq span{padding:.35em .9em}
+  .sh{width:4.4em}
+  .sq{grid-template-columns:repeat(6,1.1em)}
+  .sq s{height:1.1em}
+  /* 三种方案并排看的大表，通栏放 */
+  .oth{grid-template-columns:minmax(0,1fr)}
+  .oth h2 br{display:none}
+  .ct{grid-area:3/1;margin-top:clamp(18px,3.4vh,36px);border:5px solid #111318;border-radius:22px;background:#111318;overflow:hidden}
+  .ct table{display:table;width:100%;table-layout:fixed;border-spacing:0}
+  .ct thead{display:table-header-group;position:static;width:auto;height:auto;clip-path:none}
+  .ct tbody{display:table-row-group}
+  .ct tr{display:table-row}
+  .ct th,.ct td{display:table-cell;padding:clamp(9px,1.75vh,20px) clamp(12px,1.7vw,32px);vertical-align:middle}
+  .ct thead td{width:14%;background:#111318}
+  .ct thead th{background:var(--p);color:var(--pt);font-size:clamp(16px,1.45vw,24px)}
+  .ct tbody th{margin:0;background:#111318;color:#fff;font-size:clamp(15px,1.25vw,20px);white-space:nowrap}
+  .ct td{font-size:clamp(15px,1.25vw,20px);line-height:1.45;color:#111318}
+  .ct td::before{content:none}
+  .ct tbody td{border-top:2px solid #111318;background:#fff}
+  .ct tbody th{border-top:2px solid #3A404B}
+  #faq{grid-template-rows:none;align-items:start}
+  #faq .hd,.faq{grid-area:auto;margin:0}
+  .faq summary{min-height:66px;font-size:clamp(18px,1.4vw,23px)}
+  .end{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,55fr);column-gap:4vw;align-items:center}
+  .plan{margin:0;padding:0 10px 10px;border-radius:22px;font-size:clamp(17px,1.3vw,22px)}
+  .plan ul{gap:10px}
+  .plan li{min-height:clamp(110px,17vh,170px);padding:16px 20px}
+  .end p{margin-top:20px;font-size:clamp(17px,1.45vw,23px)}
+  .go{margin-top:30px}
+}
+@media (min-width:960px){.nav{gap:28px}.links{display:flex;gap:2px;font-size:15px}.menu{display:none}}
+@media (max-height:520px){.menu nav{position:absolute;grid-template-columns:1fr 1fr;column-gap:28px}}
+@media (max-height:520px){
+  :root{--tabs:48px;--sec:40px}
+  html{scroll-padding-top:var(--tabs)}
+  .nav{position:absolute}
+  .tabs{top:0}
+  .hero{min-height:0}
+}
+@media (min-width:640px) and (max-width:959px) and (max-height:520px){
+  :root{--nav:56px;--m:28px;--sec:28px}
+  h1{font-size:34px}
+  h2{font-size:26px}
+  .hero{padding-bottom:20px}
+  .hero p{margin-top:14px}
+  .map>*{min-height:44px}
+  .map .mh{font-size:16px}
+  .map a{font-size:15px}
+  .mo svg{right:12px;top:calc(50% - 10px);width:20px;height:20px}
+  .mo span{padding:0 38px 0 12px}
+  .tabs a{font-size:15px}
+  .dep{grid-template-rows:0 auto auto 1fr}
+  .pic{align-self:start}
+  #cost{display:block}
+  #cost h2 br{display:none}
+  #cost .pic{margin-top:14px}
+  .calc{font-size:14px}
+  .ct th,.ct td{padding:9px 10px}
+  .ct td{font-size:14px}
+  .rows{margin:12px 0 -9px}
+  .rows li{padding:9px 12px;margin:0 -12px;gap:0 10px}
+  .pl{grid-template-columns:3.6em minmax(0,1fr)}
+  .yrs{grid-template-columns:3.6em repeat(3,minmax(0,1fr))}
+  .sq{grid-template-columns:repeat(3,1em)}
+  .plan li{min-height:84px;padding:10px 14px}
+}
+@media (hover:hover){.btn:hover{transform:translateY(-1px)}.map a:hover>b{text-decoration:underline;text-underline-offset:5px}.mo:hover svg{transform:translateY(4px)}.faq summary:hover{text-decoration:underline;text-underline-offset:6px}.seg input:hover:not(:checked)+span,.opt input:hover:not(:checked)+span{background:#E6EAF0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.js .pic:not(.seen) [data-r]{opacity:1}}
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-dn" viewBox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-man" viewBox="0 0 24 24"><circle cx="12" cy="7.500" r="4.500"/><path d="M3.500 22c0-5.200 3.700-8 8.500-8s8.500 2.800 8.500 8z"/></symbol>
+</svg>
+
+<header class="nav">
+  <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#111318"/><path d="M5 5h13v10H5z" fill="#2A55F0"/><path d="M18 5h9v10h-9z" fill="#B9D2FF"/><path d="M5 15h8v12H5z" fill="#FFD23D"/><path d="M13 15h14v12H13z" fill="#FF5B2E"/></svg>【公司名称】</a>
+  <nav class="links" aria-label="网站导航"><a href="departments.html">系统功能</a><a href="process.html">服务流程</a><a href="pricing.html">报价说明</a><a href="compare.html" aria-current="page">方案对比</a><a href="ai.html">AI 应用</a><a href="cases.html">客户案例</a></nav>
+  <a class="btn s" href="index.html#talk">微信咨询</a>
+  <details class="menu"><summary aria-label="菜单"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav aria-label="网站导航"><a href="departments.html">系统功能</a><a href="process.html">服务流程</a><a href="pricing.html">报价说明</a><a href="compare.html" aria-current="page">方案对比</a><a href="ai.html">AI 应用</a><a href="cases.html">客户案例</a></nav></details>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <h1>定制之前，<br>先对比方案。</h1>
+      <p>企业数据中台，即全公司共用的定制&nbsp;CRM。与在线表格，以及通用&nbsp;CRM、进销存等成品软件相比，各有适用范围，以下逐项对比。</p>
+    </div>
+    <!-- 先给答案：一行一个方面，点一行跳到详细说明 -->
+    <div class="map">
+      <p class="mh"><i></i><b class="p1">在线表格</b><b class="p2">成品软件</b><b class="p3">定制&nbsp;CRM</b></p>
+      <a href="#fit" aria-label="适用：在线表格，起步阶段；成品软件，部分业务；定制 CRM，全公司"><b>适用</b><span class="p1">起步阶段</span><span class="p2">部分业务</span><span class="p3">全公司</span></a>
+      <a href="#flow" aria-label="流程：在线表格，自行设置；成品软件，标准流程；定制 CRM，按需开发"><b>流程</b><span class="p1">自行设置</span><span class="p2">标准流程</span><span class="p3">按需开发</span></a>
+      <a href="#data" aria-label="数据：在线表格，分表管理；成品软件，各自存放；定制 CRM，集中共用"><b>数据</b><span class="p1">分表管理</span><span class="p2">各自存放</span><span class="p3">集中共用</span></a>
+      <a href="#cost" aria-label="费用：在线表格，有免费版；成品软件，按人收费；定制 CRM，整套报价"><b>费用</b><span class="p1">有免费版</span><span class="p2">按人收费</span><span class="p3">整套报价</span></a>
+      <a href="#keep" aria-label="升级：在线表格，自行维护；成品软件，统一更新；定制 CRM，持续升级"><b>升级</b><span class="p1">自行维护</span><span class="p2">统一更新</span><span class="p3">持续升级</span></a>
+      <a href="#more" class="mo"><b>其他</b><span>开通、权限、数据存放等</span><svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg></a>
+    </div>
+  </section>
+
+  <div class="deps">
+    <nav class="tabs" aria-label="按对比项目查看"><ul>
+      <li><a href="#fit"><span>适用</span></a></li><li><a href="#flow"><span>流程</span></a></li><li><a href="#data"><span>数据</span></a></li><li><a href="#cost"><span>费用</span></a></li><li><a href="#keep"><span>升级</span></a></li><li><a href="#more"><span>其他</span></a></li>
+    </ul></nav>
+
+    <!-- 绿色是在线表格，橙色是成品软件，蓝色是定制 CRM，全页一致 -->
+    <!-- 选三项，看适合哪种方案。判断依据就是下面三条说明，结果对应哪一条就亮哪一条；关掉脚本时只显示说明 -->
+    <section class="dep band" id="fit">
+      <div class="hd"><span class="tag">适用情况</span><h2>选择现有情况，<br>查看适合的方案。</h2><p>成品软件可以满足的，无需定制。</p></div>
+      <div class="pic"><div class="scr pick">
+        <div class="top"><b>现有情况</b><span>三项选择</span></div>
+        <div class="bd">
+          <div class="cell set">
+            <fieldset><legend>需要共用数据的范围</legend><div class="seg"><label><input type="radio" name="who" value="one"><span>一个部门</span></label><label><input type="radio" name="who" value="some"><span>几个部门</span></label><label><input type="radio" name="who" value="all"><span>全公司</span></label></div></fieldset>
+            <fieldset><legend>目前的管理方式</legend><div class="seg"><label><input type="radio" name="now" value="none"><span>表格、单据</span></label><label><input type="radio" name="now" value="one"><span>一个软件</span></label><label><input type="radio" name="now" value="many"><span>多个软件</span></label></div></fieldset>
+            <fieldset><legend>目前的主要问题<i>（可多选）</i></legend><div class="opt"><label><input type="checkbox" name="why" value="copy"><span>同一份数据，多处重复录入</span></label><label><input type="checkbox" name="why" value="cost"><span>成本和利润难以核算</span></label><label><input type="checkbox" name="why" value="rule"><span>审批或核算规则无法满足</span></label></div></fieldset>
+          </div>
+          <div class="cell out" aria-live="polite"><p class="ans"><span>适合的方案</span><b></b></p><p class="why"></p></div>
+          <div class="cell keep"><b>现有软件和数据</b><p></p></div>
+        </div>
+      </div></div>
+      <ul class="rows">
+        <li class="p1"><em class="n"></em><b>在线表格<span class="nb">（如飞书多维表格）</span></b><p>流程简单、数据较少，刚开始规范管理。</p></li>
+        <li class="p2"><em class="n"></em><b>成品软件<span class="nb">（如通用&nbsp;CRM、进销存）</span></b><p>流程较为标准，管理一项或几项业务，需要尽快使用。</p></li>
+        <li class="p3"><em class="n"></em><b>定制&nbsp;CRM<span class="nb">（即企业数据中台）</span></b><p>全公司共用数据，<wbr><span class="nb">或审批、核算有自身规则，</span><wbr><span class="nb">成品软件无法满足。</span></p></li>
+      </ul>
+    </section>
+
+    <section class="dep" id="flow">
+      <div class="hd"><span class="tag">业务流程</span><h2>业务有自身规则，<br>可按规则开发。</h2></div>
+      <div class="pic" aria-hidden="true"><div class="scr">
+        <div class="top"><b>业务流程</b><span>申请到付款</span></div>
+        <div class="bd">
+          <div class="pl p1" data-r="1"><em>在线<br>表格</em><div><p class="st ds"><span>申请</span><s></s><span>审批</span><s></s><span>付款</span></p><p class="nt">步骤、提醒自行设置</p></div></div>
+          <div class="pl p2" data-r="2"><em>成品<br>软件</em><div><p class="st std"><span>申请</span><s></s><span>审批</span><s></s><span>付款</span></p><p class="nt">标准步骤，部分可调整</p></div></div>
+          <div class="pl p3" data-r="3"><em>定制<br>CRM</em><div><p class="st"><span>申请</span><s></s><span class="hot a1">核对预算</span><s></s><span class="a2">审批</span><s></s><span>付款</span></p><p class="nt lk a2"><svg class="ic"><use href="#i-lock"/></svg>超出预算，须上级审批</p></div></div>
+        </div>
+      </div></div>
+      <ul class="rows">
+        <li class="p1"><em class="n"></em><b>在线表格</b><p>流程和提醒由企业自行设置，步骤越多，维护越复杂。</p></li>
+        <li class="p2"><em class="n"></em><b>成品软件</b><p>按标准流程使用；调整范围取决于软件版本。</p></li>
+        <li class="p3"><em class="n"></em><b>定制&nbsp;CRM</b><p>审批、核算、提醒等规则，按企业要求开发。</p></li>
+      </ul>
+    </section>
+
+    <section class="dep band" id="data">
+      <div class="hd"><span class="tag">数据核算</span><h2>成本和利润，<br>由系统自动核算。</h2></div>
+      <div class="pic" aria-hidden="true"><div class="scr">
+        <div class="top"><b>数据核算</b><span>成本和利润</span></div>
+        <div class="bd">
+          <div class="pl p1" data-r="1"><em>在线<br>表格</em><div><p class="shs"><span class="sh">订单</span><s></s><span class="sh">收款</span><s></s><span class="sh">付款</span></p><p class="nt">关联和公式自行设置</p></div></div>
+          <div class="pl p2" data-r="2"><em>成品<br>软件</em><div class="two"><p><b>通用 CRM</b><span class="chs"><span>客户</span></span></p><p class="a1"><b>进销存</b><span class="chs"><span>库存</span></span></p><p class="a2"><b>财务软件</b><span class="chs"><span>收付款</span></span></p></div></div>
+          <div class="pl p3" data-r="3"><em>定制<br>CRM</em><div><p class="eq"><span class="a1">收入</span><i>−</i><span class="a2">成本</span><i>=</i><span class="hot a3">利润</span></p><p class="bs">企业数据中台</p></div></div>
+        </div>
+      </div></div>
+      <ul class="rows">
+        <li class="p1"><em class="n"></em><b>在线表格</b><p>跨表关联和核算公式，由企业自行设置。</p></li>
+        <li class="p2"><em class="n"></em><b>成品软件</b><p>客户、库存、财务等数据，分别存放在不同软件中；汇总时需要导出，或在软件之间同步数据。</p></li>
+        <li class="p3"><em class="n"></em><b>定制&nbsp;CRM</b><p>订单、收付款、工资集中管理，自动核算成本和利润。</p></li>
+      </ul>
+    </section>
+
+    <section class="dep" id="cost">
+      <div class="hd"><span class="tag">费用对比</span><h2>使用人数增加，<br>定制不另收费。</h2></div>
+      <!-- 费用测算。改价格时一起改：这里写死的数字、下面脚本里的 DEV、报价说明页 -->
+      <div class="pic"><div class="scr calc">
+        <div class="top"><b>费用测算</b><span>条件可调整</span></div>
+        <div class="bd">
+          <div class="cell set">
+            <p class="ctl"><span id="pl">使用人数</span><output for="ppl">30&nbsp;人</output><input type="range" id="ppl" aria-labelledby="pl" min="5" max="500" step="5" value="30"></p>
+            <fieldset><legend>成品软件单价（每人每年）</legend><div class="seg"><label><input type="radio" name="unit" value="1000"><span>1,000&nbsp;元</span></label><label><input type="radio" name="unit" value="2000" checked><span>2,000&nbsp;元</span></label><label><input type="radio" name="unit" value="3000"><span>3,000&nbsp;元</span></label></div></fieldset>
+            <fieldset><legend>流程复杂程度</legend><div class="seg"><label><input type="radio" name="dev" value="low"><span>流程简单</span></label><label><input type="radio" name="dev" value="mid" checked><span>流程较多</span></label><label><input type="radio" name="dev" value="high"><span>流程复杂</span></label></div><p class="by">开发费&nbsp;10&nbsp;万，第二年起每年&nbsp;3&nbsp;万</p></fieldset>
+          </div>
+          <div class="cell cht">
+            <p class="lg"><b>累计费用（万元）</b><span class="p2">成品软件</span><span class="p3">定制&nbsp;CRM</span></p>
+            <div class="yr" data-y="1"><b>第&nbsp;1&nbsp;年</b><p class="p2" style="--v:0.2000"><i></i><span class="vh">成品软件 </span><em>6</em></p><p class="p3" style="--v:0.3333"><i></i><span class="vh">定制 CRM </span><em>10</em></p></div>
+            <div class="yr" data-y="3"><b>第&nbsp;3&nbsp;年</b><p class="p2" style="--v:0.6000"><i></i><span class="vh">成品软件 </span><em>18</em></p><p class="p3" style="--v:0.5333"><i></i><span class="vh">定制 CRM </span><em>16</em></p></div>
+            <div class="yr" data-y="5"><b>第&nbsp;5&nbsp;年</b><p class="p2" style="--v:1.0000"><i></i><span class="vh">成品软件 </span><em>30</em></p><p class="p3" style="--v:0.7333"><i></i><span class="vh">定制 CRM </span><em>22</em></p></div>
+          </div>
+          <p class="cell res p3" aria-live="polite"><small>按&nbsp;30&nbsp;人、每人每年&nbsp;2,000&nbsp;元、流程较多计算</small>第&nbsp;3&nbsp;年起，定制&nbsp;CRM 的累计费用更低。</p>
+          <p class="cell note"><span class="nj">定制开发费&nbsp;10&nbsp;万，第二年起每年&nbsp;3&nbsp;万。</span>成品软件只计账号费；定制&nbsp;CRM 按较高的参考价格估算。服务器、安装培训等费用未计入，结果仅供参考。</p>
+        </div>
+      </div></div>
+      <ul class="rows">
+        <li class="p1"><em class="n"></em><b>在线表格</b><p>有免费版；付费版通常按人数收费。</p></li>
+        <li class="p2"><em class="n"></em><b>成品软件</b><p>通常按账号、按年收费；安装培训、在原软件上增加功能，可能另外收费。</p></li>
+        <li class="p3"><em class="n"></em><b>定制&nbsp;CRM</b><p>前期投入较高；开发费为一次性费用，服务费从第二年起支付。</p></li>
+      </ul>
+    </section>
+
+    <section class="dep band" id="keep">
+      <div class="hd"><span class="tag">升级维护</span><h2>业务发生变化，<br>系统持续升级。</h2></div>
+      <div class="pic" aria-hidden="true"><div class="scr">
+        <div class="top"><b>升级维护</b><span>上线之后</span></div>
+        <div class="bd">
+          <p class="yrs"><i></i><span>第一年</span><span>第二年</span><span>第三年</span></p>
+          <div class="pl p1" data-r="1"><em>在线<br>表格</em><div class="y3"><p><span class="sq"><s></s><s></s></span></p><p class="a1"><span class="sq"><s></s><s></s><s></s><s></s></span></p><p class="a2"><span class="sq"><s></s><s></s><s></s><s></s><s></s><s></s></span></p><p class="nt">表格增多，自行维护</p></div></div>
+          <div class="pl p2" data-r="2"><em>成品<br>软件</em><div class="y3"><p class="ud">更新<svg class="ic"><use href="#i-up"/></svg></p><p class="ud a1">更新<svg class="ic"><use href="#i-up"/></svg></p><p class="ud a2">更新<svg class="ic"><use href="#i-up"/></svg></p><p class="nt">所有用户统一更新</p></div></div>
+          <div class="pl p3" data-r="3"><em>定制<br>CRM</em><div class="y3"><p><span class="sq"><s></s><s></s><s></s></span></p><p><span class="sq"><s></s><s></s><s></s><s class="nw a2"></s></span><b class="a2">＋报表</b></p><p><span class="sq"><s></s><s></s><s></s><s></s><s class="nw a2"></s></span><b class="a3">＋功能</b></p><p class="nt">按业务需要增加</p></div></div>
+        </div>
+      </div></div>
+      <ul class="rows">
+        <li class="p1"><em class="n"></em><b>在线表格</b><p>由企业内部人员调整，表格增多后，维护工作随之增加。</p></li>
+        <li class="p2"><em class="n"></em><b>成品软件</b><p>由软件公司统一更新，并确定更新内容。</p></li>
+        <li class="p3"><em class="n"></em><b>定制&nbsp;CRM</b><p>按企业需要升级，<wbr><span class="nb">每年&nbsp;12～48&nbsp;项；</span><wbr>新增整条流程另行报价。</p></li>
+      </ul>
+    </section>
+
+    <section class="dep oth" id="more">
+      <div class="hd"><span class="tag">其他差异</span><h2>更多对比，<br>供选择时参考。</h2></div>
+      <div class="ct"><table role="table">
+        <thead role="rowgroup"><tr role="row"><td></td><th role="columnheader" scope="col" class="p1">在线表格</th><th role="columnheader" scope="col" class="p2">成品软件</th><th role="columnheader" scope="col" class="p3">定制&nbsp;CRM</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th role="rowheader" scope="row">开通时间</th><td role="cell" class="p1" data-p="在线表格">当天可用</td><td role="cell" class="p2" data-p="成品软件">开通即可使用</td><td role="cell" class="p3" data-p="定制 CRM">需要梳理、开发和验收</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">企业配合</th><td role="cell" class="p1" data-p="在线表格">自行搭建和维护</td><td role="cell" class="p2" data-p="成品软件">整理并导入数据</td><td role="cell" class="p3" data-p="定制 CRM">参与梳理流程，确认方案</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">使用权限</th><td role="cell" class="p1" data-p="在线表格">可按人员设置行、列权限</td><td role="cell" class="p2" data-p="成品软件">按角色设置，范围取决于版本</td><td role="cell" class="p3" data-p="定制 CRM">按岗位、部门、门店设置</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">数据存放</th><td role="cell" class="p1" data-p="在线表格">通常为服务商的云端</td><td role="cell" class="p2" data-p="成品软件">通常为软件公司的云端</td><td role="cell" class="p3" data-p="定制 CRM">企业名下的云服务器</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">手机使用</th><td role="cell" class="p1" data-p="在线表格">使用配套的&nbsp;APP</td><td role="cell" class="p2" data-p="成品软件">使用软件自带的&nbsp;APP</td><td role="cell" class="p3" data-p="定制 CRM">含手机网页，可增加小程序和&nbsp;APP</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">停止续费</th><td role="cell" class="p1" data-p="在线表格">通常恢复为免费版</td><td role="cell" class="p2" data-p="成品软件">账号到期后通常停用</td><td role="cell" class="p3" data-p="定制 CRM">系统可继续使用</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+  </div>
+
+  <section class="dep" id="faq">
+    <div class="hd"><span class="tag">常见问题</span><h2>关于方案选择，<br>常见问题解答。</h2></div>
+    <div class="faq">
+      <details open><summary>已使用&nbsp;Excel&nbsp;或其他软件，数据可以导入吗？</summary><p>可以。能够导出的数据，核对后可以导入新系统。传媒企业案例的数据，即由飞书多维表格迁移。</p></details>
+      <details><summary>与&nbsp;ERP&nbsp;有何区别？</summary><p>ERP&nbsp;即企业资源管理软件，管理范围相近，多为成品软件，按标准流程使用；定制&nbsp;CRM&nbsp;按企业流程开发。已有&nbsp;ERP&nbsp;的，通常可以保留，并与新系统同步数据。</p></details>
+      <details><summary>正在使用的&nbsp;ERP、进销存、收银等软件，必须更换吗？</summary><p>不必。可以满足需要的，继续使用。软件提供数据接口，即供其他系统读取数据的通道，或能够定期导出数据的，通常可以与新系统同步数据。</p></details>
+      <details><summary>低代码平台属于哪一类？</summary><p>介于在线表格和成品软件之间。可以自行搭建表单和流程，付费版通常按人数收费，复杂核算和专用页面受平台限制。</p></details>
+      <details><summary>成品软件可以二次开发，与定制有何区别？</summary><p>二次开发，即在原软件上修改或增加功能，通常仍需支付账号费；定制按企业流程开发，不按人数收费。</p></details>
+      <details><summary>定制后，还能继续使用飞书、企业微信或钉钉吗？</summary><p>可以，日常沟通仍在原软件中进行。需要在这些软件中接收提醒，或用原有账号直接登录新系统的，可以按需开发。</p></details>
+      <details><summary>可以使用&nbsp;AI&nbsp;自行开发吗？</summary><p>可以制作简单的工具。涉及多人权限、资金数据时，还需要测试、备份和长期维护。</p></details>
+      <details><summary>更换开发公司后，系统还能使用吗？</summary><p>可以继续使用，数据归企业所有。由其他公司接手开发时，需要源码，可单独报价。</p></details>
+    </div>
+  </section>
+
+  <section class="end">
+    <div>
+      <h2>列出现有问题，<br>获取选型建议。</h2>
+      <p>初步沟通后，告知是否需要定制，并提供参考价格。</p>
+      <div class="go"><a class="btn" href="index.html#talk">微信咨询</a><a href="pricing.html">报价说明</a><a href="cases.html">客户案例</a></div>
+    </div>
+    <div class="plan">
+      <div class="top"><b>咨询内容</b><span>发到微信后填写</span></div><ul><li style="--c:#8FB4FF">所属行业</li><li style="--c:#8CDCA4">使用人数</li><li style="--c:#FFD23D">现有管理方式</li><li style="--c:#FF8A2B">主要问题</li></ul><button type="button" class="cp" data-t="你好，我想咨询定制 CRM。" aria-live="polite">复制咨询内容</button>
+    </div>
+  </section>
+</main>
+
+<footer><span>【公司名称】</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">【备案号待填】</a></footer>
+
+<script>
+(() => {
+'use strict';
+const $ = (s, p = document) => p.querySelector(s), $$ = (s, p = document) => [...p.querySelectorAll(s)];
+let at = ''; const moved = e => { const p = e.screenX + ',' + e.screenY, m = p !== at; at = p; return m }; // 页面滚动时鼠标没动也会触发，位置变了才算
+
+/* 手机菜单：点了链接、点到别处就收起 */
+const menu = $('.menu');
+document.addEventListener('click', e => { if (menu.open && (e.target.closest('.menu a') || !menu.contains(e.target))) menu.open = false });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') menu.open = false });
+
+/* 图滚到眼前：一行行落好，图里的小动作跟着演一遍 */
+const run = b => { b.classList.remove('run'); void b.offsetWidth; b.classList.add('run') };
+const seen = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  seen.unobserve(e.target); e.target.classList.add('seen'); $$('[data-r]', e.target).forEach(run);
+}), {threshold: .3});
+$$('.pic').forEach(e => seen.observe(e));
+
+/* 开头的总表滚过去了，顶上才出现切换；看到哪一段就亮哪个 */
+new IntersectionObserver(([e]) => $('.tabs').classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 200), {rootMargin: '-90px 0px 0px 0px'}).observe($('.map'));
+const spy = Math.round(Math.min(45, 42000 / innerHeight)); // 判断看到哪一段的线：窗口高的 45%，最低到 420px
+const tabs = $$('.tabs a'), here = new IntersectionObserver(es => es.forEach(e => {
+  const a = tabs.find(t => t.hash === '#' + e.target.id);
+  e.isIntersecting ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+}), {rootMargin: `-${spy}% 0px -${99 - spy}% 0px`});
+
+/* 左边的说明和图上的行互相对应：电脑上指到就亮，手机上点一下亮、再点一下还原 */
+$$('.deps .dep').forEach(dep => {
+  here.observe(dep);
+  const rows = $$('.rows li', dep), parts = $$('[data-r]', dep); let now = 0;
+  if (!parts.length) return;
+  const scr = $('.scr', dep);
+  const light = n => {
+    if (n === now) return; now = n;
+    rows.forEach((r, i) => r.classList.toggle('on', i + 1 === n));
+    if (!n) return void delete scr.dataset.on;
+    scr.dataset.on = n; run(parts[n - 1]);
+  };
+  const bind = (el, n) => {
+    el.addEventListener('pointermove', e => e.pointerType === 'mouse' && moved(e) && light(n));
+    el.addEventListener('pointerleave', e => e.pointerType === 'mouse' && light(0));
+    el.addEventListener('pointerup', e => e.pointerType !== 'mouse' && light(now === n ? 0 : n));
+  };
+  rows.forEach((r, i) => bind(r, i + 1));
+  parts.forEach(b => bind(b, +b.dataset.r));
+});
+
+/* 适用情况。判断依据就是旁边三条说明；不需要定制的，直接说明 */
+const pick = $('.pick'), out = $('.out', pick), crit = $$('#fit .rows li');
+const fit = () => {
+  const on = n => $$(`input[name=${n}]:checked`, pick).map(i => i.value), [who] = on('who'), [now] = on('now'), why = on('why'), soft = now !== 'none';
+  let k = -1, name = '', say = '选择数据范围和管理方式后，显示结果。', keep = '选择后，说明现有软件和数据如何处理。';
+  if (who && now) {
+    const rule = why.includes('rule'), own = (rule && (soft || who !== 'one')) || (who === 'all' && why.length > 0) || (who === 'some' && why.length > 1);
+    if (own) {
+      k = 2; name = '定制\u00a0CRM'; say = rule ? '审批、核算有自身规则，适合按企业流程开发。' : '多个部门共用一套数据，可减少重复录入，自动核算成本和利润。';
+      keep = soft ? '可以满足需要的软件，继续使用，也可与新系统同步数据，另行报价；需要更换的，数据导出后，导入新系统。' : '原有表格核对后，导入新系统。';
+    } else if (who === 'one' && !soft && !rule && !why.includes('cost')) {
+      k = 0; name = '在线表格'; say = '范围较小，可以先用在线表格规范管理，无需定制。'; keep = '原有表格整理后，通常可以导入。';
+    } else if (soft && !why.length) {
+      k = 1; name = '现有软件'; say = '没有主要问题的，暂时无需更换。'; keep = '数据保留在现有软件中，建议定期导出备份。';
+    } else {
+      k = 1; name = '成品软件'; say = why.length ? '先比较成品软件，可以满足的，无需定制。' : '没有主要问题的，先比较成品软件，无需定制。'; keep = soft ? '先确认现有软件能否调整；需要更换的，数据导出后，再导入新软件。' : '原有表格整理后，通常可以导入。';
+    }
+  }
+  pick.toggleAttribute('data-empty', k < 0); out.className = 'cell out' + (k < 0 ? '' : ' p' + (k + 1));
+  $('.ans b', pick).textContent = name; $('.why', pick).textContent = say; $('.keep p', pick).textContent = keep;
+  crit.forEach((c, i) => c.classList.toggle('on', i === k));
+};
+pick.addEventListener('change', fit); fit();
+
+/* 费用测算。DEV 是 [开发费, 第二年起每年服务费, 名称]，费用单位万元，取报价说明页参考价格的较高值，改价格时一起改 */
+const DEV = {low: [5, 1.6, '流程简单'], mid: [10, 3, '流程较多'], high: [20, 5, '流程复杂']};
+const calc = $('.calc'), ppl = $('#ppl'), res = $('.res', calc), val = n => $(`input[name=${n}]:checked`, calc).value;
+const draw = () => {
+  const people = +ppl.value, unit = +val('unit'), [dev, fee, tier] = DEV[val('dev')];
+  const std = y => people * unit * y / 1e4, own = y => dev + fee * (y - 1), max = Math.max(std(5), own(5));
+  $('output', calc).textContent = people + '\u00a0人';
+  $('.by', calc).textContent = `开发费\u00a0${dev}\u00a0万，第二年起每年\u00a0${fee}\u00a0万`;
+  ppl.style.setProperty('--at', (people - ppl.min) / (ppl.max - ppl.min) * 100 + '%');
+  $$('.yr', calc).forEach(r => [std, own].forEach((f, i) => {
+    const p = r.children[i + 1], v = f(+r.dataset.y);
+    p.style.setProperty('--v', v / max); p.lastElementChild.textContent = +v.toFixed(1);
+  }));
+  const from = [1, 2, 3, 4, 5].find(y => own(y) < std(y)), same = own(5) === std(5);
+  res.className = 'cell res ' + (from ? 'p3' : same ? '' : 'p2');
+  res.innerHTML = `<small>按\u00a0${people}\u00a0人、每人每年\u00a0${unit.toLocaleString('en')}\u00a0元、${tier}计算</small>` + (from ? `第\u00a0${from}\u00a0年起，定制\u00a0CRM 的累计费用更低。` : same ? '第\u00a05\u00a0年，两种方案的累计费用相同。' : '五年内，成品软件的累计费用更低；还需比较能否满足流程和核算要求。');
+};
+calc.addEventListener('input', draw); draw();
+
+/* 结尾：点一下，复制要说明的几项，发到微信后填写 */
+const cp = document.querySelector('.cp');
+cp.addEventListener('click', async () => {
+  const t = [cp.dataset.t, ...$$('.plan li').map(e => e.textContent + '：')].join('\n'); let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true } catch { const i = document.createElement('textarea'); i.value = t; i.style.cssText = 'position:fixed;opacity:0'; document.body.append(i); i.select(); try { ok = document.execCommand('copy') } catch {} i.remove() }
+  cp.textContent = ok ? '已复制，发到微信后填写' : '未能复制，请在微信中说明以上内容'; setTimeout(() => cp.textContent = '复制咨询内容', 4000);
+});
+})();
+</script>
+</body>
+</html>

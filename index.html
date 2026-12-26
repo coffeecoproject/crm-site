@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>定制 CRM 和企业数据中台｜【公司名称】</title>
+<meta name="description" content="为中小企业定制 CRM（客户管理系统）。销售、采购、项目、财务、人事统一在一套系统中管理，全公司共用一套数据，就是企业数据中台。按企业流程定制开发，完整交付，长期优化升级。">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F2F4F7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111318'/%3E%3Cpath d='M5 5h13v10H5z' fill='%232A55F0'/%3E%3Cpath d='M18 5h9v10h-9z' fill='%23B9D2FF'/%3E%3Cpath d='M5 15h8v12H5z' fill='%23FFD23D'/%3E%3Cpath d='M13 15h14v12H13z' fill='%23FF5B2E'/%3E%3C/svg%3E">
+<script>document.documentElement.className='js'</script>
+<style>
+/* ---------- 底子 ---------- */
+@property --bg{syntax:"<color>";inherits:true;initial-value:#F2F4F7}
+@property --fg{syntax:"<color>";inherits:true;initial-value:#111318}
+@property --fg2{syntax:"<color>";inherits:true;initial-value:#434A57}
+:root{
+  color-scheme:light;color-scheme:only light;
+  --bg:#F2F4F7; --fg:#111318; --fg2:#434A57; --line:#C6CDD7;
+  --m:20px;              /* 左右边距 */
+  --sh:50vh; /* 主视觉的高度：手机占上半屏 */
+  --nav:56px;
+  transition:--bg .55s ease,--fg 0s .17s,--fg2 0s .17s; /* 字色等底色变到一半再换，中途也看得清 */
+}
+:root[data-look=dark]{--bg:#0D0F13;--fg:#fff;--fg2:#B8C0CC;--line:#3A404B}
+:root[data-look=flat]{--bg:#E4E8ED}
+:root[data-look=warm]{--bg:#FFD23D;--fg2:#3B3524;--line:#C99F13}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
+body{
+  margin:0;overflow-x:hidden;background:var(--bg);color:var(--fg);
+  font:400 17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","HarmonyOS Sans SC","MiSans","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+h1,h2,p,ul{margin:0;padding:0}
+ul{list-style:none}
+h1,h2{font-weight:600;text-wrap:nowrap;white-space:nowrap}
+h1{font-size:clamp(35px,12vw,60px);line-height:1.16;letter-spacing:-.035em}
+h2{font-size:clamp(26px,8.3vw,40px);line-height:1.2;letter-spacing:-.025em}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #2A55F0;outline-offset:3px;border-radius:8px}
+:root[data-look=dark] :focus-visible{outline-color:#FFD23D}
+
+/* 颜色：从客户（冷）走到钱（暖） */
+[data-id=kh]{--c:#1D3FE0;--t:#fff}
+[data-id=sj]{--c:#2F62F6;--t:#fff}
+[data-id=bj]{--c:#86AEFF;--t:#111318}
+[data-id=ht]{--c:#B9D2FF;--t:#111318}
+[data-id=dd]{--c:#9FE0F0;--t:#111318}
+[data-id=xm]{--c:#A9E8CD;--t:#111318}
+[data-id=cg]{--c:#8CDCA4;--t:#111318}
+[data-id=sc]{--c:#62CE93;--t:#111318}
+[data-id=kc]{--c:#C6EE9B;--t:#111318}
+[data-id=md]{--c:#E3F07C;--t:#111318}
+[data-id=hy]{--c:#F4F7BC;--t:#111318}
+[data-id=sh]{--c:#D3E58F;--t:#111318}
+[data-id=sp]{--c:#FFEB9C;--t:#111318}
+[data-id=hk]{--c:#FFD23D;--t:#111318}
+[data-id=fp]{--c:#FFB52E;--t:#111318}
+[data-id=fk]{--c:#FF8A2B;--t:#111318}
+[data-id=kq]{--c:#FFC2A8;--t:#111318}
+[data-id=gz]{--c:#FF5B2E;--t:#111318}
+[data-id=bb]{--c:#fff;--t:#111318}
+[data-id=xcx]{--c:#FFA9C4;--t:#111318}
+[data-id=app]{--c:#FFD0DE;--t:#111318}
+[data-id=yy]{--c:#0B7A75;--t:#fff}
+[data-id=kb]{--c:#FF8F73;--t:#111318}
+[data-id=ai]{--c:#111318;--t:#fff}
+
+/* ---------- 顶栏 ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:9;height:var(--nav);padding:0 var(--m);display:flex;align-items:center;gap:8px;pointer-events:none}
+.nav>*{pointer-events:auto;position:relative}
+.nav::before{content:"";position:absolute;inset:0;background:var(--bg)}
+.logo{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:16px;text-decoration:none;margin-right:auto;white-space:nowrap}
+.logo svg{width:26px;height:26px;flex:none}
+.links{display:none}
+/* 手机上的菜单：不用脚本也能展开 */
+.menu summary{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;border-radius:12px;list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.menu nav{position:fixed;top:var(--nav);left:0;right:0;display:grid;padding:0 var(--m) 10px;background:var(--bg);border-bottom:3px solid var(--fg)}
+.menu nav a{display:flex;align-items:center;min-height:50px;border-top:1px solid var(--line);font-size:18px;font-weight:600;text-decoration:none}
+.menu nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:14px;background:var(--fg);color:var(--bg);font-weight:600;font-size:17px;text-decoration:none;white-space:nowrap;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.s{min-height:44px;padding:0 16px;font-size:15px;border-radius:12px}
+
+/* ---------- 正文 ---------- */
+.step{position:relative;padding:26px var(--m) 27vh;padding-bottom:27svh}
+.in{position:relative;max-width:560px}
+.in>*+*{margin-top:16px}
+.in p{color:var(--fg2)}
+.in p{word-break:keep-all;overflow-wrap:anywhere}
+.hero .in>p{font-size:18px}
+.go{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px}
+.go a:not(.btn){display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;text-decoration:none}
+.go a svg{width:18px;height:18px}
+.asks{border-top:1px solid var(--line)}
+.asks li{border-bottom:1px solid var(--line)}
+.asks button{display:flex;width:100%;align-items:center;justify-content:space-between;min-height:48px;font-weight:600;font-size:18px;text-align:left}
+.asks svg{width:20px;height:20px;flex:none;opacity:0}
+.js .asks button{padding:0 14px;margin:0 -14px;width:calc(100% + 28px);border-radius:10px;transition:background-color .25s,color .25s}
+.js .asks button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.js .asks button[aria-pressed=true] svg{opacity:1}
+.asks svg{transform:rotate(-90deg)}
+.asks small{display:block;font-weight:400;font-size:15px}
+.asks.two button{padding-top:8px;padding-bottom:8px;line-height:1.45}
+#ai .asks button{transition:none}
+.note{font-size:15px}
+.in>.asks+.note{margin-top:9px}
+.in>.note+.go{margin-top:1px}
+.nb{white-space:nowrap}
+.tel{display:grid;gap:4px;font-size:18px}
+.tel div{display:flex;flex-wrap:wrap;gap:0 12px;align-items:center}
+.tel dt,.tel dd{margin:0}
+.tel dd{font-weight:600}
+.qr{display:grid;place-content:center;justify-items:center;gap:6px;width:180px;height:180px;background:#fff;color:#111318;font-weight:600;font-size:15px;margin:0 0 20px;position:relative}
+.qr img{position:absolute;inset:0;width:100%;height:100%}
+.qr svg{position:absolute;inset:7%;width:86%;height:86%}
+footer{padding:20px var(--m) calc(20px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;line-height:24px;color:var(--fg2)}
+footer a{color:inherit;text-decoration:none;padding:10px 0;margin:-10px 0}
+.js footer{position:relative;z-index:5;margin-top:calc(-64px - env(safe-area-inset-bottom));width:max-content;max-width:100%}
+
+/* ---------- 主视觉：没有脚本时是一块静态拼图 ---------- */
+.stage{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));margin:0 var(--m) 40px;border-radius:16px;overflow:hidden}
+.tile{position:relative;height:92px;padding:.55em .65em;background:var(--c);color:var(--t);font-size:16px;font-weight:600;line-height:1.2}
+.tile>b{display:block;font-weight:600;word-break:keep-all;position:relative;z-index:1}
+.tile>svg{position:absolute;right:.6em;bottom:.6em;width:var(--is,30px);height:var(--is,30px);fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;opacity:var(--io,1)}
+html:not(.js) .only{display:none!important}
+html:not(.js){scroll-padding-top:calc(var(--nav) + 12px)}
+html:not(.js) .stage{grid-template-columns:repeat(4,1fr);margin-top:calc(var(--nav) + 16px)}
+html:not(.js) .tile{font-size:15px}
+html:not(.js) .step{min-height:0;padding:0 var(--m) 64px}
+html:not(.js) .nav::before{width:auto;right:0;background:var(--bg)}
+.tile .lk,.tile .tb,.tile .fld{display:none}
+
+/* ---------- 主视觉：有脚本 ---------- */
+.js .story{display:grid;position:relative;overflow-x:clip}
+.js .stage,.js .steps{grid-area:1/1;min-width:0}
+.js .stage{display:block;margin:0;border-radius:0;overflow:visible;position:sticky;top:0;align-self:start;height:var(--sh);z-index:3;pointer-events:none}
+.veil{position:absolute;inset:0;background:var(--bg)}
+.veil::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;background:linear-gradient(var(--bg),transparent)}
+.js .stage .bd{position:absolute;left:0;top:0;margin:0;will-change:transform;visibility:hidden}
+.js .tile{height:auto;overflow:hidden;transition:background-color .35s,color .35s,border-radius .35s,box-shadow .35s}
+.js .tile>b,.js .tile>svg{transition:opacity .25s}
+.tile::before{content:"";position:absolute;left:2px;right:2px;bottom:2px;top:2em;opacity:0;transition:opacity .3s;border-radius:0 0 8px 8px;background:
+  repeating-linear-gradient(#0000 0 calc(1.35em - 1px),#C3CAD5 calc(1.35em - 1px) 1.35em),
+  linear-gradient(90deg,#0000 calc(34% - 1px),#C3CAD5 0 34%,#0000 0 calc(67% - 1px),#C3CAD5 0 67%,#0000 0),#fff}
+/* 表格的样子 */
+.tile.sheet{box-shadow:0 1px 0 #0002,0 10px 24px -8px #1113181f}
+.tile.sheet::before{opacity:1}
+.tile.sheet>b{top:-.12em}
+.tile.sheet>svg,.tile.bare>b,.tile.bare>svg,.tile.noi>svg{opacity:0}
+.tile.one{padding-left:.5em}
+.tile.one>b{white-space:nowrap}
+.tile.mono{--c:#CDD3DB;--t:#434A57}
+/* 流程清单：只有轮廓，还没做 */
+.tile.plan{background:transparent;color:#fff;outline:2px dashed var(--c);outline-offset:-2px}
+.tile.nr>b{margin-left:calc(var(--tm) - .65em)}
+.tile.il>svg{right:var(--tm)}
+/* 工资：盖住 */
+.tile.lock{--c:#2A2E36;--t:#fff}
+.tile.lock>svg:not(.lk){opacity:0}
+.tile.lock .lk{display:block}
+/* 报表摊开：长条代表金额，越长越多，收入减成本等于利润 */
+.tile.open{padding:0}
+.tile.open>b,.tile.open>svg{opacity:0}
+.tile.open .tb{display:grid;position:absolute;inset:0;grid-template-rows:auto 1fr;font-size:var(--tf);animation:pop .25s .3s both}
+.tb .hd,.tb .rw{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.tb .hd span{position:relative;white-space:nowrap;padding:var(--tp) 0;border-bottom:2px solid #111318}
+.tb .hd span+span+span::before,.tb .hd span+span+span+span::before{content:"−";position:absolute;left:-.5em;width:1em;text-align:center}
+.tb .hd span+span+span+span::before{content:"=";left:-1.15em}
+.tb .hd span:last-child{background:#FFD23D}
+.tb .bdy{display:grid;grid-auto-rows:1fr}
+.tb .rw:nth-child(n+4){display:none}
+.tb .rw{align-items:center;border-bottom:1px solid #DDE2E9;height:100%}
+.tb .rw em{font-style:normal;white-space:nowrap}
+.tb .rw i{width:calc((100% - 1.4em)*var(--v));height:.66em;margin-left:.7em;border-radius:3px;background:#86AEFF}
+.tb .rw i+i{background:#FF8A2B}
+.tb .rw i:last-child{width:100%;height:100%;margin:0;border-radius:0;background:linear-gradient(#111318 0 0) .7em 50%/calc((100% - 1.4em)*var(--v)) .66em no-repeat,#FFF3C4}
+/* AI 展开成一条输入栏 */
+.tile.bar{--c:var(--fg);--t:var(--bg);display:flex;align-items:center;gap:.7em;padding:0 .7em 0 1em;font-size:var(--af)!important}
+.tile.bar>svg{display:none}
+.tile.bar .fld{position:relative;display:grid;align-items:center;flex:1;height:64%;padding:0 .8em;font-size:.88em;font-weight:400;white-space:nowrap}
+.tile.bar .fld::before{content:"";position:absolute;inset:0;border-radius:8px;background:currentColor;opacity:.14}
+/* 外框、企业流程 */
+.frame{background:#111318;color:#fff;border-radius:var(--fr);font-weight:600;font-size:var(--ff);transition:background-color .4s,box-shadow .4s}
+.frame b{position:absolute;left:1.1em;top:0;height:var(--tb);line-height:var(--tb);font-weight:600;white-space:nowrap}
+.frame span{position:absolute;right:1.1em;top:0;line-height:var(--tb);display:none}
+.tag .frame span{display:block}
+/* 三档价格：外框上直接写价格 */
+.frame.big{--tb:var(--tbig)}
+.frame.big b{font-size:clamp(17px,1.5vw,24px)}
+.frame.big span{right:.45em;font-size:clamp(34px,3.9vw,64px);letter-spacing:-.02em}
+.frame.grey{background:#98A1AE;color:#111318}
+.frame.void{background:transparent;box-shadow:inset 0 0 0 2px #ffffff40}
+.frame.void b,.frame.plain b{visibility:hidden}
+.hole{background:#111318}
+.hole.wh{background:#fff}
+.hole.sq{background:#E4E8ED;box-shadow:inset 0 0 0 3px #111318}
+.peg{border-radius:50%;background:#FF6FA8;color:#111318;font-weight:600;font-size:var(--pf);line-height:1.25;text-align:center}
+.peg b{position:absolute;inset:0;display:grid;place-content:center;font-weight:600}
+.qm{color:#fff;font-weight:600;font-size:var(--qf);line-height:1;text-align:center}
+.flag{position:absolute;left:0;top:0;z-index:3;padding:.28em .7em;border-radius:99px;background:#fff;color:#111318;border:2.5px solid #111318;font-weight:600;font-size:var(--gf);line-height:1.25;white-space:nowrap;opacity:0;transition:opacity .2s}
+.wire{position:absolute;left:0;top:0;z-index:3;width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.wire .a{stroke:#111318;stroke-width:calc(var(--lw)*2.1)}
+.wire .z{stroke:#fff;stroke-width:var(--lw)}
+.wire .n{stroke:#111318;stroke-width:calc(var(--lw)*.62);stroke-opacity:.72}
+.wire .g{stroke:#fff;stroke-width:calc(var(--lw)*.8);stroke-opacity:.45;stroke-dasharray:2 11}
+.wire circle{fill:#fff;stroke:#111318;stroke-width:calc(var(--lw)*.8)}
+.wire text{fill:var(--fg);font-weight:600;font-size:var(--ff);dominant-baseline:central}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0}to{opacity:1}}
+.wire .dr{stroke-dasharray:1;animation:draw var(--t,.55s) calc(.28s + var(--d,0s)) cubic-bezier(.5,0,.2,1) both}
+.wire .pp{animation:pop .2s calc(.7s + var(--d,0s)) both}
+.wire .p0{animation:pop .2s .2s both}
+
+/* 手机：每段正文从主视觉下面露出来 */
+html.js{scroll-padding-top:var(--sh)}
+.js .last{scroll-margin-top:calc(var(--sh)*-1)}
+.js .hero{min-height:100vh;min-height:100svh;padding-top:calc(var(--sh) + 14px)}
+.js .step.pin .in{position:sticky;top:calc(var(--sh) + 22px)}
+.js .step.pin::after{content:"";display:block;height:var(--hold,0px)}
+.js .last{padding:calc(var(--sh) + 22px) var(--m) calc(76px + env(safe-area-inset-bottom));min-height:100vh;min-height:100svh}
+.js .last .qr{position:absolute;margin:0;z-index:4;opacity:0;transition:opacity .35s}
+.js[data-look=warm] .last .qr{opacity:1}
+.probe{position:fixed;visibility:hidden;pointer-events:none;width:0;height:100vh;height:100svh}
+
+@media (max-width:350px){.asks.two button{font-size:16px}}
+/* 平板和较窄的窗口：正文居中，列表和图一样宽 */
+@media (min-width:640px) and (max-width:959px) and (min-height:521px){
+  :root{--m:max(40px,calc((100vw - 760px)/2))}
+  .in{max-width:none}
+  .in>*+*{margin-top:20px}
+  .in>p{max-width:560px}
+}
+@media (max-width:959px) and (max-height:720px){
+  :root{--sh:max(46vh,292px)}
+  h2{font-size:clamp(24px,7.4vw,36px)}
+  .in>*+*{margin-top:11px}
+  .asks button{min-height:44px;font-size:17px}
+}
+@media (max-width:639px) and (max-height:800px),(max-width:959px) and (min-height:521px) and (max-height:800px){
+  .js .last{padding-top:calc(var(--sh) + 16px);padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+  .last .tel{gap:0;line-height:1.6}
+}
+@media (min-width:351px) and (max-width:639px) and (max-height:800px),(min-width:640px) and (max-width:959px) and (min-height:521px) and (max-height:800px){
+  .last .in{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .last .in>:not(.tel):not(.go){grid-column:1/-1}
+}
+@media (max-width:350px){.go{gap:12px 14px}.go .btn{padding:0 17px}}
+/* ---------- 电脑：左边正文，右边主视觉占满一屏 ---------- */
+@media (min-width:960px),(min-width:640px) and (max-height:520px){
+  :root{--sh:100vh;--nav:72px;--m:clamp(28px,5.5vw,112px);--col:clamp(270px,35vw,660px)}
+  body{font-size:clamp(16px,1.42vw,23px)}
+  h1{font-size:clamp(40px,min(6.5vw,12.4vh),118px)}
+  h2{font-size:clamp(28px,min(3.55vw,7.4vh),66px)}
+  .links a{display:flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;white-space:nowrap}
+  .links a:hover{text-decoration:underline;text-underline-offset:6px}
+  .step{padding:84px 0 48px var(--m);display:grid;align-content:center;pointer-events:none}
+  .in{width:var(--col);max-width:none;pointer-events:auto;z-index:4}
+  .in>*+*{margin-top:22px}
+  .hero .in{width:auto}
+  .hero .in>p{font-size:clamp(17px,1.55vw,24px);max-width:min(25em,43vw)}
+  .js .hero{padding-top:84px}
+  .asks button{min-height:60px;font-size:clamp(18px,1.6vw,24px)}
+  .asks svg{transform:none}
+  .asks small{font-size:clamp(15px,1.2vw,18px)}
+  .note{font-size:clamp(15px,1.12vw,17px)}
+  .in>.asks+.note{margin-top:22px}
+  .in>.note+.go{margin-top:10px}
+  .js .step.pin{padding-top:0;padding-bottom:0;display:block}
+  .js .step.pin .in{top:0;min-height:100vh;min-height:100svh;padding:84px 0 48px;display:grid;align-content:center}
+  .js .last{padding:84px 0 84px var(--m)}
+  .veil{display:none}
+  html.js{scroll-padding-top:0}
+  .js .last{scroll-margin-top:0}
+  html:not(.js) .stage{grid-template-columns:repeat(8,1fr)}
+  .tb .rw:nth-child(n+4){display:grid}
+  .nav::before{right:auto;width:calc(var(--m) + var(--col) + 9vw);background:linear-gradient(var(--bg) 66%,transparent)}
+  .stage{margin-left:var(--m);margin-right:var(--m)}
+}
+@media (min-width:640px) and (max-width:959px) and (max-height:520px){:root{--nav:56px}.in>*+*{margin-top:12px}.asks button{min-height:44px;font-size:16px}.asks.two button{padding-top:4px;padding-bottom:4px}.btn{min-height:46px}.step,.js .hero,.js .step.pin .in{padding-top:64px}.js .last{padding-top:62px;padding-bottom:44px}.last .in>*+*{margin-top:7px}.note{font-size:14px}.in>.asks+.note{margin-top:8px}.in>.note+.go{margin-top:0}.last .tel{gap:0;line-height:1.55}}
+@media (min-width:960px){.nav{gap:28px}.links{display:flex;gap:2px;font-size:15px}.menu{display:none}}
+@media (max-height:520px){.menu nav{grid-template-columns:1fr 1fr;column-gap:28px}}
+@media (hover:hover){.btn:hover{transform:translateY(-1px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after,:root{transition:none!important;animation:none!important}}
+/* 手机上地址栏会伸缩，支持 svh 的浏览器按最矮的高度算；旧浏览器沿用上面的 vh */
+@supports (height:100svh){:root{--sh:50svh}@media (max-width:959px) and (max-height:720px){:root{--sh:max(46svh,292px)}}@media (min-width:960px),(min-width:640px) and (max-height:520px){:root{--sh:100svh}}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#111318"/><path d="M5 5h13v10H5z" fill="#2A55F0"/><path d="M18 5h9v10h-9z" fill="#B9D2FF"/><path d="M5 15h8v12H5z" fill="#FFD23D"/><path d="M13 15h14v12H13z" fill="#FF5B2E"/></svg>【公司名称】</a>
+  <nav class="links" aria-label="网站导航"><a href="departments.html">系统功能</a><a href="process.html">服务流程</a><a href="pricing.html">报价说明</a><a href="compare.html">方案对比</a><a href="ai.html">AI 应用</a><a href="cases.html">客户案例</a></nav>
+  <a class="btn s" href="#talk">微信咨询</a>
+  <details class="menu"><summary aria-label="菜单"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav aria-label="网站导航"><a href="departments.html">系统功能</a><a href="process.html">服务流程</a><a href="pricing.html">报价说明</a><a href="compare.html">方案对比</a><a href="ai.html">AI 应用</a><a href="cases.html">客户案例</a></nav></details>
+</header>
+
+<main>
+<div class="story">
+
+  <!-- 主视觉：公司里的事，一块一件，跟着正文变 -->
+  <div class="stage" aria-hidden="true">
+    <div class="veil only"></div>
+    <div class="frame bd only" data-b="frame"><b>企业数据中台</b><span></span></div>
+    <div class="hole bd only" data-b="hole"></div>
+    <div class="tile bd" data-id="kh"><b>客户</b><svg viewBox="0 0 56 56"><circle cx="13" cy="16" r="7"/><path d="M28 16h22"/><circle cx="13" cy="40" r="7"/><path d="M28 40h14"/></svg></div>
+    <div class="tile bd" data-id="sj"><b>跟进</b><svg viewBox="0 0 56 56"><path d="M47 28a19 19 0 1 1-6-14M47 6v12H35"/></svg></div>
+    <div class="tile bd" data-id="bj"><b>报价</b><svg viewBox="0 0 56 56"><path d="M6 12h22M42 12h8M6 26h16M42 26h8M6 44h44"/></svg></div>
+    <div class="tile bd" data-id="ht"><b>合同</b><svg viewBox="0 0 56 56"><path d="M12 5h21l12 12v34H12z"/><path d="M20 40c4-9 7-9 7 0s5 2 9-4M20 20h8"/></svg></div>
+    <div class="tile bd" data-id="dd"><b>订单</b><svg viewBox="0 0 56 56"><path d="M20 9h-9v42h34V9h-9"/><path d="M20 5h16v9H20zM19 27h18M19 38h18"/></svg></div>
+    <div class="tile bd" data-id="xm"><b>项目</b><svg viewBox="0 0 56 56"><rect x="5" y="8" width="12" height="40" rx="2"/><rect x="22" y="8" width="12" height="25" rx="2"/><rect x="39" y="8" width="12" height="33" rx="2"/></svg></div>
+    <div class="tile bd" data-id="cg"><b>采购</b><svg viewBox="0 0 56 56"><path d="M4 8h8l7 28h23l7-20H14"/><circle cx="22" cy="46" r="4"/><circle cx="40" cy="46" r="4"/></svg></div>
+    <div class="tile bd" data-id="sc"><b>生产</b><svg viewBox="0 0 56 56"><path d="M6 50V25l14 9v-9l14 9V7h14v43z"/><path d="M17 42h.1M28 42h.1M39 42h.1" stroke-width="5"/></svg></div>
+    <div class="tile bd" data-id="kc"><b>库存</b><svg viewBox="0 0 56 56"><path d="M18 6h20v20H18zM6 28h20v20H6zM30 28h20v20H30z"/></svg></div>
+    <div class="tile bd" data-id="md"><b>门店</b><svg viewBox="0 0 56 56"><path d="M8 27v23h40V27M23 50V37h10v13M5 20l6-13h34l6 13a8 8 0 0 1-15.300 0 8 8 0 0 1-15.400 0A8 8 0 0 1 5 20z"/></svg></div>
+    <div class="tile bd" data-id="hy"><b>会员</b><svg viewBox="0 0 56 56"><rect x="5" y="11" width="46" height="34" rx="5"/><path d="M5 22h46M13 35h12"/></svg></div>
+    <div class="tile bd" data-id="sh"><b>售后</b><svg viewBox="0 0 56 56"><path d="M10 32v-5a18 18 0 0 1 36 0v5"/><path d="M6 31h9v14H6zM41 31h9v14h-9zM46 45c0 5-5 6-12 6"/></svg></div>
+    <div class="tile bd" data-id="sp"><b>审批</b><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="21"/><path d="M18 29l7 7 14-15"/></svg></div>
+    <div class="tile bd" data-id="hk"><b>收款</b><svg viewBox="0 0 56 56"><path d="M28 6v25M17 21l11 11 11-11M6 36v14h44V36"/></svg></div>
+    <div class="tile bd" data-id="fp"><b>发票</b><svg viewBox="0 0 56 56"><path d="M11 5h34v46l-6-5-5 5-6-5-6 5-5-5-6 5zM20 18h16M20 29h16"/></svg></div>
+    <div class="tile bd" data-id="fk"><b>付款</b><svg viewBox="0 0 56 56"><path d="M28 33V7M17 18 28 7l11 11M6 36v14h44V36"/></svg></div>
+    <div class="tile bd" data-id="gz"><b>工资</b><svg viewBox="0 0 56 56"><rect x="5" y="14" width="46" height="28" rx="4"/><path d="M17 28h.1M28 28h.1M39 28h.1" stroke-width="6"/></svg><svg class="lk" viewBox="0 0 56 56"><rect x="9" y="25" width="38" height="25" rx="4"/><path d="M17 25v-6a11 11 0 0 1 22 0v6M28 35v5"/></svg></div>
+    <div class="tile bd" data-id="bb"><b>经营<wbr>报表</b><svg viewBox="0 0 56 56"><path d="M7 6v43h44"/><path d="M19 14h31M19 26h31M19 38h31" stroke-dasharray=".1 7.600"/></svg>
+      <div class="tb"><div class="hd"><span>核算对象</span><span>收入</span><span>成本</span><span>利润</span></div><div class="bdy"><div class="rw"><em>订单</em><i style="--v:1"></i><i style="--v:0.62"></i><i style="--v:0.38"></i></div><div class="rw"><em>项目</em><i style="--v:0.82"></i><i style="--v:0.5"></i><i style="--v:0.32"></i></div><div class="rw"><em>门店</em><i style="--v:0.9"></i><i style="--v:0.66"></i><i style="--v:0.24"></i></div><div class="rw"><em>客户</em><i style="--v:0.7"></i><i style="--v:0.4"></i><i style="--v:0.3"></i></div><div class="rw"><em>部门</em><i style="--v:0.6"></i><i style="--v:0.44"></i><i style="--v:0.16"></i></div></div></div></div>
+    <div class="tile bd" data-id="xcx"><b>小程序</b><svg viewBox="0 0 56 56"><rect x="14" y="4" width="28" height="48" rx="6"/><path d="M27 13h8"/><path d="M22 41h12"/></svg></div>
+    <div class="tile bd" data-id="app"><b>APP</b><svg viewBox="0 0 56 56"><rect x="14" y="4" width="28" height="48" rx="6"/><path d="M22 17h3M31 17h3M22 28h3M31 28h3" stroke-width="5"/><path d="M26 43h4"/></svg></div>
+    <div class="tile bd" data-id="ai"><b>AI</b><svg viewBox="0 0 56 56"><path d="M7 9h42v30H27l-11 10V39H7z"/><path d="M18 24h.1M28 24h.1M38 24h.1" stroke-width="5"/></svg><span class="fld">哪些款项已到期？</span></div>
+    <div class="tile bd only" data-id="yy"><b>预约</b><svg viewBox="0 0 56 56"><rect x="6" y="10" width="44" height="40" rx="5"/><path d="M6 23h44M18 5v10M38 5v10M19 37l6 6 12-12"/></svg></div>
+    <div class="tile bd only" data-id="kb"><b>课程</b><svg viewBox="0 0 56 56"><path d="M28 14C22 9 14 8 6 9v36c8-1 16 0 22 5 6-5 14-6 22-5V9c-8-1-16 0-22 5zM28 14v36"/></svg></div>
+    <div class="tile bd only" data-id="kq"><b>考勤</b><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="21"/><path d="M28 15v14l9 6"/></svg></div>
+    <div class="qm bd only" data-b="q1">?</div><div class="qm bd only" data-b="q2">?</div><div class="qm bd only" data-b="q3">?</div><div class="qm bd only" data-b="q4">?</div>
+    <svg class="wire only"></svg>
+    <div class="peg bd only" data-b="peg"><b>企业<br>流程</b></div>
+    <div class="flag only">一次录入</div>
+  </div>
+
+  <div class="steps">
+
+    <section class="step hero" id="top" data-s="hero">
+      <div class="in">
+        <h1>定制一套 CRM，<br>全公司都能用。</h1>
+        <p>CRM 即客户管理系统。我们为中小企业定制开发，把订单、采购、项目、<wbr><span class="nb">财务和人事，</span><wbr><span class="nb">也纳入同一套系统，</span><wbr><span class="nb">即企业数据中台。</span></p>
+        <div class="go"><a class="btn" href="#talk">微信咨询</a><a class="only" href="#hub">了解更多<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a></div>
+      </div>
+    </section>
+
+    <!-- 导航的六个栏目，首页各占一屏：一个标题、几行要点，细节在各自的页面 -->
+    <section class="step pin" id="hub" data-s="hub" data-n="2">
+      <div class="in">
+        <h2>全公司共用一套数据，<br>就是企业数据中台。</h2>
+        <ul class="asks">
+          <li><button type="button" aria-pressed="true">数据一次录入，按权限查看<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></li>
+          <li><button type="button" aria-pressed="false">收入、成本、利润，随时可查<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></li>
+        </ul>
+        <div class="go"><a href="departments.html">查看系统功能<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div>
+      </div>
+    </section>
+
+    <section class="step pin" id="way" data-s="way" data-n="3">
+      <div class="in">
+        <h2>按企业流程定制，<br>不套用模板。</h2>
+        <ul class="asks">
+          <li><button type="button" aria-pressed="true">沟通需求，提供参考价格<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></li>
+          <li><button type="button" aria-pressed="false">梳理流程，费用签约后抵扣<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></li>
+          <li><button type="button" aria-pressed="false">签约开发，验收后上线<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></li>
+        </ul>
+        <p class="note">生产、门店、小程序和&nbsp;APP&nbsp;均可定制。<br>合同约定的内容，全部完整交付。</p>
+        <div class="go"><a href="process.html">查看服务流程<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div>
+      </div>
+    </section>
+
+    <section class="step pin" id="price" data-s="price" data-n="3">
+      <div class="in">
+        <h2>整套 3 万起，<br>含上线后第一年服务。</h2>
+        <ul class="asks two">
+          <li><button type="button" aria-pressed="true"><span>流程简单，3&nbsp;万起<small>服务费每年&nbsp;1&nbsp;万起</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></li>
+          <li><button type="button" aria-pressed="false"><span>流程较多，6&nbsp;万起<small>服务费每年&nbsp;1.6&nbsp;万起</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></li>
+          <li><button type="button" aria-pressed="false"><span>流程复杂，10&nbsp;万起<small>服务费每年&nbsp;3&nbsp;万起</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></li>
+        </ul>
+        <p class="note">服务费从第二年起按年支付，<wbr><span class="nb">持续优化升级。</span><br>不按人数收费，不续费也可继续使用。</p>
+        <div class="go"><a href="pricing.html">查看报价说明<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div>
+      </div>
+    </section>
+
+    <!-- 每种方案一条长处、一条限制，不只写别家的缺点 -->
+    <section class="step pin" id="diff" data-s="diff" data-n="3">
+      <div class="in">
+        <h2>三种常见方案，<br>按需选择。</h2>
+        <ul class="asks two">
+          <li><button type="button" aria-pressed="true"><span>在线表格（如飞书多维表格）<small>当天可用，需自行维护</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></li>
+          <li><button type="button" aria-pressed="false"><span>成品软件（如通用&nbsp;CRM、进销存）<small>开通即可使用，流程调整有限</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></li>
+          <li><button type="button" aria-pressed="false"><span>定制&nbsp;CRM（我们提供）<small>按企业流程开发，前期投入较高</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></li>
+        </ul>
+        <div class="go"><a href="compare.html">查看方案对比<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div>
+      </div>
+    </section>
+
+    <section class="step pin" id="ai" data-s="ai" data-n="2">
+      <div class="in">
+        <h2>先有数据，<br>再用 AI。</h2>
+        <ul class="asks">
+          <li><button type="button" aria-pressed="true">没有企业数据，回答容易出错<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></li>
+          <li><button type="button" aria-pressed="false">接入企业数据，回答有据可查<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></li>
+        </ul>
+        <p class="note">可用于查询数据、录入资料、<wbr><span class="nb">核对单据、定期汇总。</span></p>
+        <div class="go"><a href="ai.html">查看&nbsp;AI&nbsp;应用<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div>
+      </div>
+    </section>
+
+    <section class="step pin" id="done" data-s="case" data-n="4">
+      <div class="in">
+        <h2>从十几人到几百人，<br>适用于各行各业。</h2>
+        <ul class="asks">
+          <li><button type="button" aria-pressed="true">传媒企业，200 人全员使用<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></li>
+          <li><button type="button" aria-pressed="false">连锁零售，多门店共用库存<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></li>
+          <li><button type="button" aria-pressed="false">体育场馆，预约、课程统一管理<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></li>
+          <li><button type="button" aria-pressed="false">企业服务，合同、收款统一管理<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></li>
+        </ul>
+        <p class="note">以上均为我们开发的系统。<br>制造、贸易、工程、<wbr><span class="nb">餐饮、培训等行业均可定制。</span></p>
+        <div class="go"><a href="cases.html">查看客户案例<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div>
+      </div>
+    </section>
+
+    <section class="step last" id="talk" data-s="meet">
+      <!-- 二维码：把下面 div 里的内容换成 <img src="data:…" alt="微信二维码">，大小会自动对上 -->
+      <div class="qr" role="img" aria-label="微信二维码的位置，待放"><svg viewBox="0 0 100 100" fill="none" stroke="#111318" stroke-width="5" aria-hidden="true"><path d="M3 3h22v22H3zM75 3h22v22H75zM3 75h22v22H3z"/><path d="M11 11h6v6h-6zM83 11h6v6h-6zM11 83h6v6h-6z" fill="#111318"/></svg><span>二维码空位</span></div>
+      <div class="in">
+        <h2>微信咨询。</h2>
+        <p>请介绍所属行业、使用人数、<wbr><span class="nb">管理方式和主要问题，</span><wbr><span class="nb">初步沟通后，提供参考价格。</span></p>
+        <!-- 微信号、电话直接改文字，“复制微信号”按钮会跟着变 -->
+        <dl class="tel">
+          <div><dt>微信</dt><dd id="wx">【微信号待填】</dd></div>
+          <div><dt>电话</dt><dd>【电话待填】</dd></div>
+        </dl>
+        <div class="go"><button type="button" class="btn only" id="copy">复制微信号</button></div>
+        <p>以公司名义签订合同，<span class="nb">可开具发票。</span></p>
+      </div>
+    </section>
+
+  </div>
+</div>
+</main>
+<footer><span>【公司名称】</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">【备案号待填】</a></footer>
+<div class="probe only"></div>
+
+<script>
+(() => {
+'use strict';
+const $ = (s, p = document) => p.querySelector(s), $$ = (s, p = document) => [...p.querySelectorAll(s)];
+const root = document.documentElement, stage = $('.stage'), wire = $('.wire'), flag = $('.flag'), probe = $('.probe'), qr = $('.qr');
+const calmQ = matchMedia('(prefers-reduced-motion:reduce)');
+const wideQ = matchMedia('(min-width:960px),(min-width:640px) and (max-height:520px)');
+const clamp = (v, a = 0, z = 1) => Math.min(z, Math.max(a, v)), lerp = (a, z, t) => a + (z - a) * t;
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+/* ---------- 公司里的事：BASE 是图上默认的一套，LANES 是各项业务的流程，SCOPES 是三档价格，只放各档的主要步骤，和报价说明页的三张图一致；审批、付款、工资、报表每档都包含，不放 ---------- */
+const BASE = 'kh bj dd ht cg kc xm sp hk fk gz bb'.split(' ');
+const LANES = [['销售', 'kh sj bj ht dd'], ['执行', 'xm cg sc kc md'], ['客服', 'hy sh xcx app'], ['财务', 'hk fp fk bb'], ['人事', 'kq gz']];
+const SCOPES = [['流程简单', '3 万起', 'kh dd xm hk'], ['流程较多', '6 万起', 'kh dd xm cg kc hk'], ['流程复杂', '10 万起', 'kh dd xm cg sc kc md hk']];
+const SIZE = {kh: 1.25, sj: 1, bj: 1, ht: 1.2, dd: 1.1, xm: 1.2, cg: 1, sc: 1, kc: 1, md: 1, hy: 1, sh: 1, sp: 1.05, hk: 1.2, fp: .95, fk: 1.1, gz: .95, bb: 1.45, xcx: 1.1, app: .9, ai: .9, yy: 1.2, kb: 1.2, kq: 1.05, hole: 1.5};
+
+/* ---------- 每一块：弹簧追着目标走 ---------- */
+const KEYS = ['x', 'y', 'w', 'h', 'r', 'o'];
+class Piece {
+  constructor(el, id) {
+    this.el = el; this.id = id; this.tile = el.classList.contains('tile');
+    this.c = {x: 0, y: 0, w: 60, h: 60, r: 0, o: 0}; this.t = {...this.c}; this.v = {x: 0, y: 0, w: 0, h: 0, r: 0, o: 0};
+    this.hold = 0; this.still = true; this.look = ''; this.len = this.tile ? $('b', el).textContent.length : 0;
+  }
+  paint() {
+    const {x, y, w, h, r, o} = this.c, s = this.el.style, n = v => Math.round(v * 100) / 100;
+    s.transform = `translate3d(${n(x)}px,${n(y)}px,0)` + (Math.abs(r) > .02 ? ` rotate(${n(r)}deg)` : '');
+    s.width = n(Math.max(0, w)) + 'px'; s.height = n(Math.max(0, h)) + 'px';
+    s.opacity = n(clamp(o)); s.visibility = o < .02 ? 'hidden' : 'visible';
+    if (this.tile) {
+      const f = Math.round(clamp(Math.min(w / 5.6, h / 2.6), 14, B.fs) * 2) / 2, i = Math.round(clamp(Math.min(w * .32, h * .36), 20, wide ? 66 : 40));
+      if (f !== this.f) s.fontSize = (this.f = f) + 'px'; if (i !== this.i) s.setProperty('--is', (this.i = i) + 'px');
+      const fits = h > f * (this.len > 3 && w < f * (this.len + 1.3) ? 3.5 : 2.3) + i || (w > f * (1.8 + this.len) + i && h > i + f * .75); if (fits !== this.fits) s.setProperty('--io', +(this.fits = fits));
+    }
+  }
+  step(dt) {
+    let busy = false;
+    for (const k of KEYS) {
+      const K = k === 'o' ? 190 : 150, D = k === 'o' ? 27 : 20;
+      this.v[k] += (K * (this.t[k] - this.c[k]) - D * this.v[k]) * dt; this.c[k] += this.v[k] * dt;
+      const e = k === 'o' ? .004 : .06;
+      if (Math.abs(this.t[k] - this.c[k]) > e || Math.abs(this.v[k]) > e * 12) busy = true;
+    }
+    if (!busy) { this.c = {...this.t}; for (const k of KEYS) this.v[k] = 0 }
+    this.still = !busy; this.paint();
+  }
+}
+const P = {};
+$$('.bd').forEach(el => { const id = el.dataset.id || el.dataset.b; P[id] = new Piece(el, id) });
+
+let raf = 0, last = 0;
+const tick = now => {
+  let dt = Math.min(.05, (now - last) / 1000 || .016), busy = false; last = now;
+  for (const id in P) { const p = P[id]; if (p.still) continue; if (now < p.hold) { busy = true; continue } for (let k = 0; k < 3; k++) p.still || p.step(dt / 3); busy = busy || !p.still }
+  raf = busy ? requestAnimationFrame(tick) : 0;
+};
+const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick) } };
+
+/* 把一整张布局交给所有块 */
+function put(T, how) {
+  const now = performance.now(); let n = 0;
+  for (const id in P) {
+    const p = P[id], g = T[id], t = g ? {x: g.x, y: g.y, w: g.w, h: g.h, r: g.r || 0, o: g.o ?? 1} : {...p.t, o: 0};
+    if (g) {
+      const look = g.c || ''; if (look !== p.look) { p.look && p.el.classList.remove(...p.look.split(' ')); look && p.el.classList.add(...look.split(' ')); p.look = look }
+      if (g.k) p.el.style.borderRadius = g.k;
+      if (p.c.o < .02 && t.o) { const f = g.from || {x: t.x + t.w * .15, y: t.y + t.h * .15, w: t.w * .7, h: t.h * .7}; Object.assign(p.c, {r: t.r, ...f, o: 0}) }
+    }
+    p.t = t;
+    if (how === 'cut' || calmQ.matches) { p.c = {...t}; for (const k of KEYS) p.v[k] = 0; p.still = true; p.paint() }
+    else { p.still = false; p.hold = how === 'glide' ? now + (n += g ? 12 : 0) : 0 }
+  }
+  run();
+}
+
+/* ---------- 尺寸 ---------- */
+let W, H, V, wide, B, S;
+function measure() {
+  wide = wideQ.matches; V = probe.offsetHeight; W = stage.clientWidth;
+  $$('.pin').forEach(e => e.style.setProperty('--hold', wide ? Math.round(V * (e.dataset.n > 2 ? .24 * (e.dataset.n - 1) : .4)) + 'px' : '0px'));
+  H = stage.clientHeight;
+  const m = parseFloat(getComputedStyle($('.nav')).paddingLeft), nav = $('.nav').offsetHeight;
+  if (wide) {
+    const col = $('#hub .in').offsetWidth, x = m + col + clamp(W * .05, 28, 96);
+    B = {x: Math.round(x), y: nav + 10, w: Math.round(W - m - x), h: Math.round(H - nav - 10 - Math.min(36, H * .04))};
+  } else B = {x: Math.round(m) - 4, y: nav + 4, w: W - 2 * Math.round(m) + 8, h: Math.round(H - nav - 14)};
+  B.tb = wide && H > 560 ? 48 : 32; B.rad = wide ? 18 : 14; B.e = wide ? 4 : 3; B.small = !wide && B.h < 265; B.fs = wide ? clamp(B.w / 22, 17, 27) : clamp(W / 34, 16, 24);
+  /* 二维码的位置：正好是最后一屏拼图中间的洞 */
+  const bw = B.w - 2 * B.e, bh = B.h - 2 * B.e, q = Math.round(wide ? Math.min(bw * .42, bh * .42, 340) : Math.min(bh * (B.small ? .62 : .54), 190));
+  B.qr = {x: Math.round(B.x + B.e + (bw - q) / 2), y: Math.round(B.y + B.e + (bh - q) / 2), q};
+  Object.assign(qr.style, {left: B.qr.x + 'px', top: B.qr.y + 'px', width: q + 'px', height: q + 'px'});
+  const st = {'--tb': B.tb + 'px', '--fr': B.rad + 'px', '--ff': (B.tb > 32 ? 17 : 14) + 'px', '--lw': wide ? 4.4 : 2.8, '--tf': clamp(B.w / 28, 14, 21) + 'px', '--tp': (wide ? .7 : .42) + 'em',
+    '--af': clamp(B.w / 22, 17, 30) + 'px', '--pf': clamp(B.w / 24, 15, 27) + 'px', '--qf': clamp(B.w / 6.4, 50, 120) + 'px', '--gf': (wide ? 17 : 13) + 'px'};
+  for (const k in st) stage.style.setProperty(k, st[k]);
+  const lastS = $('.last'); stage.style.marginBottom = Math.max(0, lastS.offsetHeight - H) + 'px';
+  S = $$('.step').map(e => { const top = Math.round(e.getBoundingClientRect().top + scrollY); return {s: e.dataset.s, n: +e.dataset.n || 1, top, fit: e.classList.contains('last') || wide ? top : top - H, hold: parseFloat(e.style.getPropertyValue('--hold')) || 0} });
+}
+
+/* ---------- 拼图：选几块都拼成完整的一整块，顺着蛇形排 ---------- */
+const sum = a => a.reduce((x, y) => x + y, 0);
+function split(ids, rows) {
+  const w = ids.map(i => SIZE[i]), avg = sum(w) / rows; let best = 1e9, cut;
+  (function go(from, left, cost, acc) {
+    if (cost >= best) return;
+    if (left === 1) { const c = cost + (sum(w.slice(from)) - avg) ** 2; if (c < best) { best = c; cut = [...acc, ids.slice(from)] } return }
+    for (let k = from + 1; k <= ids.length - left + 1; k++) go(k, left - 1, cost + (sum(w.slice(from, k)) - avg) ** 2, [...acc, ids.slice(from, k)]);
+  })(0, rows, 0, []);
+  return cut;
+}
+function snake(ids, b, lr) { // lr：每行都从左往右；不写就是一行往右、一行往左
+  const out = {}, rowsInfo = []; if (!ids.length) return {out, rows: rowsInfo};
+  const n = ids.length, rows = clamp(Math.max(wide ? 1 : Math.ceil(n * 52 / b.w), Math.round(Math.sqrt((wide ? 1.05 : 1.42) * n * b.h / b.w))), 1, n), parts = split(ids, rows);
+  const ws = parts.map(p => sum(p.map(i => SIZE[i]))), all = sum(ws); let y = 0;
+  parts.forEach((p, j) => {
+    const y0 = Math.round(b.y + b.h * y); y += j === rows - 1 ? 1 - y : .6 / rows + .4 * ws[j] / all;
+    const y1 = Math.round(b.y + b.h * Math.min(1, y)), line = j % 2 && !lr ? [...p].reverse() : p; let x = 0;
+    line.forEach((i, k) => {
+      const x0 = Math.round(b.x + b.w * x / ws[j]); x += SIZE[i]; const x1 = Math.round(b.x + b.w * x / ws[j]);
+      const L = k === 0, R = k === line.length - 1, D = j === rows - 1, c = f => f ? B.rad - B.e + 'px' : '0px';
+      out[i] = {x: x0, y: y0, w: x1 - x0, h: y1 - y0, k: ['0px', '0px', c(D && R), c(D && L)].join(' ')};
+    });
+    rowsInfo.push({y: y0, h: y1 - y0, ids: p});
+  });
+  return {out, rows: rowsInfo};
+}
+/* 一条线按顺序串起拼图里的图块，b 是外框。行矮的时候（low）线往下、往边上靠，不压字 */
+function route({out, rows}, b, low, lr) {
+  const m = low ? 9 : wide ? b.w > 460 ? 34 : 16 : B.small ? 12 : 17, f = wide && rows.every(r => r.h > 185) ? .5 : .7, end = rows.length - 1, seg = [], stop = [];
+  const mark = (i, c) => out[i].c = ((out[i].c || '') + ' ' + c).trim();
+  stage.style.setProperty('--tm', m + (low ? 8 : wide ? 14 : 10) + 'px');
+  rows.forEach((r, j) => {
+    const y = Math.round(r.y + (low ? Math.max(r.h * f, Math.min(r.h - 9, 38)) : r.h * f)), xs = r.ids.map(i => Math.round(out[i].x + out[i].w / 2)), side = lr ? [b.x + B.e, b.x + b.w - B.e] : [b.x + m, b.x + b.w - m], [from, to] = j % 2 && !lr ? side.reverse() : side;
+    if (f === .7) r.ids.forEach(i => mark(i, low ? 'noi one' : 'noi')); if (!lr && j && j % 2 === 0) mark(r.ids[0], 'nr'); if (!lr && j < end && j % 2 === 0) mark(r.ids[r.ids.length - 1], 'il');
+    seg.push([[j ? from : xs[0], y], [j < end ? to : xs[xs.length - 1], y]]); stop.push(xs.map(x => [x, y]));
+  });
+  return {seg, pts: seg.flat(), stop: lr ? stop : stop.flat()};
+}
+const inner = (f = B) => ({x: f.x + B.e, y: f.y + B.tb, w: f.w - 2 * B.e, h: f.h - B.tb - B.e});
+
+/* ---------- 连线 ---------- */
+const bend = (pts, r) => {
+  let d = `M${pts[0]}`;
+  for (let i = 1; i < pts.length - 1; i++) {
+    const [p, c, n] = [pts[i - 1], pts[i], pts[i + 1]], a = Math.hypot(p[0] - c[0], p[1] - c[1]), z = Math.hypot(n[0] - c[0], n[1] - c[1]), q = Math.min(r, a / 2, z / 2);
+    if (!a || !z) continue;
+    d += `L${c[0] + (p[0] - c[0]) / a * q} ${c[1] + (p[1] - c[1]) / a * q}Q${c} ${c[0] + (n[0] - c[0]) / z * q} ${c[1] + (n[1] - c[1]) / z * q}`;
+  }
+  return d + `L${pts[pts.length - 1]}`;
+};
+const cable = (d, k = 'dr') => `<path class="a ${k}" pathLength="1" d="${d}"/><path class="z ${k}" pathLength="1" d="${d}"/>`;
+const dot = (x, y, k = 'pp', r = wide ? 8 : 5) => `<circle class="${k}" cx="${x}" cy="${y}" r="${r}"/>`;
+
+/* ---------- 每一段的画面 ---------- */
+const FIELD = {dd: 0, xm: 0, hk: 1, fk: 2, gz: 2}; // 哪几块的数据，填到利润表第几栏
+const SCATTER = {
+  wide: {kh: [.6, .179, 220, 176, -9], bj: [.74, .114, 158, 124, 7], cg: [.885, .13, 206, 146, -6], ht: [.79, .364, 212, 224, 8], dd: [.567, .372, 150, 116, 7], sp: [.975, .37, 170, 160, 13], xm: [.645, .505, 236, 172, -6], fk: [.86, .625, 246, 164, -9], kc: [.985, .75, 156, 134, 10], hk: [.555, .848, 214, 164, 9], gz: [.715, .804, 164, 134, -12], bb: [.87, .94, 250, 180, 5]},
+  slim: {kh: [.19, .165, 118, 92, -9], bj: [.495, .125, 94, 74, 7], cg: [.81, .16, 108, 80, -7], ht: [.37, .425, 102, 110, 8], dd: [.105, .37, 84, 64, 8], xm: [.72, .445, 126, 92, -7], sp: [.06, .54, 94, 86, 13], hk: [.95, .7, 110, 88, 9], fk: [.235, .83, 128, 86, -7], kc: [.53, .765, 84, 72, 11], gz: [.76, .89, 94, 74, -11], bb: [1.03, .42, 104, 82, 6]}
+};
+const board = () => ({frame: {...B}});
+const port = () => { // AI 那条输入栏，和它下面的一整块
+  const low = B.h < 420, h = wide ? low ? 46 : 76 : B.small ? 40 : 50, gap = wide ? low ? 26 : 60 : B.small ? 16 : 24; return {x: B.x, y: B.y + h + gap, w: B.w, h: B.h - h - gap, gap, ai: {x: B.x, y: B.y, w: B.w, h, c: 'bar', k: '14px'}};
+};
+const CASES = [['传媒企业管理系统', 'kh sj ht xm sp hk fk fp gz bb'], ['连锁零售管理系统', 'md dd cg kc hy sh hk xcx'], ['体育场馆管理系统', 'yy kb hy dd md xcx'], ['企业服务管理系统', 'ht sp hk bb ai']];
+const VIEW = {
+  hero(p) {
+    const T = {}, s = SCATTER[wide ? 'wide' : 'slim'], top = B.y - (wide ? 10 : 4), u = wide ? clamp(Math.min(W / 1440, H / 860), .5, 1.4) : clamp(Math.min(W / 390, (H - top) / 366 * (B.small ? 1.18 : 1)), .62, 1.7), {out} = snake(BASE, inner());
+    BASE.forEach((i, n) => {
+      const [cx, cy, w, h, r] = s[i], a = {x: cx * W - w * u / 2, y: top + cy * (H - top) - h * u / 2, w: w * u, h: h * u}, z = out[i], t = ease(clamp((p - n / BASE.length * .42) / .58));
+      T[i] = {x: lerp(a.x, z.x, t), y: lerp(a.y, z.y, t), w: lerp(a.w, z.w, t), h: lerp(a.h, z.h, t), r: r * (1 - t), k: t > .96 ? z.k : '14px'};
+    });
+    T.frame = {...B, o: clamp((p - .3) / .35)};
+    return {T};
+  },
+  hub(k) {
+    if (k) return VIEW.profit();
+    const s = snake(BASE, inner()), line = route(s, B); return {T: {...board(), ...s.out}, line};
+  },
+  profit() { // 几块的数据，汇总成一张利润表
+    const use = Object.keys(FIELD), rest = BASE.filter(i => i !== 'bb' && !use.includes(i)), b = inner(), T = board();
+    const s = wide ? clamp(b.h * .075, 30, 54) : 16, r = b.h * (wide ? .27 : .29), g = b.h * (wide ? .11 : .13), y1 = Math.round(b.y + s), y2 = Math.round(y1 + r), y3 = Math.round(y2 + g);
+    rest.forEach((i, n) => { const x0 = Math.round(b.x + b.w * n / rest.length), x1 = Math.round(b.x + b.w * (n + 1) / rest.length); T[i] = {x: x0, y: b.y, w: x1 - x0, h: y1 - b.y, k: '0px', c: wide ? 'noi' : 'bare'} });
+    let w = ''; const dy = wide ? 26 : 15;
+    use.forEach((i, n) => {
+      const x0 = Math.round(b.x + b.w * n / use.length), x1 = Math.round(b.x + b.w * (n + 1) / use.length), cx = Math.round(x0 + (x1 - x0) * .27), to = Math.round(b.x + b.w * (FIELD[i] + .5) / 4);
+      T[i] = {x: x0, y: y1, w: x1 - x0, h: y2 - y1, k: '0px'};
+      const mid = (y2 + y3) / 2; w += cable(bend([[cx, y2 - dy], [cx, mid], [to, mid], [to, y3 + (wide ? 4 : -1)]], 14)) + dot(cx, y2 - dy, 'p0');
+    });
+    T.bb = {x: b.x, y: y3, w: b.w, h: b.y + b.h - y3, c: 'open', k: `0 0 ${B.rad - B.e}px ${B.rad - B.e}px`};
+    return {T, wires: w};
+  },
+  way(k) {
+    if (k) { // 清单只有轮廓，做好了才是实的
+      const {out} = snake(BASE, inner()), g = 3;
+      if (k === 1) for (const i in out) { const t = out[i]; out[i] = {x: t.x + g, y: t.y + g, w: t.w - 2 * g, h: t.h - 2 * g, k: '8px', c: 'plan'} }
+      return {T: {...board(), ...out}, tag: k === 1 ? '流程清单' : '已上线'};
+    }
+    const T = {}, left = wide ? clamp(B.w * .14, 48, 72) : 42, gap = wide ? B.h < 420 ? 10 : 16 : B.small ? 6 : 9, h = (B.h - gap * (LANES.length - 1)) / LANES.length, r = wide ? '14px' : '10px';
+    const low = h < (wide ? 88 : 62), size = i => low ? P[i].len + .9 : SIZE[i]; let w = ''; // 矮的时候线变细、贴着底边，不压字
+    LANES.forEach(([name, list], j) => {
+      const ids = list.split(' '), all = sum(ids.map(size)), y0 = Math.round(B.y + (h + gap) * j), y1 = Math.round(B.y + (h + gap) * j + h), y = low ? y1 - 7 : Math.round(y0 + h * .72), xs = []; let a = 0;
+      ids.forEach((i, n) => {
+        const at = () => Math.round(B.x + left + (B.w - left) * a / all), x0 = at(); a += size(i); const x1 = at(), L = n ? '0px' : r, R = n < ids.length - 1 ? '0px' : r;
+        T[i] = {x: x0, y: y0, w: x1 - x0, h: y1 - y0, k: [L, R, R, L].join(' '), c: 'noi'}; xs.push(Math.round((x0 + x1) / 2));
+      });
+      w += `<text class="p0" x="${B.x}" y="${(y0 + y1) / 2}">${name}</text><g${low ? ' style="--lw:2.2"' : ''}>` + cable(`M${xs[0]} ${y}H${xs[xs.length - 1]}`) + xs.map(x => dot(x, y, 'pp', low ? 3.5 : undefined)).join('') + '</g>';
+    });
+    return {T, wires: w};
+  },
+  price(k) { // 三档价格：流程越复杂，图块越多，线绕得越长
+    const z = (!wide ? [.84, .92, 1] : B.w > 330 ? [.76, .88, 1] : [.89, .94, 1])[k], [title, tag, ids] = SCOPES[k], f = {x: Math.round(B.x + B.w * (1 - z) / 2), y: Math.round(B.y + B.h * (1 - z) / 2), w: Math.round(B.w * z), h: Math.round(B.h * z)};
+    const tb = wide ? Math.round(clamp(B.h * .17, 64, 124)) : 58, s = snake(ids.split(' '), {x: f.x + B.e, y: f.y + tb, w: f.w - 2 * B.e, h: f.h - tb - B.e}, true), low = s.rows.some(r => r.h < (wide ? 88 : 62)), {seg, stop} = route(s, f, low, true), lw = clamp(Math.min(...s.rows.map(r => r.h)) / 28, 2.2, wide ? 4.4 : 2.8);
+    stage.style.setProperty('--tbig', tb + 'px');
+    return {T: {frame: {...f, c: 'big'}, ...s.out}, title, tag, wires: seg.map(([a, z], j) => `<g style="--lw:${lw};--d:${j * .26}s;--t:.3s;stroke-linecap:butt">` + cable(`M${a}H${z[0]}`) + stop[j].map(([x, y]) => dot(x, y, 'pp', lw * 1.8)).join('') + '</g>').join('')};
+  },
+  diff: k => VIEW[['sheet', 'fixed', 'fit'][k]](),
+  sheet() {
+    const T = {}, tw = wide ? B.w * .42 : B.w * .4, th = wide ? B.h * .25 : B.h * .36, at = wide ? [[.02, .1], [.56, .32], [.08, .6]] : [[0, .04], [.58, .14], [.18, .56]];
+    ['kh', 'ht', 'hk'].forEach((i, n) => T[i] = {x: B.x + B.w * at[n][0], y: B.y + B.h * at[n][1], w: tw, h: th, c: 'sheet', k: '10px'});
+    const p = (i, u, v) => [T[i].x + T[i].w * u, T[i].y + T[i].h * v], [a, b, c, d] = [p('kh', .84, .64), p('ht', .13, .72), p('ht', .5, .72), p('hk', .84, .64)], m = (a[0] + b[0]) / 2;
+    return {T, wires: thread(a, `C${m} ${a[1]} ${m} ${b[1]} `, b) + thread(c, `C${c[0]} ${d[1]} ${c[0]} ${d[1]} `, d), look: 'flat'};
+  },
+  fixed() {
+    const cols = wide ? 3 : 4, rows = 12 / cols, b = inner(), T = {frame: {...B, c: 'grey'}}, hole = wide ? 8 : 6, g = 3; let n = 0;
+    BASE.forEach(i => { if (i === 'gz') return; if (n === hole) n++; T[i] = cell(n++) }); // 12 格留一格空位，少放一个工资
+    function cell(q) { const c = q % cols, r = Math.floor(q / cols), x0 = Math.round(b.x + b.w * c / cols), x1 = Math.round(b.x + b.w * (c + 1) / cols), y0 = Math.round(b.y + b.h * r / rows), y1 = Math.round(b.y + b.h * (r + 1) / rows); return {x: x0 + g, y: y0 + g, w: x1 - x0 - 2 * g, h: y1 - y0 - 2 * g, c: 'mono', k: '8px'} }
+    const o = cell(hole), d = Math.min(o.w, o.h) * 1.3; T.hole = {...o, c: 'sq', k: '8px'}; const mid = {x: o.x + o.w / 2 - d / 2, y: o.y + o.h / 2 - d / 2, w: d, h: d};
+    T.peg = {...mid, x: wide ? Math.min(W - d - 8, mid.x + o.w * .32) : mid.x - o.w * .3, y: mid.y - o.h * .46, r: 10};
+    return {T, look: 'flat', title: '成品软件', first: {...T, peg: mid}};
+  },
+  fit() {
+    const {out} = snake([...BASE.slice(0, 6), 'hole', ...BASE.slice(6)], inner()), o = out.hole, d = Math.min(o.w, o.h) * .9; return {T: {...board(), ...out, peg: {x: o.x + (o.w - d) / 2, y: o.y + (o.h - d) / 2, w: d, h: d}}};
+  },
+  ai: k => k ? VIEW.plug() : VIEW.guess(),
+  guess() {
+    const f = port(), T = {ai: f.ai, frame: {...f, c: 'void'}}, q = parseFloat(stage.style.getPropertyValue('--qf')); let w = '';
+    [.26, .52, .16, .4].forEach((d, n) => {
+      const x = Math.round(B.x + B.w * (n + .5) / 4), y = Math.round(f.y + f.h * d * (B.small ? .8 : 1)); w += `<path class="g p0" d="M${x} ${f.y - f.gap + 8}V${y - 8}"/>`;
+      T['q' + (n + 1)] = {x: x - q / 2, y: y + (wide ? 14 : 6), w: q, h: q, r: [-10, 5, 12, -6][n], o: [1, .82, .66, .9][n]};
+    });
+    return {T, wires: w, look: 'dark'};
+  },
+  plug() {
+    const f = port(), b = B.small ? {x: f.x + B.e, y: f.y + 14, w: f.w - 2 * B.e, h: f.h - 14 - B.e} : inner(f), T = {ai: f.ai, frame: {...f, c: wide && B.w > 600 ? '' : 'plain'}}, up = ['bb', 'ht', 'hk', 'sp'];
+    const rows = B.small ? [up, ['kh', 'bj', 'dd', 'cg', 'kc', 'xm', 'fk', 'gz']] : [up, ['kh', 'bj', 'dd', 'cg'], ['kc', 'xm', 'fk', 'gz']], cut = B.small ? [0, .58, 1] : [0, .44, .72, 1], end = rows.length - 1; let w = '';
+    rows.forEach((r, j) => {
+      const y0 = Math.round(b.y + b.h * cut[j]), y1 = Math.round(b.y + b.h * cut[j + 1]), size = r.map(i => j ? B.small && i === 'gz' ? 3 : 1 : i === 'bb' ? wide ? 1.25 : 1.5 : 1), all = sum(size), c = B.rad - B.e; let a = 0;
+      r.forEach((i, n) => {
+        const x0 = Math.round(b.x + b.w * a / all); a += size[n]; const x1 = Math.round(b.x + b.w * a / all);
+        T[i] = {x: x0, y: y0, w: x1 - x0, h: y1 - y0, k: j === end ? `0 0 ${n === r.length - 1 ? c : 0}px ${n ? 0 : c}px` : '0px', c: i === 'gz' ? 'lock' : j && B.small ? 'bare' : wide && !j && y1 - y0 < 120 ? 'noi' : ''};
+        if (!j) { const cx = Math.round(x1 - Math.min(38, (x1 - x0) * .15)), tw = x1 - x0, th = y1 - y0, y = y0 + Math.round(th < 120 && wide ? th * .54 : Math.min(th * .54, th - .6 * clamp(Math.min(tw / 5.6, th / 2.6), 14, B.fs) - clamp(Math.min(tw * .32, th * .36), 20, wide ? 66 : 40) - (wide ? 18 : 10))); w += cable(`M${cx} ${f.y - f.gap - 4}V${y}`) + dot(cx, y) }
+      });
+    });
+    return {T, wires: w};
+  },
+  case(k) {
+    const [title, ids] = CASES[k], {out} = snake(ids.split(' '), inner()); return {T: {...board(), ...out}, title};
+  },
+  meet() {
+    const n = BASE.length, side = 2, up = n / 2 - side, e = B.e, b = {x: B.x + e, y: B.y + e, w: B.w - 2 * e, h: B.h - 2 * e}, T = {frame: {...B, c: 'plain'}};
+    const {x: hx, y: hy, q} = B.qr;
+    const lay = (list, x, y, w, h, tall) => { const s = i => wide || tall ? SIZE[i] : P[i].len + .9, all = sum(list.map(s)); let a = 0; list.forEach(i => { const p = a / all; a += s(i); const z = a / all, at = (o, l) => [Math.round(o + l * p), Math.round(o + l * z)], [x0, x1] = tall ? [x, x + w] : at(x, w), [y0, y1] = tall ? at(y, h) : [y, y + h]; T[i] = {x: x0, y: y0, w: x1 - x0, h: y1 - y0, k: '0px'} }) };
+    const A = BASE.slice(0, up), R = BASE.slice(up, up + side), D = BASE.slice(up + side, n - side).reverse(), L = BASE.slice(n - side).reverse();
+    lay(A, b.x, b.y, b.w, hy - b.y); lay(D, b.x, hy + q, b.w, b.y + b.h - hy - q); lay(R, hx + q, hy, b.x + b.w - hx - q, q, 1); lay(L, b.x, hy, hx - b.x, q, 1);
+    const c = B.rad - e + 'px', end = (l, a, z) => { T[l[0]].k = a; T[l[l.length - 1]].k = z };
+    end(A, `${c} 0 0 0`, `0 ${c} 0 0`); end(D, `0 0 0 ${c}`, `0 0 ${c} 0`);
+    T.hole = {x: hx, y: hy, w: q, h: q, c: 'wh', k: '0px'};
+    return {T, look: 'warm'};
+  }
+};
+const thread = (a, mid, z) => `<path class="n dr" pathLength="1" d="M${a}${mid}${z}"/>` + [a, z].map(p => `<circle class="p0" r="${wide ? 5 : 3}" cx="${p[0]}" cy="${p[1]}"/>`).join('');
+
+/* ---------- 滚到哪，画到哪 ---------- */
+let key = '', chain = null, again = 0;
+const pick = {diff: 2, ai: 1}; // 手机上每段先放第几张图，没写的放第一张；点了哪一条就换成哪一张
+function show(name, k, how) {
+  const v = VIEW[name](k), soft = how !== 'cut' && !calmQ.matches; put(v.first && soft ? v.first : v.T, how); clearTimeout(again);
+  if (v.first && soft) again = setTimeout(() => put(v.T, 'scrub'), 520);
+  root.dataset.look = v.look || ''; stage.classList.toggle('tag', !!v.tag); if (v.tag) $('.frame span').textContent = v.tag;
+  $('.frame b').textContent = v.title || '企业数据中台';
+  $('meta[name=theme-color]').content = {dark: '#0D0F13', flat: '#E4E8ED', warm: '#FFD23D'}[v.look] || '#F2F4F7';
+  chain = v.line || null; flag.style.opacity = 0;
+  if (chain) {
+    const d = bend(chain.pts, wide ? 20 : 11); wire.innerHTML = cable(d, 'ln') + chain.stop.map(p => dot(p[0], p[1], '')).join('');
+    chain.path = $$('.ln', wire); chain.dots = $$('circle', wire); let len = 0, seg = [0]; chain.pts.forEach((p, i) => { if (i) seg.push(len += Math.hypot(p[0] - chain.pts[i - 1][0], p[1] - chain.pts[i - 1][1])) });
+    chain.at = chain.stop.map(([x, y]) => { for (let i = 1; i < chain.pts.length; i++) { const [a, z] = [chain.pts[i - 1], chain.pts[i]]; if (a[1] === y && z[1] === y && x >= Math.min(a[0], z[0]) - 1 && x <= Math.max(a[0], z[0]) + 1) return (seg[i - 1] + Math.abs(x - a[0])) / len } return 1 });
+    chain.path.forEach(e => e.style.strokeDasharray = 1);
+    const [x, y] = chain.stop[0]; flag.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%)`;
+  } else wire.innerHTML = v.wires || '';
+}
+function string(q) {
+  if (!chain) return; chain.path.forEach(e => { e.style.strokeDashoffset = 1 - q; e.style.opacity = q > .003 ? 1 : 0 });
+  chain.dots.forEach((e, i) => e.style.opacity = q >= chain.at[i] - .004 && q > .003 ? 1 : 0); flag.style.opacity = q > .003 ? 1 : 0;
+}
+const mark = (s, k) => $$(`[data-s=${s}] .asks button`).forEach((b, n) => b.setAttribute('aria-pressed', n === k));
+function look(how = 'glide') {
+  const y = scrollY, line = V * (wide ? .5 : .77); let i = 0; S.forEach((s, n) => { if (s.top - y <= line) i = n });
+  const s = S[i], hub = S[1], z = hub.fit, a = z * (wide ? .72 : .66);
+  if (s.s === 'hero') {
+    const p = calmQ.matches ? 0 : clamp((y - V * .015) / (a - V * .015)); wire.innerHTML = ''; flag.style.opacity = 0; chain = null;
+    const first = key !== 'hero'; if (first) { pick.hub = 0; mark('hub', 0); root.dataset.look = ''; stage.classList.remove('tag'); $('.frame b').textContent = '企业数据中台'; $('meta[name=theme-color]').content = '#F2F4F7' }
+    key = 'hero'; put(VIEW.hero(p).T, how === 'cut' ? 'cut' : first ? 'glide' : 'scrub'); return;
+  }
+  if (s.s === 'hub' && y < a && !calmQ.matches) { if (key !== 'hub-') { show('hub', 0, how); mark('hub', 0); key = 'hub-' } put(VIEW.hero(clamp((y - V * .015) / (a - V * .015))).T, 'scrub'); string(0); return }
+  let k = wide ? 0 : pick[s.s] || 0;
+  if (s.hold) k = clamp(Math.round((y - s.fit) / s.hold * (s.n - 1)), 0, s.n - 1);
+  const now = s.s + k;
+  if (now !== key || how === 'cut') { key = now; show(s.s, k, how); mark(s.s, k) }
+  if (s.s === 'hub') string(calmQ.matches ? 1 : clamp((y - a) / (z - a) * 1.04));
+}
+
+let queued = false;
+addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; look() }) } }, {passive: true});
+const redo = () => { measure(); look('cut') };
+let size = '', long = 0; new ResizeObserver(() => { const n = [innerWidth, probe.offsetHeight].join(), t = $('.steps').offsetHeight; if (n !== size) { size = n; long = t; redo() } else if (t !== long) { long = t; measure(); look() } }).observe(document.body);
+addEventListener('load', redo); calmQ.addEventListener?.('change', redo);
+
+/* ---------- 点一下 ---------- */
+$$('.asks').forEach(ul => $$('button', ul).forEach((b, n) => b.addEventListener('click', () => {
+  const s = S.find(s => s.s === ul.closest('.step').dataset.s);
+  if (!wide) { pick[s.s] = n; return look() }
+  scrollTo({top: s.fit + s.hold / (s.n - 1) * n, behavior: calmQ.matches ? 'auto' : 'smooth'});
+})));
+$('#copy').addEventListener('click', async e => {
+  const t = $('#wx').textContent, b = e.currentTarget; let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true } catch { const i = document.createElement('textarea'); i.value = t; i.style.cssText = 'position:fixed;opacity:0'; document.body.append(i); i.select(); try { ok = document.execCommand('copy') } catch {} i.remove() }
+  b.textContent = ok ? '已复制' : '请长按微信号复制'; setTimeout(() => b.textContent = '复制微信号', 2000);
+});
+/* 页内跳转：有的预览框不认 #，点的时候自己滚过去 */
+$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const t = document.getElementById(a.hash.slice(1)); if (!t) return; e.preventDefault(); t.scrollIntoView({behavior: calmQ.matches ? 'auto' : 'smooth', block: 'start'}); try { history.replaceState(null, '', a.hash) } catch {} }));
+
+/* 手机菜单：点了链接、点到别处就收起 */
+const menu = document.querySelector('.menu');
+document.addEventListener('click', e => { if (menu.open && (e.target.closest('.menu a') || !menu.contains(e.target))) menu.open = false });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') menu.open = false });
+
+measure();
+if (!calmQ.matches && scrollY < 10) {
+  const T = VIEW.hero(0).T; BASE.forEach(i => { const t = T[i]; t.from = {x: t.x + (t.x + t.w / 2 - W * (wide ? .78 : .5)) * .45, y: t.y + (t.y + t.h / 2 - H * .5) * .55, w: t.w, h: t.h, r: t.r * 3} });
+  key = 'hero'; put(T, 'glide');
+} else look('cut');
+})();
+</script>
+</body>
+</html>

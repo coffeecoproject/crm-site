@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>服务流程｜【公司名称】</title>
+<meta name="description" content="定制 CRM 和企业数据中台的服务流程：沟通需求、梳理流程、方案签约、设计开发、试用上线、长期服务，共六个阶段。每个阶段由企业确认后，再进入下一阶段。">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F2F4F7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111318'/%3E%3Cpath d='M5 5h13v10H5z' fill='%232A55F0'/%3E%3Cpath d='M18 5h9v10h-9z' fill='%23B9D2FF'/%3E%3Cpath d='M5 15h8v12H5z' fill='%23FFD23D'/%3E%3Cpath d='M13 15h14v12H13z' fill='%23FF5B2E'/%3E%3C/svg%3E">
+<script>document.documentElement.className='js'</script>
+<style>
+/* ---------- 底子：和首页同一套 ---------- */
+/* 间距只用三个数：--m 左右边距，--sec 每段上下留白，--gap 标题、图、说明之间 */
+:root{color-scheme:light;color-scheme:only light;--bg:#F2F4F7;--fg:#111318;--fg2:#434A57;--line:#C6CDD7;--m:20px;--sec:48px;--near:40px;--gap:24px;--nav:56px;--tabs:52px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg);scroll-padding-top:calc(var(--nav) + var(--tabs))}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font:400 17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","HarmonyOS Sans SC","MiSans","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+h1,h2,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+em,s,u{font-style:normal;text-decoration:none}
+h1,h2{font-weight:600;white-space:nowrap}
+h1{font-size:clamp(35px,12vw,60px);line-height:1.16;letter-spacing:-.035em}
+h2{font-size:clamp(26px,8.3vw,40px);line-height:1.2;letter-spacing:-.025em}
+b{font-weight:600}
+.nb{white-space:nowrap}
+a{color:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #2A55F0;outline-offset:3px;border-radius:8px}
+
+/* 六个阶段的颜色：开头、切换条、标签、条目和衔接处都用它 */
+#need,[href="#need"]{--c:#B9D2FF;--t:#111318}
+#list,[href="#list"]{--c:#62CE93;--t:#111318}
+#sample{--c:#A9E8CD;--t:#111318}
+#deal,[href="#deal"]{--c:#FFD23D;--t:#111318}
+#make,[href="#make"]{--c:#2F62F6;--t:#fff}
+#live,[href="#live"]{--c:#FFA9C4;--t:#111318}
+#care,[href="#care"],#faq{--c:#fff;--t:#111318}
+#team{--c:#111318;--t:#fff}
+.ht{--k:#DCE8FF}.yy{--k:#8CDCA4}.hk{--k:#FFD23D}.bx{--k:#FFEB9C}
+
+/* ---------- 顶栏 ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:9;height:var(--nav);padding:0 var(--m);display:flex;align-items:center;gap:8px;background:var(--bg)}
+.logo{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:16px;text-decoration:none;margin-right:auto;white-space:nowrap}
+.logo svg{width:26px;height:26px;flex:none}
+.links{display:none}
+/* 手机上的菜单：不用脚本也能展开 */
+.menu summary{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;border-radius:12px;list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.menu nav{position:fixed;top:var(--nav);left:0;right:0;display:grid;padding:0 var(--m) 10px;background:var(--bg);border-bottom:3px solid var(--fg)}
+.menu nav a{display:flex;align-items:center;min-height:50px;border-top:1px solid var(--line);font-size:18px;font-weight:600;text-decoration:none}
+.menu nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:14px;background:var(--fg);color:var(--bg);font-weight:600;font-size:17px;text-decoration:none;white-space:nowrap;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.s{min-height:44px;padding:0 16px;font-size:15px;border-radius:12px}
+
+/* ---------- 开头：一个阶段一级，每一级的角上是企业确认 ---------- */
+main{padding-top:var(--nav)}
+.hero{display:grid;gap:var(--gap);padding:24px var(--m) max(0px,calc(var(--sec) - var(--tabs)))}
+.hero p{margin-top:14px;font-size:18px;color:var(--fg2)}
+.ic{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.gt{display:grid;place-items:center;width:27px;height:27px;border:3px solid #111318;border-radius:50%;background:#fff;color:#111318}
+.gt .ic{width:58%;height:58%;stroke-width:4}
+.way{--st:clamp(12px,4.9vw,24px);position:relative;display:grid;gap:5px;padding:5px;border-radius:20px;background:#111318}
+.way a{position:relative;display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:0 9px;min-height:53px;margin-left:calc(var(--i)*var(--st));padding:0 13px 0 17px;border-radius:12px;background:var(--c);color:var(--t);text-decoration:none}
+.way .no{font:700 16px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.way b{font-size:20px;white-space:nowrap}
+.way span{font-size:15px;font-weight:600;white-space:nowrap}
+.way svg{width:17px;height:17px;transition:transform .2s}
+.way .gt{position:absolute;left:-14px;top:-17px;z-index:1}
+.way .gt svg{width:58%;height:58%}
+.way a:last-of-type{row-gap:5px;padding-top:12px;padding-bottom:10px}
+.way a:focus-visible{outline-offset:-6px}
+/* 最后一级不止一年 */
+.yr{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr) auto;align-items:center;gap:4px;font-size:13px;font-weight:600;line-height:27px;text-align:center}
+.yr s{border-radius:6px;background:var(--k);white-space:nowrap}
+.lg{position:absolute;left:14px;bottom:13px;display:grid;justify-items:center;gap:3px;color:#fff;font-size:13px;font-weight:600;line-height:1.4;white-space:nowrap}
+.way .lg .gt{position:static}
+
+/* ---------- 阶段切换：一直留在顶上 ---------- */
+.tabs{position:sticky;top:var(--nav);z-index:8;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs ul{display:flex;justify-content:space-between;max-width:520px;padding:0 calc(var(--m) - 10px)}
+.js .tabs{transition:opacity .2s}
+.js .tabs:not(.show){opacity:0;visibility:hidden}
+.tabs a{display:grid;place-items:center;height:var(--tabs);font-size:15px;font-weight:600;text-decoration:none}
+.tabs span{padding:3px 7px;white-space:nowrap;border:2px solid transparent;border-radius:99px;transition:background-color .2s,color .2s}
+.tabs a[aria-current]{color:var(--t)}
+.tabs a[aria-current] span{background:var(--c);border-color:#111318}
+
+/* ---------- 每个阶段 ---------- */
+.dep{padding:var(--sec) var(--m)}
+#need,#sample,#deal,#make,#live{padding-bottom:var(--near)}
+#list,#deal,#make,#live,#care{padding-top:var(--near)}
+.tag{display:inline-block;margin-bottom:12px;padding:2px 13px;border:2px solid #111318;border-radius:99px;background:var(--c);color:var(--t);font-weight:600;font-size:16px}
+/* 隔一屏用栏目的颜色铺满 */
+.band{background:var(--c)}
+.band .tag{background:#fff;color:#111318}
+.band .rows p,.band .hd p{color:inherit}
+.band .rows li+li::before{border-color:rgba(17,19,24,.28)}
+.pic{margin-top:var(--gap);container-type:inline-size}
+.rows{margin:calc(var(--gap) - 8px) 0 -12px}
+.rows li{position:relative;display:grid;grid-template-columns:26px auto 1fr;align-items:start;gap:0 10px;padding:12px;margin:0 -12px;border-radius:12px;transition:background-color .2s}
+.rows li+li::before{content:"";position:absolute;inset:0 12px auto;border-top:1px solid var(--line)}
+.rows p,#team .hd p{color:var(--fg2)}
+.hd p{margin-top:12px}
+#team .rows li{grid-template-columns:26px 1fr}
+#team .rows p{grid-column:2}
+.rows p,.hero p,.hd p,.end p,.faq p,.faq summary,.then p{word-break:keep-all;overflow-wrap:anywhere}
+.rows li.on{background:#fff}
+.rows li.on::before,.rows li.on+li::before{opacity:0}
+.n{display:grid;place-items:center;width:25px;height:25px;border:2px solid #111318;border-radius:50%;background:#fff;color:#111318;font:700 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:background-color .2s,color .2s}
+.rows .n{margin-top:.1em}
+.rows li.on .n{background:var(--c);color:var(--t)}
+
+/* ---------- 阶段之间：这一阶段的成果，确认后带到下一阶段 ---------- */
+.then{position:relative;display:flex;align-items:center;gap:22px;margin:0 var(--m);padding:16px 0;font-weight:600}
+.then::before{content:"";position:absolute;left:33px;top:-14px;bottom:-14px;border-left:3px dotted #111318}
+.then>span{position:relative;display:grid;align-content:center;width:68px;height:68px;flex:none;padding:0 11px;border:3px solid #111318;border-radius:14px;background:var(--c);color:var(--t,#111318);font-size:16px;line-height:1.35}
+.then .gt{position:absolute;right:-13px;bottom:-9px}
+
+/* ---------- 示意图：只用通用的名称和状态 ---------- */
+.scr{padding:5px;border-radius:18px;background:#111318;font-size:14px;font-size:clamp(14px,2.45cqi,18px);line-height:1.4;font-weight:600;--d0:.45s}
+.scr[data-on]{--d0:.05s}
+.scr p{margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;height:2.7em;padding:0 1em}
+.scr .top{margin-bottom:5px;border-radius:13px 13px 8px 8px;background:var(--c);color:var(--t)}
+.bd{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;color:#111318}
+.cell{position:relative;grid-column:span 6;padding:.75em .9em .85em;border-radius:10px;background:var(--k,#fff);color:#111318;transition:opacity .25s}
+.h3{grid-column:span 3}
+.cell>b{display:block;margin-bottom:.35em}
+.scr .n{position:absolute;right:-5px;top:-12px;z-index:2}
+/* 示例内容，比栏目名轻一些 */
+.v{font-weight:400;opacity:.88;white-space:nowrap}
+.ok{color:#0A7A45}
+.ln{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.6em;min-height:1.9em;white-space:nowrap}
+.it2{display:flex;justify-content:space-between;align-items:center;gap:.5em;min-height:1.95em;white-space:nowrap}
+.sm,.warn,.blk{padding:0 .55em;border-radius:6px;background:var(--k);white-space:nowrap}
+.warn{border-radius:99px;background:#FF5B2E}
+.blk{padding:.25em .7em;border-radius:99px;background:#111318;color:#fff}
+/* 沟通：四项情况；分两条路；价格看流程复杂程度 */
+.two{display:grid;gap:0 1.1em}
+@container (min-width:420px){.two{grid-template-columns:1fr 1fr}}
+.fork{padding-top:.6em;text-align:center}
+.scr .fork>b{margin:0}
+.fork svg:not(.ic){display:block;width:100%;height:1.1em;fill:none;stroke:#111318;stroke-width:2}
+.fork p{display:grid;grid-template-columns:1fr 1fr;gap:.6em}
+.fork span{display:flex;justify-content:center;align-items:center;gap:.35em;height:2.4em;border:2px dashed #8D96A5;border-radius:8px;white-space:nowrap}
+.fork .yy{border:2px solid #111318;background:var(--k)}
+.sc3{display:grid;grid-template-columns:1fr 1.2fr 1.4fr;gap:.3em;text-align:center;white-space:nowrap}
+.sc3 span{height:2.2em;line-height:2.2em;border-radius:6px;background:#fff}
+.sc3 .on{background:#FFD23D;box-shadow:0 0 0 2px #111318}
+/* 梳理：部门、资料，汇成一张清单 */
+.sq{display:grid;grid-template-columns:1fr 1fr;gap:.35em;text-align:center}
+.sq span{height:2em;line-height:2em;border-radius:6px;background:var(--k);white-space:nowrap}
+.pap{display:grid;grid-template-columns:repeat(3,1fr);gap:.3em;margin:0 -.3em!important;text-align:center;white-space:nowrap}
+.pap>span{display:grid;align-content:space-between;justify-items:center;height:4.35em;padding:.45em 0 .65em;border:2px solid #111318;border-radius:4px .9em 4px 4px;background:#fff}
+.flat{padding:0}
+.tb{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 3.5em;border-radius:10px;overflow:hidden;background:#fff;text-align:center;white-space:nowrap}
+.tb>span{padding:.55em 0;border-bottom:2px solid #111318}
+.tb u{display:grid;place-items:center;min-height:2.3em;border-bottom:1px solid #DDE2E9}
+.tb u:nth-last-child(-n+5){border-bottom:0}
+.tb>:nth-child(5n){padding-right:.8em}
+/* 开发费：第一段是梳理费，其余分三次支付 */
+.pay{display:grid;grid-template-columns:1fr 2.6fr;gap:3px;padding:3px;border-radius:9px;background:#111318;text-align:center;white-space:nowrap}
+.pay span{padding:.28em 0;border-radius:6px;background:var(--k)}
+/* 方案：时间一段接一段 */
+.gan{display:grid;gap:.35em}
+.gan p{display:grid;grid-template-columns:2em 1fr;align-items:center;gap:.8em;white-space:nowrap}
+.gan p>span{position:relative;height:1.75em;border-radius:6px;background:#EEF1F5}
+.gan s{position:absolute;left:var(--x,0);width:var(--w);top:0;bottom:0;border-radius:6px;background:var(--k)}
+.gan small{position:absolute;right:31%;top:0;font-size:1em;line-height:1.75em}
+.gan svg{position:absolute;left:71.5%;top:.05em;width:1.65em;height:1.65em}
+/* 开发：设计稿是虚线，确认后变成真的页面 */
+.duo{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.5em}
+.duo b{display:block;margin-bottom:.4em;text-align:center}
+.ui{display:grid;grid-template-columns:1fr 1.7fr 1.7fr;grid-template-rows:.95em 1.75em 1.35em;gap:.28em;padding:.38em;border:2px solid #111318;border-radius:8px;background:#fff}
+.ui s{border-radius:4px;background:var(--k)}
+.ui s:nth-child(1){grid-column:1/-1;--k:#111318}
+.ui s:nth-child(2){grid-row:2/4;--k:#C6CDD7}
+.ui s:nth-child(3){--k:#2F62F6}
+.ui s:nth-child(4){--k:#FFD23D}
+.ui s:nth-child(5){grid-column:2/-1;--k:#8CDCA4}
+.ui.ds{border:2px dashed #8D96A5}
+.ui.ds s{--k:#E1E6ED}
+.duo .gt{margin-top:1.8em}
+.prg{display:grid;grid-template-columns:repeat(4,1fr);gap:.35em;text-align:center;white-space:nowrap}
+.prg p{padding:.3em 0 .4em;border:2px solid #111318;border-radius:8px;background:var(--k)}
+.prg small{display:block;font-size:max(13px,.86em);font-weight:400;line-height:1.3}
+.prg .todo{border:2px dashed #8D96A5}
+/* 上线：先查出有问题的，再导入；清单逐条打勾 */
+.imp{display:grid;grid-template-columns:1.1fr auto 1fr;align-items:center;gap:.5em}
+.box{padding:.55em .5em .6em;border-radius:8px;background:#fff;white-space:nowrap}
+.box b{display:block;margin-bottom:.1em}
+.rw{display:flex;align-items:center;gap:.5em;min-height:1.62em}
+.tks{display:flex;align-items:center;gap:.4em}
+.tks s{display:grid;place-items:center;width:1.9em;height:1.9em;border:2px solid #111318;border-radius:6px;background:#8CDCA4}
+.tks .blk{margin-left:auto}
+/* 服务：一条意见从提交到更新 */
+.brd,.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:.4em;text-align:center;white-space:nowrap}
+.brd p{padding:.35em .45em .5em;border-radius:8px;background:#EEF1F5}
+.brd s{display:grid;place-items:center;height:1.9em;margin-top:.3em;border:2px dashed #8D96A5;border-radius:6px}
+.brd .dn{border:2px solid #111318;background:#8CDCA4}
+.tri p{display:grid;justify-items:center;gap:.25em}
+/* 企业配合：哪些人参加哪几个阶段 */
+.mh,.mr{grid-column:span 6;display:grid;grid-template-columns:5em repeat(6,minmax(0,1fr));align-items:center;gap:.35em;padding:.55em .85em .55em .7em;white-space:nowrap}
+.mh{padding-top:.1em;padding-bottom:.1em;color:#fff;font-size:max(13px,.93em);text-align:center}
+.mh::before{content:""}
+.scr .mr>b{margin:0}
+.mr s{height:2em;border-radius:6px;background:#EEF1F5}
+.mr .u{border:2px solid #111318;background:var(--k)}
+.scr .mr .n{right:-18px;top:calc(50% - 12.5px)}
+.mr s:nth-of-type(1){--k:#B9D2FF}.mr s:nth-of-type(2){--k:#62CE93}.mr s:nth-of-type(3){--k:#FFD23D}.mr s:nth-of-type(4){--k:#2F62F6}.mr s:nth-of-type(5){--k:#FFA9C4}.mr s:nth-of-type(6){--k:#fff}
+
+/* ---------- 清单示例：三条常见流程，看写到多细。单选框压在切换条上，不靠脚本也能切换 ---------- */
+.doc .bd{position:relative}
+.doc input{position:absolute;z-index:1;top:.6em;left:.7em;width:calc((100% - 1.4em)/3);height:50px;margin:0;opacity:0;cursor:pointer}
+.doc #d2{left:calc(.7em + (100% - 1.4em)/3)}
+.doc #d3{left:calc(.7em + (100% - 1.4em)*2/3)}
+.doc .pickd{padding:.6em .7em}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid #111318;border-radius:10px;overflow:hidden}
+.seg label{display:grid;place-items:center;min-height:46px;white-space:nowrap;transition:background-color .15s,color .15s}
+.seg label+label{border-left:2px solid #111318}
+#d1:checked~.pickd label:nth-child(1),#d2:checked~.pickd label:nth-child(2),#d3:checked~.pickd label:nth-child(3){background:#111318;color:#fff}
+#d1:focus-visible~.pickd label:nth-child(1),#d2:focus-visible~.pickd label:nth-child(2),#d3:focus-visible~.pickd label:nth-child(3){outline:3px solid #2A55F0;outline-offset:-6px;border-radius:8px}
+.paper{display:none;grid-column:1/-1;gap:5px}
+#d1:checked~.w1,#d2:checked~.w2,#d3:checked~.w3{display:grid}
+.ph{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:.5em;border-bottom:2px solid #111318}
+.ph b{font-size:1.28em}
+.ps li{display:grid;grid-template-columns:1.1em minmax(0,1fr) auto;gap:.1em .5em;padding:.55em 0}
+.ps li+li{border-top:1px solid #DDE2E9}
+.ps li:last-child{padding-bottom:0}
+.ps em{align-self:start;padding:.06em .6em;border-radius:99px;background:#E6EAF0;font-size:.93em;white-space:nowrap}
+.ps .sys{background:#FFD23D}
+.ps p,.pr dd{color:#434A57;font-weight:400;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.ps p{grid-column:2/-1}
+.pr{display:grid;gap:.5em;margin:0}
+.pr div{display:grid;grid-template-columns:4.8em minmax(0,1fr)}
+.pr dd{margin:0}
+/* 清单确认后的用途 */
+.use{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:.35em;text-align:center;white-space:nowrap}
+.use span{padding:.28em 0;border:2px solid #111318;border-radius:8px;background:var(--k)}
+
+/* 指到哪一条，图上就亮哪一块 */
+.scr[data-on="1"] [data-r]:not([data-r="1"]),.scr[data-on="2"] [data-r]:not([data-r="2"]),
+.scr[data-on="3"] [data-r]:not([data-r="3"]),.scr[data-on="4"] [data-r]:not([data-r="4"]){opacity:.45}
+
+/* ---------- 常见问题 ---------- */
+.faq{margin-top:var(--gap)}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:58px;padding:8px 0;font-weight:600;font-size:18px;line-height:1.4;list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:11px;height:11px;margin:-6px 5px 0 0;border:solid #111318;border-width:0 2.6px 2.6px 0;transform:rotate(45deg);transition:transform .2s}
+.faq [open] summary::after{transform:translateY(5px) rotate(225deg)}
+.faq p{padding:0 34px 18px 0;color:var(--fg2)}
+
+/* ---------- 动效：确认一次，亮起下一级；图出现时一块块落好；指到哪一条，那一块再演一遍 ---------- */
+@keyframes lit{from{background:#2B303A;color:#98A1B0}}
+@keyframes pop{from{opacity:0;transform:scale(.3)}}
+@keyframes land{from{opacity:0;transform:translateY(22px)}}
+@keyframes drop{from{opacity:0;transform:translateY(-34px)}}
+@keyframes show{from{opacity:0}}
+@keyframes grow{from{transform:scaleX(0)}}
+.way a{animation:lit .3s calc(.25s + var(--i)*.26s) both}
+.way a .gt{animation:pop .28s calc(.08s + var(--i)*.26s) cubic-bezier(.3,1.5,.5,1) both}
+.yr{animation:show .3s 1.75s both}
+.js .pic:not(.seen) [data-r],.js .then:not(.seen)>span{opacity:0}
+.seen [data-r]{animation:land .5s cubic-bezier(.2,.8,.2,1) both}
+.seen .paper [data-r]{animation:show .3s both}
+.seen .bd>:nth-child(2){animation-delay:.08s}.seen .bd>:nth-child(3){animation-delay:.16s}.seen .bd>:nth-child(4){animation-delay:.24s}.seen .bd>:nth-child(5){animation-delay:.32s}
+.then.seen>span{animation:drop .45s cubic-bezier(.2,.8,.2,1) both}
+.then.seen .gt{animation:pop .3s .45s cubic-bezier(.3,1.5,.5,1) both}
+.run .a1{animation:show .25s var(--d0) both}.run .a2{animation:show .25s calc(var(--d0) + .22s) both}.run .a3{animation:show .25s calc(var(--d0) + .44s) both}.run .a4{animation:show .25s calc(var(--d0) + .66s) both}.run .a5{animation:show .25s calc(var(--d0) + .88s) both}
+.run .g1,.run .g2,.run .g3{transform-origin:left;animation:grow .4s var(--d0) cubic-bezier(.3,0,.2,1) both}
+.run .g2{animation-delay:calc(var(--d0) + .3s)}.run .g3{animation-delay:calc(var(--d0) + .6s)}
+
+/* ---------- 结尾 ---------- */
+.end{padding:var(--sec) var(--m);background:#FFD23D}
+.end p{margin-top:14px;color:#3B3524}
+.plan{margin-top:calc(var(--gap) + 8px);padding:0 8px 8px;border-radius:18px;background:#111318;color:#fff;font-weight:600;font-size:15px}
+.plan ul{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.plan li{min-height:70px;padding:9px 11px;border:2px dashed var(--c);border-radius:10px;white-space:nowrap}
+.plan li:first-child{border-style:solid;background:var(--c);color:#111318}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:20px}
+.go a:not(.btn){display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px}
+footer{display:flex;flex-wrap:wrap;gap:4px 20px;padding:20px var(--m) calc(20px + env(safe-area-inset-bottom));font-size:14px;line-height:24px;color:var(--fg2)}
+footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
+.sprite{position:absolute;width:0;height:0}
+
+@media (max-width:350px){.rows p{font-size:16px}.way a>svg{display:none}.way a{gap:0 7px;padding-right:11px}.way b{font-size:19px}.way span{font-size:14px}.lg{left:9px}.faq summary{font-size:16px}.faq p{padding-right:0}}
+@media (min-width:640px) and (max-width:959px) and (min-height:521px){
+  :root{--m:max(40px,calc((100vw - 760px)/2));--sec:68px;--near:52px;--gap:32px}
+  .hero{padding-top:36px}
+  .tag{margin-bottom:14px}
+  .hero p,.hd p,.end p{margin-top:16px}
+}
+/* ---------- 电脑：左边文字，右边图 ---------- */
+@media (min-width:960px),(min-width:640px) and (max-height:520px){
+  :root{--nav:72px;--tabs:56px;--m:clamp(28px,5.5vw,112px);--sec:clamp(60px,10.5vh,112px);--near:clamp(52px,8vh,84px)}
+  body{font-size:clamp(16px,1.25vw,20px)}
+  h1{font-size:clamp(44px,min(5.6vw,11vh),104px)}
+  h2{font-size:clamp(32px,min(3.3vw,7vh),60px)}
+  .links a{display:flex;align-items:center;min-height:44px;padding:0 11px;text-decoration:none;white-space:nowrap}
+  .links a:hover{text-decoration:underline;text-underline-offset:6px}
+  .links a[aria-current]{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+  .hero,.dep{grid-template-columns:minmax(0,41fr) minmax(0,55fr);column-gap:4vw}
+  .hero{align-items:center;min-height:calc(100vh - var(--nav) - var(--tabs));min-height:calc(100svh - var(--nav) - var(--tabs));padding-top:8px;padding-bottom:36px}
+  .hero p{margin-top:24px;font-size:clamp(17px,1.45vw,23px);max-width:21em}
+  .gt{width:38px;height:38px;border-width:4px}
+  .way{--st:clamp(24px,2.7vw,52px);gap:6px;padding:7px;border-radius:24px}
+  .way a{min-height:clamp(56px,9.7vh,100px);gap:0 clamp(12px,1.1vw,20px);padding:0 clamp(16px,1.6vw,28px) 0 clamp(24px,2vw,36px);border-radius:16px}
+  .way .no{font-size:clamp(18px,1.5vw,27px)}
+  .way b{font-size:clamp(22px,2vw,36px)}
+  .way span{font-size:clamp(16px,1.25vw,22px)}
+  .way a>svg{width:clamp(20px,1.8vw,28px);height:clamp(20px,1.8vw,28px)}
+  .way .gt{left:-19px;top:-23px}
+  .way a:last-of-type{align-content:center;row-gap:clamp(6px,1.2vh,12px);padding-top:clamp(10px,1.7vh,18px);padding-bottom:clamp(12px,2vh,20px)}
+  .yr{gap:6px;font-size:clamp(14px,1.05vw,18px);line-height:clamp(28px,4.6vh,42px)}
+  .yr s{border-radius:9px}
+  .lg{left:26px;bottom:26px;gap:8px;font-size:clamp(15px,1.15vw,19px)}
+  .tabs ul{justify-content:flex-start;gap:4px;max-width:none;padding:0 calc(var(--m) - 14px)}
+  .tabs a{font-size:17px;padding:0 3px}
+  .tabs span{padding:3px 14px}
+  .dep{display:grid;grid-template-rows:1fr auto auto 1fr}
+  .hd{grid-area:2/1}
+  .rows{grid-area:3/1;margin:26px 0 -13px}
+  .pic{grid-area:1/2/5/3;margin:0;align-self:center}
+  #sample{grid-template-rows:0 auto auto 1fr}
+  #sample .pic{align-self:start}
+  .rows li,#team .rows li{grid-template-columns:28px auto 1fr;padding:13px 16px;margin:0 -16px;gap:0 14px;cursor:default}
+  .rows li+li::before{inset:0 16px auto}
+  #team .rows b{min-width:5em}
+  #team .rows p{grid-column:auto}
+  .hd p{margin-top:20px;font-size:clamp(17px,1.45vw,23px)}
+  .then{display:grid;grid-template-columns:1fr auto 1fr;gap:30px;margin:0;padding:22px 0;font-size:clamp(18px,1.6vw,25px)}
+  .then::before{left:50%;top:-34px;bottom:auto;height:44px}
+  .then::after{content:"";position:absolute;left:50%;bottom:-34px;height:44px;border-left:3px dotted #111318}
+  .then>span{grid-column:2;width:84px;height:84px;padding:0 14px;font-size:20px;border-radius:18px}
+  .then .gt{right:-19px;bottom:-12px}
+  .scr{border-radius:22px;padding:7px}
+  .scr .top{margin-bottom:7px;border-radius:15px 15px 8px 8px}
+  .bd{gap:7px}
+  .cell{padding:1em 1.15em 1.1em}
+  .flat{padding:0}
+  .doc .pickd{padding:.8em .95em}
+  .doc input{top:.8em;left:.95em;width:calc((100% - 1.9em)/3)}
+  .doc #d2{left:calc(.95em + (100% - 1.9em)/3)}
+  .doc #d3{left:calc(.95em + (100% - 1.9em)*2/3)}
+  .paper{gap:7px}
+  .ps li{grid-template-columns:1.1em 4.6em minmax(0,1fr) auto;align-items:baseline;padding:.45em 0}
+  .ps p{grid-column:3;grid-row:1}
+  .ps em{grid-column:4}
+  .mr{padding:.75em 1.1em .75em .9em}
+  .mh{padding:.1em 1.1em .1em .9em}
+  .scr .mr .n{right:-21px;top:calc(50% - 14px)}
+  .n{width:28px;height:28px;font-size:14px}
+  #faq{grid-template-rows:none;align-items:start}
+  #faq .hd,.faq{grid-area:auto;margin:0}
+  .faq summary{min-height:66px;font-size:clamp(18px,1.4vw,23px)}
+  .end{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,55fr);column-gap:4vw;align-items:center}
+  .plan{margin:0;padding:0 10px 10px;border-radius:22px;font-size:clamp(17px,1.3vw,22px)}
+  .plan ul{gap:10px}
+  .plan li{min-height:clamp(100px,15vh,150px);padding:14px 18px}
+  .end p{margin-top:20px;font-size:clamp(17px,1.45vw,23px)}
+  .go{margin-top:30px}
+}
+@media (min-width:960px){.nav{gap:28px}.links{display:flex;gap:2px;font-size:15px}.menu{display:none}}
+@media (max-height:520px){.menu nav{position:absolute;grid-template-columns:1fr 1fr;column-gap:28px}}
+@media (max-height:520px){
+  :root{--tabs:48px;--sec:40px;--near:40px}
+  html{scroll-padding-top:var(--tabs)}
+  .nav{position:absolute}
+  .tabs{top:0}
+  .hero{min-height:0}
+}
+@media (min-width:640px) and (max-width:959px) and (max-height:520px){
+  :root{--nav:56px;--m:28px;--sec:28px;--near:28px}
+  h1{font-size:34px}
+  h2{font-size:26px}
+  .hero{padding-bottom:20px}
+  .hero p{margin-top:14px}
+  .gt{width:27px;height:27px;border-width:3px}
+  .way{--st:18px;gap:4px;padding:5px;border-radius:18px}
+  .way a{min-height:40px;padding:0 12px 0 34px;border-radius:10px}
+  .way b{font-size:18px}
+  .way span{font-size:14px}
+  .way .gt{left:-14px;top:-16px}
+  .yr{font-size:13px;line-height:24px}
+  .lg{left:16px;bottom:12px;gap:3px;font-size:13px}
+  .tabs a{font-size:15px}
+  .rows{margin:12px 0 -9px}
+  .rows li,#team .rows li{padding:9px 12px;margin:0 -12px;gap:0 10px}
+  .then::before{top:-16px;height:26px}
+  .then::after{bottom:-16px;height:26px}
+  .then>span{width:68px;height:68px;padding:0 11px;font-size:16px}
+  .then .gt{right:-13px;bottom:-9px}
+  .plan li{min-height:72px;padding:9px 12px}
+}
+@media (hover:hover){.btn:hover{transform:translateY(-1px)}.way a:hover>svg{transform:translateY(4px)}.faq summary:hover{text-decoration:underline;text-underline-offset:6px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.js .pic:not(.seen) [data-r],.js .then:not(.seen)>span{opacity:1}}
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-dn" viewBox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7"/></symbol>
+  <symbol id="i-go" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 22V3h13l-3 5 3 5H5" fill="#FF5B2E"/></symbol>
+</svg>
+
+<header class="nav">
+  <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#111318"/><path d="M5 5h13v10H5z" fill="#2A55F0"/><path d="M18 5h9v10h-9z" fill="#B9D2FF"/><path d="M5 15h8v12H5z" fill="#FFD23D"/><path d="M13 15h14v12H13z" fill="#FF5B2E"/></svg>【公司名称】</a>
+  <nav class="links" aria-label="网站导航"><a href="departments.html">系统功能</a><a href="process.html" aria-current="page">服务流程</a><a href="pricing.html">报价说明</a><a href="compare.html">方案对比</a><a href="ai.html">AI 应用</a><a href="cases.html">客户案例</a></nav>
+  <a class="btn s" href="index.html#talk">微信咨询</a>
+  <details class="menu"><summary aria-label="菜单"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav aria-label="网站导航"><a href="departments.html">系统功能</a><a href="process.html" aria-current="page">服务流程</a><a href="pricing.html">报价说明</a><a href="compare.html">方案对比</a><a href="ai.html">AI 应用</a><a href="cases.html">客户案例</a></nav></details>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <h1>每个阶段，<br>由企业确认。</h1>
+      <p>企业数据中台，即全公司共用的定制&nbsp;CRM。从沟通到长期服务，共分六个阶段；每个阶段都有明确成果，确认后再进入下一阶段。</p>
+    </div>
+    <!-- 左边是阶段，右边是这个阶段的成果；两级之间的对勾是企业确认 -->
+    <div class="way">
+      <a href="#need" style="--i:0"><em class="no">1</em><b>沟通需求</b><span>参考价格</span><svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg></a>
+      <a href="#list" style="--i:1"><em class="gt" aria-hidden="true"><svg class="ic"><use href="#i-ok"/></svg></em><em class="no">2</em><b>梳理流程</b><span>流程清单</span><svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg></a>
+      <a href="#deal" style="--i:2"><em class="gt" aria-hidden="true"><svg class="ic"><use href="#i-ok"/></svg></em><em class="no">3</em><b>方案签约</b><span>书面合同</span><svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg></a>
+      <a href="#make" style="--i:3"><em class="gt" aria-hidden="true"><svg class="ic"><use href="#i-ok"/></svg></em><em class="no">4</em><b>设计开发</b><span>试用版本</span><svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg></a>
+      <a href="#live" style="--i:4"><em class="gt" aria-hidden="true"><svg class="ic"><use href="#i-ok"/></svg></em><em class="no">5</em><b>试用上线</b><span>正式系统</span><svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg></a>
+      <a href="#care" style="--i:5"><em class="gt" aria-hidden="true"><svg class="ic"><use href="#i-ok"/></svg></em><em class="no">6</em><b>长期服务</b><span>持续升级</span><svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg><u class="yr" aria-hidden="true"><s style="--k:#DCE8FF">第一年</s><s style="--k:#B9D2FF">第二年</s><s style="--k:#86AEFF">第三年</s><svg class="ic"><use href="#i-go"/></svg></u></a>
+      <div class="lg" aria-hidden="true"><em class="gt"><svg class="ic"><use href="#i-ok"/></svg></em>企业确认</div>
+    </div>
+  </section>
+
+  <div class="deps">
+    <nav class="tabs" aria-label="按阶段查看"><ul>
+      <li><a href="#need"><span>沟通</span></a></li><li><a href="#list"><span>梳理</span></a></li><li><a href="#deal"><span>方案</span></a></li><li><a href="#make"><span>开发</span></a></li><li><a href="#live"><span>上线</span></a></li><li><a href="#care"><span>服务</span></a></li>
+    </ul></nav>
+
+    <!-- 图里带 data-r 的是一块，数字对应左边第几条 -->
+    <section class="dep band" id="need">
+      <div class="hd"><span class="tag">沟通需求</span><h2>是否需要定制，<br>先沟通再判断。</h2></div>
+      <div class="pic" aria-hidden="true"><div class="scr">
+        <div class="top"><b>沟通需求</b><span>第一阶段</span></div>
+        <div class="bd">
+          <div class="cell two" data-r="1"><em class="n">1</em><p class="ln">所属行业<span class="v a1">制造、贸易、服务等</span></p><p class="ln">主要流程<span class="v a1">从接单到收款</span></p><p class="ln">管理方式<span class="v a2">Excel、纸质单据</span></p><p class="ln">现有问题<span class="v a2">数据分散，难以核对</span></p></div>
+          <div class="cell fork" data-r="2"><em class="n">2</em><b>是否适合定制</b><svg viewBox="0 0 100 10" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M50 0V5M24 10V5H76V10"/></svg><p><span class="yy a1">适合定制<svg class="ic"><use href="#i-ok"/></svg></span><span>无需定制</span></p></div>
+          <div class="cell bx" data-r="3"><em class="n">3</em><b>参考价格</b><p class="sc3"><span>流程简单</span><span class="on a2">流程较多</span><span>流程复杂</span></p></div>
+        </div>
+      </div></div>
+      <ol class="rows">
+        <li><em class="n">1</em><b>了解</b><p>所属行业、主要流程、管理方式，以及待解决的问题。</p></li>
+        <li><em class="n">2</em><b>判断</b><p>成品软件可以满足的，直接说明，无需定制。</p></li>
+        <li><em class="n">3</em><b>报价</b><p>适合定制的，按流程复杂程度，提供参考价格和梳理费。</p></li>
+      </ol>
+    </section>
+
+    <div class="then" style="--c:#B9D2FF"><span>参考<br>价格<em class="gt" aria-hidden="true"><svg class="ic"><use href="#i-ok"/></svg></em></span><p>签订梳理协议、支付梳理费后，开始梳理流程。</p></div>
+
+    <section class="dep" id="list">
+      <div class="hd"><span class="tag">梳理流程</span><h2>逐项梳理业务，<br>形成流程清单。</h2></div>
+      <div class="pic" aria-hidden="true"><div class="scr">
+        <div class="top"><b>梳理流程</b><span>第二阶段</span></div>
+        <div class="bd">
+          <div class="cell h3" data-r="1"><em class="n">1</em><b>各项业务</b><p class="sq"><span class="a1" style="--k:#2F62F6;color:#fff">销售</span><span class="a2" style="--k:#62CE93">采购</span><span class="a3" style="--k:#FFD23D">财务</span><span class="a4" style="--k:#FFA9C4">项目</span></p></div>
+          <div class="cell h3 ht" data-r="2"><em class="n">2</em><b>现有资料</b><p class="pap"><span class="a1">表格<span class="v">Excel</span></span><span class="a2">单据<span class="v">纸质</span></span><span class="a3">报表<span class="v">每月</span></span></p></div>
+          <div class="cell flat" data-r="3"><em class="n">3</em><div class="tb"><span>流程</span><span>步骤</span><span>审批人</span><span>权限</span><span>确认</span><u>付款申请</u><u><span class="v">5 步</span></u><u><span class="v">主管</span></u><u><span class="v">财务</span></u><u><svg class="ic ok a1"><use href="#i-ok"/></svg></u><u>订单交付</u><u><span class="v">5 步</span></u><u><span class="v">主管</span></u><u><span class="v">销售</span></u><u><svg class="ic ok a3"><use href="#i-ok"/></svg></u><u>工资核算</u><u><span class="v">5 步</span></u><u><span class="v">总经理</span></u><u><span class="v">人事</span></u><u><svg class="ic ok a5"><use href="#i-ok"/></svg></u></div></div>
+          <div class="cell" data-r="4"><em class="n">4</em><b>开发费</b><p class="pay"><span class="a1" style="--k:#62CE93">梳理费</span><span class="a2" style="--k:#FFEB9C">其余分三次支付</span></p></div>
+        </div>
+      </div></div>
+      <ol class="rows">
+        <li><em class="n">1</em><b>访谈</b><p>与各项业务的负责人沟通，了解实际工作步骤。</p></li>
+        <li><em class="n">2</em><b>资料</b><p>收集正在使用的 Excel&nbsp;表格、纸质单据和报表。</p></li>
+        <li><em class="n">3</em><b>清单</b><p>即需求说明，逐条列出步骤、审批人、权限、报表和计算规则，作为开发和验收依据。</p></li>
+        <li><em class="n">4</em><b>费用</b><p><span class="nb">流程简单 3,000 元，</span><wbr><span class="nb">流程较多 6,000 元，</span><wbr><span class="nb">流程复杂 1 万元；</span><wbr>签约后抵扣开发费。</p></li>
+      </ol>
+    </section>
+
+    <!-- 清单示例：三条流程都写在这里，切换只靠单选框和样式 -->
+    <section class="dep band" id="sample" data-tab="list">
+      <div class="hd"><span class="tag">清单示例</span><h2>每条流程，<br>写到可以验收。</h2><p>以下为三条常见流程的示例，实际内容按企业情况整理。</p></div>
+      <div class="pic"><div class="scr doc">
+        <div class="top"><b>流程清单</b><span>示例</span></div>
+        <div class="bd">
+          <input type="radio" name="doc" id="d1" checked><input type="radio" name="doc" id="d2"><input type="radio" name="doc" id="d3">
+          <div class="cell pickd"><div class="seg"><label for="d1">付款申请</label><label for="d2">订单交付</label><label for="d3">工资核算</label></div></div>
+          <div class="paper w1">
+            <div class="cell" data-r="1"><em class="n">1</em><p class="ph"><b>付款申请</b><span class="v">共 5 步</span></p><ol class="ps"><li><b>1</b><b>提交申请</b><em>经办人</em><p>填写收款方、金额和用途，上传发票。</p></li><li><b>2</b><b>核对</b><em class="sys">系统自动</em><p>金额与合同、发票不一致的，不能提交。</p></li><li><b>3</b><b>审批</b><em>主管</em><p>超出预算的，由总经理审批。</p></li><li><b>4</b><b>付款</b><em>财务</em><p>付款后，上传付款凭证。</p></li><li><b>5</b><b>计入成本</b><em class="sys">系统自动</em><p>计入对应的项目或部门。</p></li></ol></div>
+            <div class="cell" data-r="2"><em class="n">2</em><dl class="pr"><div><dt>查看权限</dt><dd>经办人查看本人申请，财务、总经理查看全部。</dd></div><div><dt>提醒</dt><dd>超过约定时间未审批，提醒审批人。</dd></div><div><dt>报表</dt><dd>每月付款汇总，按项目、部门查看。</dd></div><div><dt>计算规则</dt><dd>未付金额 = 合同金额 − 已付金额</dd></div></dl></div>
+          </div>
+          <div class="paper w2">
+            <div class="cell" data-r="1"><em class="n">1</em><p class="ph"><b>订单交付</b><span class="v">共 5 步</span></p><ol class="ps"><li><b>1</b><b>录入订单</b><em>销售</em><p>填写客户、商品、数量、价格和交期；低于约定价格的，由主管审批。</p></li><li><b>2</b><b>核对库存</b><em class="sys">系统自动</em><p>库存不足的，列入采购清单。</p></li><li><b>3</b><b>备货发货</b><em>仓库</em><p>核对数量，发货后库存自动减少。</p></li><li><b>4</b><b>确认签收</b><em>销售</em><p>上传签收单，应收款自动列出。</p></li><li><b>5</b><b>核算利润</b><em class="sys">系统自动</em><p>货款和费用登记后，自动计算。</p></li></ol></div>
+            <div class="cell" data-r="2"><em class="n">2</em><dl class="pr"><div><dt>查看权限</dt><dd>销售查看本人订单，采购价仅指定人员可见。</dd></div><div><dt>提醒</dt><dd>临近交期未发货，提醒销售和仓库。</dd></div><div><dt>报表</dt><dd>订单、发货和欠款汇总，按客户查看。</dd></div><div><dt>计算规则</dt><dd>利润 = 收入 − 采购 − 运费 − 提成</dd></div></dl></div>
+          </div>
+          <div class="paper w3">
+            <div class="cell" data-r="1"><em class="n">1</em><p class="ph"><b>工资核算</b><span class="v">共 5 步</span></p><ol class="ps"><li><b>1</b><b>汇总考勤</b><em class="sys">系统自动</em><p>汇总出勤、请假和加班。</p></li><li><b>2</b><b>计算提成</b><em class="sys">系统自动</em><p>按已收款金额和约定比例计算。</p></li><li><b>3</b><b>核对</b><em>人事</em><p>核对入职、离职和调薪。</p></li><li><b>4</b><b>审批</b><em>总经理</em><p>审批通过后，不能修改。</p></li><li><b>5</b><b>发放</b><em>财务</em><p>发放后，员工可查看本人工资条。</p></li></ol></div>
+            <div class="cell" data-r="2"><em class="n">2</em><dl class="pr"><div><dt>查看权限</dt><dd>工资仅人事、财务、总经理可见。</dd></div><div><dt>提醒</dt><dd>每月发放日之前，提醒人事核对。</dd></div><div><dt>报表</dt><dd>每月工资汇总，按部门查看。</dd></div><div><dt>计算规则</dt><dd>实发 = 底薪 + 提成 − 请假 − 社保 − 个税</dd></div></dl></div>
+          </div>
+          <div class="cell ht" data-r="3"><em class="n">3</em><p class="use"><span class="a1" style="--k:#fff">企业确认</span><svg class="ic" aria-hidden="true"><use href="#i-go"/></svg><span class="a2" style="--k:#fff">写入合同</span><svg class="ic" aria-hidden="true"><use href="#i-go"/></svg><span class="a3" style="--k:#8CDCA4">逐条验收</span></p></div>
+        </div>
+      </div></div>
+      <ol class="rows">
+        <li><em class="n">1</em><b>步骤</b><p>写明先后顺序、负责人和需要填写的内容。</p></li>
+        <li><em class="n">2</em><b>规则</b><p>写明权限、提醒、报表和计算方式。</p></li>
+        <li><em class="n">3</em><b>用途</b><p>企业逐条确认后，写入开发合同；开发完成后，按清单逐条验收。</p></li>
+      </ol>
+    </section>
+
+    <div class="then" style="--c:#62CE93"><span>流程<br>清单<em class="gt" aria-hidden="true"><svg class="ic"><use href="#i-ok"/></svg></em></span><p>企业确认后，开始设计方案。</p></div>
+
+    <section class="dep band" id="deal">
+      <div class="hd"><span class="tag">方案签约</span><h2>先确认方案，<br>再签订合同。</h2></div>
+      <div class="pic" aria-hidden="true"><div class="scr">
+        <div class="top"><b>方案签约</b><span>第三阶段</span></div>
+        <div class="bd">
+          <div class="cell h3" data-r="1"><em class="n">1</em><b>系统方案</b><p class="it2">系统功能<svg class="ic ok a1"><use href="#i-ok"/></svg></p><p class="it2">使用权限<svg class="ic ok a2"><use href="#i-ok"/></svg></p><p class="it2">数据导入<svg class="ic ok a3"><use href="#i-ok"/></svg></p></div>
+          <div class="cell h3 bx" data-r="2"><em class="n">2</em><b>总价</b><p class="it2">开发费<span class="v a1">已列明</span></p><p class="it2">付款方式<span class="v a2">分三次</span></p><p class="it2">不含费用<span class="v a3">已列明</span></p></div>
+          <div class="cell" data-r="3"><em class="n">3</em><b>时间安排</b><div class="gan"><p>开发<span><s class="g1" style="--w:50%;--k:#86AEFF"></s></span></p><p>试用<span><s class="g2" style="--x:50%;--w:21%;--k:#8CDCA4"></s></span></p><p>上线<span><small class="a4">预计上线时间</small><svg class="ic a4"><use href="#i-flag"/></svg></span></p></div></div>
+        </div>
+      </div></div>
+      <ol class="rows">
+        <li><em class="n">1</em><b>方案</b><p>说明系统功能、使用权限和数据导入方式。</p></li>
+        <li><em class="n">2</em><b>总价</b><p>列明开发费和不含的费用。梳理费抵扣开发费，其余在签约、试用、验收时，分三次支付。</p></li>
+        <li><em class="n">3</em><b>时间</b><p>列明各阶段安排、预计上线时间。</p></li>
+      </ol>
+    </section>
+
+    <div class="then" style="--c:#FFD23D"><span>书面<br>合同<em class="gt" aria-hidden="true"><svg class="ic"><use href="#i-ok"/></svg></em></span><p>流程清单写入合同，签约后开始开发。</p></div>
+
+    <section class="dep" id="make">
+      <div class="hd"><span class="tag">设计开发</span><h2>开发期间，<br>定期演示进度。</h2></div>
+      <div class="pic" aria-hidden="true"><div class="scr">
+        <div class="top"><b>设计开发</b><span>第四阶段</span></div>
+        <div class="bd">
+          <div class="cell duo" data-r="1"><em class="n">1</em><div><b>设计稿</b><div class="ui ds"><s></s><s></s><s></s><s></s><s></s></div></div><em class="gt a1"><svg class="ic"><use href="#i-ok"/></svg></em><div><b>系统页面</b><div class="ui a2"><s></s><s></s><s></s><s></s><s></s></div></div></div>
+          <div class="cell" data-r="2"><em class="n">2</em><b>功能演示</b><div class="prg"><p class="yy a1">订单<small>已确认</small></p><p class="yy a2">合同<small>已确认</small></p><p class="hk a3">收款<small>演示中</small></p><p class="todo">报表<small>开发中</small></p></div></div>
+          <div class="cell h3" data-r="3"><em class="n">3</em><b>逐项测试</b><p class="it2">金额<svg class="ic ok a1"><use href="#i-ok"/></svg></p><p class="it2">权限<svg class="ic ok a2"><use href="#i-ok"/></svg></p><p class="it2">审批<svg class="ic ok a3"><use href="#i-ok"/></svg></p></div>
+          <div class="cell h3 ht" data-r="4"><em class="n">4</em><b>新需求</b><p class="it2">提供报价<svg class="ic ok a1"><use href="#i-ok"/></svg></p><p class="it2">企业确认<svg class="ic ok a2"><use href="#i-ok"/></svg></p><p class="it2">加入开发<svg class="ic a3"><use href="#i-go"/></svg></p></div>
+        </div>
+      </div></div>
+      <ol class="rows">
+        <li><em class="n">1</em><b>界面</b><p>先提供主要页面的设计稿，确认后开发。</p></li>
+        <li><em class="n">2</em><b>演示</b><p>已完成的功能定期演示，及时确认和调整。</p></li>
+        <li><em class="n">3</em><b>测试</b><p>金额、权限和审批，逐项测试。</p></li>
+        <li><em class="n">4</em><b>变更</b><p>清单外的新需求，先报价，确认后开发。</p></li>
+      </ol>
+    </section>
+
+    <div class="then" style="--c:#2F62F6;--t:#fff"><span>试用<br>版本<em class="gt" aria-hidden="true"><svg class="ic"><use href="#i-ok"/></svg></em></span><p>功能全部完成后，交付企业试用。</p></div>
+
+    <section class="dep band" id="live">
+      <div class="hd"><span class="tag">试用上线</span><h2>验收通过，<br>正式上线。</h2></div>
+      <div class="pic" aria-hidden="true"><div class="scr">
+        <div class="top"><b>试用上线</b><span>第五阶段</span></div>
+        <div class="bd">
+          <div class="cell imp ht" data-r="1"><em class="n">1</em><div class="box"><b>原有表格</b><p class="rw"><span class="v">客户 A</span></p><p class="rw"><span class="v">客户 A</span><span class="warn a1">重复</span></p><p class="rw"><span class="v">客户 B</span></p></div><svg class="ic a2"><use href="#i-go"/></svg><div class="box"><b>企业数据中台</b><p class="it2">数量<span class="sm yy a3">一致</span></p><p class="it2">金额<span class="sm yy a4">一致</span></p></div></div>
+          <div class="cell h3" data-r="2"><em class="n">2</em><b>岗位培训</b><p class="it2">业务<svg class="ic ok a1"><use href="#i-ok"/></svg></p><p class="it2">财务<svg class="ic ok a2"><use href="#i-ok"/></svg></p><p class="it2">管理<svg class="ic ok a3"><use href="#i-ok"/></svg></p></div>
+          <div class="cell h3" data-r="3"><em class="n">3</em><b>实际业务试用</b><p class="it2">新系统<span class="sm hk a1">试用</span></p><p class="it2">原有方式<span class="sm yy a2">保留</span></p><p class="it2">问题<span class="sm ht a3">已修改</span></p></div>
+          <div class="cell" data-r="4"><em class="n">4</em><b>按清单验收</b><p class="tks"><s><svg class="ic a1"><use href="#i-ok"/></svg></s><s><svg class="ic a2"><use href="#i-ok"/></svg></s><s><svg class="ic a3"><use href="#i-ok"/></svg></s><s><svg class="ic a4"><use href="#i-ok"/></svg></s><s><svg class="ic a5"><use href="#i-ok"/></svg></s><span class="blk a5">正式上线</span></p></div>
+        </div>
+      </div></div>
+      <ol class="rows">
+        <li><em class="n">1</em><b>导入</b><p>原有数据检查后，导入企业数据中台，核对数量和金额。</p></li>
+        <li><em class="n">2</em><b>培训</b><p>按岗位培训，并提供操作说明。</p></li>
+        <li><em class="n">3</em><b>试用</b><p>用实际业务试用，原有方式照常使用。</p></li>
+        <li><em class="n">4</em><b>验收</b><p>按流程清单逐项核对，合同内容全部完成后，正式上线。</p></li>
+      </ol>
+    </section>
+
+    <div class="then" style="--c:#FFA9C4"><span>正式<br>系统<em class="gt" aria-hidden="true"><svg class="ic"><use href="#i-ok"/></svg></em></span><p>正式上线后，开始第一年服务。</p></div>
+
+    <section class="dep" id="care">
+      <div class="hd"><span class="tag">长期服务</span><h2>上线之后，<br>长期跟进优化。</h2></div>
+      <div class="pic" aria-hidden="true"><div class="scr">
+        <div class="top"><b>长期服务</b><span>第六阶段</span></div>
+        <div class="bd">
+          <div class="cell" data-r="1"><em class="n">1</em><b>问题和建议</b><div class="brd"><p>待处理<s class="a1"><span class="v">新增报表</span></s></p><p>处理中<s class="a2"><span class="v">调整流程</span></s></p><p>已更新<s class="dn a3"><svg class="ic"><use href="#i-ok"/></svg></s></p></div></div>
+          <div class="cell bx" data-r="2"><em class="n">2</em><div class="tri"><p>新增报表<span class="blk a1">计&nbsp;1&nbsp;项</span></p><p>调整流程<span class="blk a2">计&nbsp;1&nbsp;项</span></p><p>新增流程<span class="blk a3">另行报价</span></p></div></div>
+          <div class="cell h3" data-r="3"><em class="n">3</em><b>系统更新</b><p class="it2">备份<svg class="ic ok a1"><use href="#i-ok"/></svg></p><p class="it2">测试<svg class="ic ok a2"><use href="#i-ok"/></svg></p><p class="it2">更新<svg class="ic ok a3"><use href="#i-ok"/></svg></p></div>
+          <div class="cell h3 ht" data-r="4"><em class="n">4</em><b>每季度回访</b><p class="sq" style="--k:#fff"><span class="a1">一季度</span><span class="a2">二季度</span><span class="a3">三季度</span><span class="a4">四季度</span></p></div>
+        </div>
+      </div></div>
+      <ol class="rows">
+        <li><em class="n">1</em><b>反馈</b><p>问题和建议在系统内提交，处理进度可查询。</p></li>
+        <li><em class="n">2</em><b>评估</b><p>先确认内容和项数。<wbr>现有流程增加步骤，<wbr><span class="nb">计&nbsp;1&nbsp;项；</span><wbr>新增整条流程，<wbr><span class="nb">另行报价。</span></p></li>
+        <li><em class="n">3</em><b>更新</b><p>更新前先备份和测试，完成后说明调整内容。</p></li>
+        <li><em class="n">4</em><b>回访</b><p>每季度回访一次，确认需要优化的内容。</p></li>
+      </ol>
+    </section>
+  </div>
+
+  <section class="dep" id="team">
+    <div class="hd"><span class="tag">企业配合</span><h2>指定一名负责人，<br>统一对接。</h2><p>规模较小的企业，可由一人兼任多个角色。</p></div>
+    <div class="pic" aria-hidden="true"><div class="scr">
+      <div class="top"><b>参与人员</b><span>参与阶段</span></div>
+      <div class="bd">
+        <p class="mh"><span>沟通</span><span>梳理</span><span>方案</span><span>开发</span><span>上线</span><span>服务</span></p>
+        <div class="cell mr" data-r="1"><em class="n">1</em><b>企业负责人</b><s class="u a1"></s><s></s><s class="u a2"></s><s></s><s class="u a3"></s><s></s></div>
+        <div class="cell mr" data-r="2"><em class="n">2</em><b>项目负责人</b><s class="u a1"></s><s class="u a1"></s><s class="u a2"></s><s class="u a2"></s><s class="u a3"></s><s class="u a3"></s></div>
+        <div class="cell mr" data-r="3"><em class="n">3</em><b>业务负责人</b><s></s><s class="u a1"></s><s></s><s class="u a2"></s><s class="u a3"></s><s></s></div>
+        <div class="cell mr" data-r="4"><em class="n">4</em><b>使用人员</b><s></s><s></s><s></s><s></s><s class="u a2"></s><s class="u a3"></s></div>
+      </div>
+    </div></div>
+    <ol class="rows">
+      <li><em class="n">1</em><b>企业负责人</b><p>确认方案和合同，参加验收。</p></li>
+      <li><em class="n">2</em><b>项目负责人</b><p>由企业指定，全程参与，汇总各方意见。</p></li>
+      <li><em class="n">3</em><b>业务负责人</b><p>说明所负责的流程，核对清单，参加演示、试用和验收。</p></li>
+      <li><em class="n">4</em><b>使用人员</b><p>参加培训和试用，提交使用中的问题。</p></li>
+    </ol>
+  </section>
+
+  <section class="dep" id="faq">
+    <div class="hd"><span class="tag">常见问题</span><h2>关于流程，<br>常见问题解答。</h2></div>
+    <div class="faq">
+      <details open><summary>没有整理过业务流程，可以定制吗？</summary><p>可以。流程由我们协助梳理，企业说明实际工作方式即可。</p></details>
+      <details><summary>梳理完成后，可以不签订开发合同吗？</summary><p>可以。流程清单归企业所有，梳理费不予退还。</p></details>
+      <details><summary>多久可以上线？</summary><p>流程越多、规则越复杂，所需时间越长。流程清单确认后，在方案中写明预计上线时间。</p></details>
+      <details><summary>开发期间可以调整需求吗？</summary><p>可以。清单内的细节，在设计稿和演示阶段调整；清单外的新需求，先说明费用和对上线时间的影响，确认后开发。</p></details>
+      <details><summary>功能是分批交付，还是一次交付？</summary><p>一次完整交付。合同约定的内容全部完成，验收通过后正式上线。</p></details>
+      <details><summary>更换系统会影响日常工作吗？</summary><p>试用期间，原有表格或软件照常使用。验收通过后，再切换到新系统。</p></details>
+      <details><summary>不在同一城市，可以合作吗？</summary><p>可以。沟通、梳理、演示、培训和验收均可在线进行；需要到现场的，差旅费在协议或报价中列明。</p></details>
+      <details><summary>企业资料如何保密？</summary><p>可以签订保密协议。企业资料仅用于本项目；未经企业同意，不作为案例公开。<br>使用&nbsp;AI&nbsp;工具整理资料，<wbr>须经企业同意，<wbr><span class="nb">并先删除姓名、电话等个人信息。</span></p></details>
+      <details><summary>上线后的故障修复，需要另外付费吗？</summary><p>第一年和续费期间，不另外收费，也不计入升级项数。</p></details>
+    </div>
+  </section>
+
+  <section class="end">
+    <div><h2>第一步，<br>从沟通开始。</h2>
+    <p>介绍现有管理方式即可，无需提前准备需求文档。</p>
+    <div class="go"><a class="btn" href="index.html#talk">微信咨询</a><a href="pricing.html">报价说明</a><a href="cases.html">客户案例</a></div></div>
+    <div class="plan" aria-hidden="true"><div class="top"><b>定制流程</b><span>六个阶段</span></div><ul><li style="--c:#B9D2FF">沟通</li><li style="--c:#62CE93">梳理</li><li style="--c:#FFD23D">方案</li><li style="--c:#86AEFF">开发</li><li style="--c:#FFA9C4">上线</li><li style="--c:#fff">服务</li></ul></div>
+  </section>
+</main>
+<footer><span>【公司名称】</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">【备案号待填】</a></footer>
+
+<script>
+(() => {
+'use strict';
+const $$ = (s, p = document) => [...p.querySelectorAll(s)];
+let at = ''; const moved = e => { const p = e.screenX + ',' + e.screenY, m = p !== at; at = p; return m }; // 页面滚动时鼠标没动也会触发，位置变了才算
+
+/* 手机菜单：点了链接、点到别处就收起 */
+const menu = document.querySelector('.menu');
+document.addEventListener('click', e => { if (menu.open && (e.target.closest('.menu a') || !menu.contains(e.target))) menu.open = false });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') menu.open = false });
+
+/* 图滚到眼前：一块块落好，图里的小动作跟着演一遍 */
+const run = b => { b.classList.remove('run'); void b.offsetWidth; b.classList.add('run') };
+const seen = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  seen.unobserve(e.target); e.target.classList.add('seen'); $$('[data-r]', e.target).forEach(run);
+}), {threshold: .3});
+$$('.pic,.then').forEach(e => seen.observe(e));
+
+/* 开头那几级滚过去了，顶上才出现切换；看到哪个阶段就亮哪个 */
+new IntersectionObserver(([e]) => document.querySelector('.tabs').classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 200), {rootMargin: '-90px 0px 0px 0px'}).observe(document.querySelector('.way'));
+const spy = Math.round(Math.min(45, 42000 / innerHeight)); // 判断看到哪一段的线：窗口高的 45%，最低到 420px
+const tabs = $$('.tabs a'), on = new Set(), here = new IntersectionObserver(es => {
+  es.forEach(e => on[e.isIntersecting ? 'add' : 'delete'](e.target));
+  const at = [...on].map(d => '#' + (d.dataset.tab || d.id));
+  tabs.forEach(t => at.includes(t.hash) ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current'));
+}, {rootMargin: `-${spy}% 0px -${99 - spy}% 0px`});
+$$('.deps .dep').forEach(dep => here.observe(dep));
+
+/* 左边的条目和图上的块互相对应：电脑上指到就亮，手机上点一下亮、再点一下还原 */
+$$('.dep .scr').forEach(scr => {
+  const rows = $$('.rows li', scr.closest('.dep')); let now = 0;
+  const light = n => {
+    if (n === now) return; now = n;
+    rows.forEach((r, i) => r.classList.toggle('on', i + 1 === n));
+    if (!n) return void delete scr.dataset.on;
+    scr.dataset.on = n; run(scr.querySelector(`[data-r="${n}"]`));
+  };
+  const bind = (el, n) => {
+    el.addEventListener('pointermove', e => e.pointerType === 'mouse' && moved(e) && light(n));
+    el.addEventListener('pointerleave', e => e.pointerType === 'mouse' && light(0));
+    el.addEventListener('pointerup', e => e.pointerType !== 'mouse' && light(now === n ? 0 : n));
+  };
+  rows.forEach((r, i) => bind(r, i + 1));
+  $$('[data-r]', scr).forEach(b => bind(b, +b.dataset.r));
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>系统功能｜【公司名称】</title>
+<meta name="description" content="定制 CRM 的常见功能：销售管理、业务执行、客户服务、财务管理、人事管理、经营分析。全公司共用一套数据，就是企业数据中台，具体功能按企业流程定制。">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F2F4F7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111318'/%3E%3Cpath d='M5 5h13v10H5z' fill='%232A55F0'/%3E%3Cpath d='M18 5h9v10h-9z' fill='%23B9D2FF'/%3E%3Cpath d='M5 15h8v12H5z' fill='%23FFD23D'/%3E%3Cpath d='M13 15h14v12H13z' fill='%23FF5B2E'/%3E%3C/svg%3E">
+<script>document.documentElement.className='js'</script>
+<style>
+/* ---------- 底子：和首页同一套 ---------- */
+/* 间距只用三个数：--m 左右边距，--sec 每段上下留白，--gap 标题、图、说明之间 */
+:root{color-scheme:light;color-scheme:only light;--bg:#F2F4F7;--fg:#111318;--fg2:#434A57;--line:#C6CDD7;--m:20px;--sec:48px;--gap:24px;--nav:56px;--tabs:52px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg);scroll-padding-top:calc(var(--nav) + var(--tabs))}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font:400 17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","HarmonyOS Sans SC","MiSans","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+h1,h2,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2{font-weight:600;white-space:nowrap}
+h1{font-size:clamp(35px,12vw,60px);line-height:1.16;letter-spacing:-.035em}
+h2{font-size:clamp(26px,8.3vw,40px);line-height:1.2;letter-spacing:-.025em}
+b{font-weight:600}
+a{color:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #2A55F0;outline-offset:3px;border-radius:8px}
+.nb{white-space:nowrap}
+
+/* 部门颜色：和首页的色块对应 */
+#whole{--c:#B9D2FF;--t:#111318}
+#sales,[href="#sales"]{--c:#2F62F6;--t:#fff}
+#ops,[href="#ops"]{--c:#62CE93;--t:#111318}
+#care,[href="#care"]{--c:#FFA9C4;--t:#111318}
+#money,[href="#money"]{--c:#FFD23D;--t:#111318}
+#staff,[href="#staff"]{--c:#FF5B2E;--t:#111318}
+#boss,[href="#boss"]{--c:#fff;--t:#111318}
+.kh{--k:#1D3FE0;--kt:#fff}.bj{--k:#86AEFF}.ht{--k:#B9D2FF}.dd{--k:#9FE0F0}.xm{--k:#A9E8CD}.kc{--k:#C6EE9B}
+.sh{--k:#D3E58F}.yy{--k:#8CDCA4}.hk{--k:#FFD23D}.fp{--k:#FFB52E}.fk{--k:#FF8A2B}.gz{--k:#FF5B2E}.bx{--k:#FFEB9C}
+
+/* ---------- 顶栏 ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:9;height:var(--nav);padding:0 var(--m);display:flex;align-items:center;gap:8px;background:var(--bg)}
+.logo{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:16px;text-decoration:none;margin-right:auto;white-space:nowrap}
+.logo svg{width:26px;height:26px;flex:none}
+.links{display:none}
+/* 手机上的菜单：不用脚本也能展开 */
+.menu summary{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;border-radius:12px;list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.menu nav{position:fixed;top:var(--nav);left:0;right:0;display:grid;padding:0 var(--m) 10px;background:var(--bg);border-bottom:3px solid var(--fg)}
+.menu nav a{display:flex;align-items:center;min-height:50px;border-top:1px solid var(--line);font-size:18px;font-weight:600;text-decoration:none}
+.menu nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:14px;background:var(--fg);color:var(--bg);font-weight:600;font-size:17px;text-decoration:none;white-space:nowrap;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.s{min-height:44px;padding:0 16px;font-size:15px;border-radius:12px}
+
+/* ---------- 开头：六块既是目录，也是图 ---------- */
+main{padding-top:var(--nav)}
+.hero{display:grid;gap:var(--gap);padding:24px var(--m) var(--sec)}
+.hero p{margin-top:14px;font-size:18px;color:var(--fg2)}
+.map{display:grid;grid-template-columns:1fr 1fr;border:4px solid #111318;border-radius:18px;background:#111318;overflow:hidden}
+.map a{display:grid;align-content:space-between;gap:12px;min-height:104px;padding:13px 14px;background:var(--c);color:var(--t);text-decoration:none}
+.map b{display:flex;justify-content:space-between;align-items:center;font-size:23px;line-height:1.2;white-space:nowrap}
+.map svg{width:20px;height:20px;transition:transform .2s}
+.map span{font-size:15px;line-height:1.35;font-weight:600}
+.map a:focus-visible{outline-offset:-6px}
+
+/* ---------- 部门切换：一直留在顶上 ---------- */
+.tabs{position:sticky;top:var(--nav);z-index:8;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs ul{display:flex;justify-content:space-between;max-width:520px;padding:0 calc(var(--m) - 10px)}
+.js .tabs{transition:opacity .2s}
+.js .tabs:not(.show){opacity:0;visibility:hidden}
+.tabs a{display:grid;place-items:center;height:var(--tabs);font-size:15px;font-weight:600;text-decoration:none}
+.tabs span{padding:3px 7px;white-space:nowrap;border:2px solid transparent;border-radius:99px;transition:background-color .2s,color .2s}
+.tabs a[aria-current]{color:var(--t)}
+.tabs a[aria-current] span{background:var(--c);border-color:#111318}
+
+/* ---------- 每个部门 ---------- */
+.dep{padding:var(--sec) var(--m)}
+.tag{display:inline-block;margin-bottom:12px;padding:2px 13px;border:2px solid #111318;border-radius:99px;background:var(--c);color:var(--t);font-weight:600;font-size:16px}
+/* 隔一屏用栏目的颜色铺满 */
+.band{background:var(--c)}
+.band .tag{background:#fff;color:#111318}
+.band .rows p,.band .hd p{color:inherit}
+.band .rows li+li::before{border-color:rgba(17,19,24,.28)}
+.pic{margin-top:var(--gap);container-type:inline-size}
+.rows{margin:calc(var(--gap) - 8px) 0 -12px}
+.rows li{position:relative;display:grid;grid-template-columns:26px auto 1fr;align-items:start;gap:0 10px;padding:12px;margin:0 -12px;border-radius:12px;transition:background-color .2s}
+.rows li+li::before{content:"";position:absolute;inset:0 12px auto;border-top:1px solid var(--line)}
+.rows p{color:var(--fg2)}
+.rows p,.hero p,.end p{word-break:keep-all;overflow-wrap:anywhere}
+.rows li.on{background:#fff}
+.rows li.on::before,.rows li.on+li::before{opacity:0}
+.n{display:grid;place-items:center;width:25px;height:25px;border:2px solid #111318;border-radius:50%;background:#fff;color:#111318;font:700 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:background-color .2s,color .2s}
+.rows .n{margin-top:.1em}
+.rows li.on .n{background:var(--c);color:var(--t)}
+
+/* ---------- 整体流程：选业务类型，逐步看各部门怎么同步 ---------- */
+html:not(.js) #whole .pic{display:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+fieldset{min-width:0;margin:0;border:0}
+.flow .cell{padding:.6em .7em}
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:2px solid #111318;border-radius:10px;overflow:hidden}
+.seg label{position:relative;display:grid;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.seg label+label{border-left:2px solid #111318}
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:44px;transition:background-color .15s,color .15s}
+.seg input:checked+span{background:#111318;color:#fff}
+.seg input:focus-visible+span{outline:3px solid #2A55F0;outline-offset:-6px;border-radius:8px}
+.flow .now{min-height:4.8em;background:var(--k);color:var(--kt,#111318);transition:background-color .25s}
+.flow .now b{display:block;margin:0;font-size:1.28em;line-height:1.35}
+.flow .now p{margin-top:.25em;font-weight:400;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+/* 一个岗位一行：黑底是正在操作的，黄标是自动更新的，右边的线把它们连起来 */
+.lanes{position:relative;grid-column:1/-1;display:grid;gap:5px;padding-right:30px}
+.lanes li{display:grid;grid-template-columns:4.7em minmax(0,1fr) auto;align-items:center;min-height:44px;padding-right:.75em;border-radius:10px;background:#fff;white-space:nowrap;overflow:hidden}
+.lanes b{display:flex;align-items:center;align-self:stretch;padding-left:.8em;background:var(--k);color:var(--kt,#111318);border-right:2px solid #111318}
+.lanes span{padding-left:.8em;font-weight:400;color:#434A57}
+.lanes em{padding:.12em .6em;border-radius:99px;font-style:normal;font-size:.93em}
+.lanes .src{background:#111318;color:#fff;box-shadow:inset 0 0 0 2.5px #fff}
+.lanes .src span{color:#fff;font-weight:600}
+.lanes .src em{background:#fff;color:#111318}
+.lanes .upd span{font-weight:600;color:#111318}
+.lanes .upd em{background:#FFD23D}
+.lanes svg{position:absolute;right:0;top:0;width:36px;height:100%;overflow:visible;fill:none;stroke:#fff;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round}
+.lanes path{stroke-dasharray:1}
+.lanes circle{fill:#fff;stroke:#111318;stroke-width:3}
+.stp{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.7em}
+.stp button{min-height:44px;padding:0 .4em;border:2px solid #111318;border-radius:10px;background:#fff;color:#111318;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.stp button:last-child{background:#111318;color:#fff}
+.stp button:disabled{opacity:.3;cursor:default}
+.stp p{min-width:5.6em;text-align:center;font-weight:400;white-space:nowrap}
+.js .steps li{cursor:pointer}
+.steps li.on .n{background:#111318;color:#fff}
+
+/* ---------- 界面示意：只用通用的名称和状态 ---------- */
+.scr{padding:0 5px 5px;border-radius:18px;background:#111318;color:#fff;font-size:14px;font-size:clamp(14px,2.45cqi,18px);line-height:1.4;font-weight:600}
+.scr p{margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;height:2.9em;padding:0 1em}
+.bd{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;color:#111318}
+.cell,.row{position:relative;grid-column:span 6;transition:opacity .25s}
+.cell{padding:.75em .9em .85em;border-radius:10px;background:var(--k,#fff);color:var(--kt,#111318)}
+.h3{grid-column:span 3}.h2{grid-column:span 2}.h4{grid-column:span 4}
+.cell>b{display:block;margin-bottom:.35em}
+.scr .n{position:absolute;right:-5px;top:-12px;z-index:2}
+/* 彩色长条代表金额或数量，越长越多：蓝、绿是收入，橙是支出，黑是结果 */
+.scr i{display:block;height:.7em;border-radius:3px;background:var(--b);width:var(--w)}
+.b1{--b:#86AEFF}.b2{--b:#62CE93}.b3{--b:#FF8A2B}.b4{--b:#111318}
+/* 示例内容，比栏目名轻一些 */
+.v{font-weight:400;opacity:.88;white-space:nowrap}
+.bk .v,.cd .v{font-size:.93em}
+/* 每月变化：一根一个月，最后一根是本月 */
+.mb{display:flex;align-items:flex-end;gap:.22em;height:1.6em}
+.mb s{flex:0 1 .62em;height:var(--h);border-radius:2px 2px 0 0;background:currentColor;opacity:.35}
+.mb s:last-child{opacity:1}
+.ic{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ln{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.6em;min-height:1.9em;white-space:nowrap}
+.ln.o{grid-template-columns:1fr}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 1.2em}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:.4em;text-align:center}
+.g4 .sm{padding:.2em 0}
+.au{justify-self:start;padding:0 .6em;border-radius:99px;background:#FFD23D;color:#111318}
+.hid{letter-spacing:.08em;opacity:.55}
+.warn{padding:0 .55em;border-radius:99px;background:#FF5B2E;color:#111318;white-space:nowrap}
+.bell{display:flex;align-items:center;gap:.45em;min-height:1.9em;white-space:nowrap}
+.bell .ic{color:#D9330A}
+.gz .ic{color:inherit}
+.bell .ok{color:#0A7A45}
+/* 一块接一块 */
+.row{display:flex;align-items:center;gap:5px}
+.bk{flex:1;min-width:0;display:grid;gap:.5em;align-content:start;padding:.65em .75em .8em;border-radius:10px;background:var(--k);color:var(--kt,#111318);white-space:nowrap}
+.row>.ic{color:#fff}
+/* 看板 */
+.kan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6em}
+.kan>div{display:grid;gap:.45em;align-content:start}
+.cd{display:grid;gap:.1em;padding:.45em .6em .55em;white-space:nowrap;border-radius:8px;background:#fff;color:#111318}
+.cd .warn{justify-self:start}
+/* 库存：短的那条已经低于下限 */
+.lv{position:relative;display:grid;grid-template-columns:3.3em minmax(0,1fr);align-items:center;gap:.1em .5em}
+.lv .lo{--b:#FF5B2E}
+.lv::after{content:"";position:absolute;left:calc(3.8em + (100% - 3.8em)*.38);top:.2em;bottom:.2em;border-left:2px dashed #111318}
+/* 手机 */
+.tel{position:relative;grid-row:span 2;display:grid;grid-template-rows:auto repeat(3,1fr) auto;gap:.5em;margin:2px 4px;padding:.8em .6em .7em;border-radius:20px;background:#fff;text-align:center;transition:opacity .25s}
+.tel p{display:grid;place-items:center;border-radius:12px;background:#FFA9C4}
+.tel::after{content:"";justify-self:center;width:38%;height:4px;border-radius:9px;background:#111318}
+.it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.6em;min-height:2.15em}
+.it+.it{border-top:1px solid #DDE2E9}
+@container (max-width:300px){.it .nm{visibility:hidden}}
+.it2{display:flex;justify-content:space-between;align-items:center;min-height:1.9em;padding-right:.4em}
+.sm{padding:0 .5em;border-radius:6px;background:var(--k);white-space:nowrap}
+/* 表格：表头写清楚怎么算 */
+.tb{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));padding:0;overflow:hidden;text-align:center}
+.tb.lead{grid-template-columns:1.1fr repeat(calc(var(--n) - 1),minmax(0,1fr))}
+.tb>span{position:relative;padding:.55em 0;border-bottom:2px solid #111318;white-space:nowrap}
+.tb>span[data-s]::before{content:attr(data-s);position:absolute;left:-.5em;width:1em;text-align:center}
+.tb u{display:grid;align-items:center;min-height:2.1em;padding:0 .6em;text-decoration:none;border-bottom:1px solid #DDE2E9}
+.due{grid-template-columns:1.15fr 1fr 1fr 1fr 1.15fr}
+.due u:nth-child(5n){justify-items:center;padding:0}
+.tb .y{background:#FFF0B0}.tb>span.y{background:#FFD23D}
+.tb u:nth-last-child(-n+var(--n)){border-bottom:0}
+.wrap{border-radius:10px;overflow:hidden;background:#fff}
+/* 谁能看 */
+.who{display:grid;grid-template-columns:1fr 1fr;gap:.5em 1em}
+.who p{display:flex;align-items:center;gap:.5em;white-space:nowrap}
+.who .ic{width:1.15em;height:1.15em}
+.who .ok{color:#0A7A45}
+.pop{display:flex;gap:.4em;justify-content:center;padding:.55em 0 .65em;background:#FFF0B0}
+
+/* 点到哪一条，图上就亮哪一块 */
+.scr[data-on="1"] [data-r]:not([data-r~="1"]),.scr[data-on="2"] [data-r]:not([data-r~="2"]),
+.scr[data-on="3"] [data-r]:not([data-r~="3"]),.scr[data-on="4"] [data-r]:not([data-r~="4"]){opacity:.45}
+
+/* ---------- 动效：图出现时一块块落好；“自动”那一条再演一遍 ---------- */
+@keyframes land{from{opacity:0;transform:translateY(22px)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes show{from{opacity:0}}
+@keyframes drop{from{opacity:0;transform:translateY(-14px)}}
+@keyframes press{40%{transform:scale(.92)}}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}
+@keyframes draw{from{stroke-dashoffset:1}}
+.js .pic:not(.seen) [data-r],.js .pic:not(.seen) .lanes em,.js .pic:not(.seen) .lanes svg{opacity:0}
+.seen [data-r]{animation:land .5s cubic-bezier(.2,.8,.2,1) both}
+.seen [data-r]:nth-child(2){animation-delay:.08s}.seen [data-r]:nth-child(3){animation-delay:.16s}.seen [data-r]:nth-child(4){animation-delay:.24s}.seen [data-r]:nth-child(5){animation-delay:.32s}
+.seen .lanes .upd em{animation:pop .3s .28s cubic-bezier(.2,.8,.2,1) both}
+.seen .lanes path{animation:draw .38s cubic-bezier(.4,0,.2,1) both}
+.play .a1{animation:show .3s .35s both}.play .a2{animation:show .3s .6s both}.play .a3{animation:show .3s .85s both}.play .a4{animation:show .3s 1.1s both}
+.play i.a1,.play i.a2,.play i.a3,.play i.a4{transform-origin:left;animation-name:grow}
+.play .tap{animation:press .4s .15s both}
+.play .new{animation:drop .45s .5s both}
+
+/* ---------- 结尾 ---------- */
+.end{padding:var(--sec) var(--m);background:#FFD23D}
+.end p{margin-top:14px;color:#3B3524}
+.plan{margin-top:calc(var(--gap) + 8px);padding:0 8px 8px;border-radius:18px;background:#111318;color:#fff;font-weight:600;font-size:15px}
+.plan ul{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.plan li{min-height:76px;padding:10px 12px;border:2px dashed var(--c);border-radius:10px}
+.cp{display:grid;place-items:center;width:100%;min-height:48px;margin:8px 0 0;padding:0 12px;border:0;border-radius:10px;background:#fff;color:#111318;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html:not(.js) .cp{display:none}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:20px}
+.go a:not(.btn){display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px}
+footer{display:flex;flex-wrap:wrap;gap:4px 20px;padding:20px var(--m) calc(20px + env(safe-area-inset-bottom));font-size:14px;line-height:24px;color:var(--fg2)}
+footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
+.sprite{position:absolute;width:0;height:0}
+
+/* 手机上看图里的步骤，电脑上左边另有一列可以点 */
+@media (max-width:959px){.js .steps{display:none}}
+@media (max-width:389px){.flow .now{min-height:6.3em}}
+@media (max-width:359px){
+  .lanes{padding-right:26px}
+  .lanes svg{width:32px}
+  .lanes li{grid-template-columns:4.1em minmax(0,1fr) auto;padding-right:.55em}
+  .lanes b,.lanes span{padding-left:.55em}
+  .lanes em{padding-right:.4em;padding-left:.4em}
+}
+@media (max-width:350px){.rows p{font-size:16px}.map b{font-size:20px}.map svg{width:17px;height:17px}}
+@media (min-width:640px) and (max-width:959px) and (min-height:521px){
+  :root{--m:max(40px,calc((100vw - 760px)/2));--sec:68px;--gap:32px}
+  .hero{padding-top:36px}
+  .tag{margin-bottom:14px}
+  .hero p,.end p{margin-top:16px}
+  .map{grid-template-columns:repeat(3,1fr)}
+}
+/* ---------- 电脑：左边文字，右边界面 ---------- */
+@media (min-width:960px),(min-width:640px) and (max-height:520px){
+  :root{--nav:72px;--tabs:56px;--m:clamp(28px,5.5vw,112px);--sec:clamp(60px,10.5vh,112px)}
+  body{font-size:clamp(16px,1.25vw,20px)}
+  h1{font-size:clamp(44px,min(5.6vw,11vh),104px)}
+  h2{font-size:clamp(32px,min(3.3vw,7vh),60px)}
+  .links a{display:flex;align-items:center;min-height:44px;padding:0 11px;text-decoration:none;white-space:nowrap}
+  .links a:hover{text-decoration:underline;text-underline-offset:6px}
+  .links a[aria-current]{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+  .hero,.dep{grid-template-columns:minmax(0,41fr) minmax(0,55fr);column-gap:4vw}
+  .hero{align-items:center;min-height:calc(100vh - var(--nav) - var(--tabs));min-height:calc(100svh - var(--nav) - var(--tabs));padding-top:8px;padding-bottom:36px}
+  .hero p{margin-top:24px;font-size:clamp(17px,1.45vw,23px);max-width:21em}
+  .map{grid-template-columns:repeat(3,1fr);border-width:5px;border-radius:22px}
+  .map a{min-height:clamp(120px,29vh,300px);padding:18px clamp(14px,1.5vw,24px)}
+  .map b{font-size:clamp(22px,2.15vw,38px)}
+  .map svg{width:26px;height:26px}
+  .map span{font-size:clamp(16px,1.25vw,21px)}
+  .tabs ul{justify-content:flex-start;gap:4px;max-width:none;padding:0 calc(var(--m) - 14px)}
+  .tabs a{font-size:17px;padding:0 3px}
+  .tabs span{padding:3px 14px}
+  .dep{display:grid;grid-template-rows:1fr auto auto 1fr}
+  .hd{grid-area:2/1}
+  .rows{grid-area:3/1;margin:26px 0 -14px}
+  .pic{grid-area:1/2/5/3;margin:0;align-self:center}
+  #whole{grid-template-rows:0 auto auto 1fr}
+  #whole .pic{align-self:start}
+  .rows li{padding:14px 16px;margin:0 -16px;gap:0 14px;cursor:default}
+  .rows li+li::before{inset:0 16px auto}
+  .scr{border-radius:22px;padding:0 7px 7px}
+  .bd,.row{gap:7px}
+  .cell{padding:1em 1.15em 1.1em}
+  .tb{padding:0}
+  .flow .cell{padding:.8em .95em}
+  .lanes li{min-height:clamp(44px,6.2vh,58px)}
+  .n{width:28px;height:28px;font-size:14px}
+  .rows li{grid-template-columns:28px auto 1fr}
+  .end{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,55fr);column-gap:4vw;align-items:center;min-height:calc(100vh - 860px)}
+  .plan{margin:0;padding:0 10px 10px;border-radius:22px;font-size:clamp(17px,1.3vw,22px)}
+  .plan ul{gap:10px}
+  .plan li{min-height:clamp(110px,17vh,170px);padding:16px 20px}
+  .end p{margin-top:20px;font-size:clamp(17px,1.45vw,23px)}
+  .go{margin-top:30px}
+}
+@media (min-width:960px){.nav{gap:28px}.links{display:flex;gap:2px;font-size:15px}.menu{display:none}}
+@media (max-height:520px){.menu nav{position:absolute;grid-template-columns:1fr 1fr;column-gap:28px}}
+@media (max-height:520px){
+  :root{--tabs:48px;--sec:40px}
+  html{scroll-padding-top:var(--tabs)}
+  .nav{position:absolute}
+  .tabs{top:0}
+  .hero{min-height:0}
+}
+@media (min-width:640px) and (max-width:959px) and (max-height:520px){
+  :root{--nav:56px;--m:28px;--sec:28px}
+  h1{font-size:34px}
+  h2{font-size:26px}
+  .hero{padding-bottom:20px}
+  .hero p{margin-top:14px}
+  .map b{font-size:18px}
+  .map a{padding:12px 11px}
+  .map span{font-size:13px}
+  .map svg{display:none}
+  .tabs a{font-size:15px}
+  .rows{margin:12px 0 -9px}
+  .rows li{padding:9px 12px;margin:0 -12px;gap:0 10px}
+  .plan li{min-height:84px;padding:10px 14px}
+}
+@media (hover:hover){.btn:hover{transform:translateY(-1px)}.map a:hover svg{transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.js .pic:not(.seen) [data-r],.js .pic:not(.seen) .lanes em,.js .pic:not(.seen) .lanes svg{opacity:1}}
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-go" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-dn" viewBox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 22h4"/></symbol>
+</svg>
+
+<header class="nav">
+  <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#111318"/><path d="M5 5h13v10H5z" fill="#2A55F0"/><path d="M18 5h9v10h-9z" fill="#B9D2FF"/><path d="M5 15h8v12H5z" fill="#FFD23D"/><path d="M13 15h14v12H13z" fill="#FF5B2E"/></svg>【公司名称】</a>
+  <nav class="links" aria-label="网站导航"><a href="departments.html" aria-current="page">系统功能</a><a href="process.html">服务流程</a><a href="pricing.html">报价说明</a><a href="compare.html">方案对比</a><a href="ai.html">AI 应用</a><a href="cases.html">客户案例</a></nav>
+  <a class="btn s" href="index.html#talk">微信咨询</a>
+  <details class="menu"><summary aria-label="菜单"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav aria-label="网站导航"><a href="departments.html" aria-current="page">系统功能</a><a href="process.html">服务流程</a><a href="pricing.html">报价说明</a><a href="compare.html">方案对比</a><a href="ai.html">AI 应用</a><a href="cases.html">客户案例</a></nav></details>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <h1>一套系统，<br>管理全公司。</h1>
+      <p>企业数据中台，即全公司共用的定制&nbsp;CRM。以下为常见功能，按管理内容分类；界面均为示意，按企业实际情况定制。</p>
+    </div>
+    <div class="map">
+      <a href="#sales"><b>销售管理<svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg></b><span>客户统一管理</span></a>
+      <a href="#ops"><b>业务执行<svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg></b><span>进度实时掌握</span></a>
+      <a href="#care"><b>客户服务<svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg></b><span>记录随时可查</span></a>
+      <a href="#money"><b>财务管理<svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg></b><span>收支有据可查</span></a>
+      <a href="#staff"><b>人事管理<svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg></b><span>薪资自动核算</span></a>
+      <a href="#boss"><b>经营分析<svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg></b><span>数据实时汇总</span></a>
+    </div>
+  </section>
+
+  <!-- 一笔业务从头到尾：选业务类型，逐步看谁操作、哪些岗位自动更新。步骤写在脚本的 FLOW 里；关掉脚本时，只显示下面这份贸易型的步骤 -->
+  <section class="dep band" id="whole">
+    <div class="hd"><span class="tag">整体流程</span><h2>一处录入，<br>各部门同步更新。</h2></div>
+    <div class="pic"><div class="scr flow">
+      <div class="top"><b>业务流程示意</b><span>选择业务类型</span></div>
+      <div class="bd">
+        <fieldset class="cell"><legend class="vh">业务类型</legend><div class="seg"></div></fieldset>
+        <div class="cell now" aria-live="polite"><b></b><p></p></div>
+        <ol class="lanes"></ol>
+        <div class="cell stp"><button type="button">上一步</button><p></p><button type="button">下一步</button></div>
+      </div>
+    </div></div>
+    <ol class="rows steps">
+      <li><em class="n">1</em><b>销售</b><p>录入订单，采购、仓库、财务同步更新。</p></li>
+      <li><em class="n">2</em><b>采购</b><p>确认采购单，商品和数量由订单自动带出。</p></li>
+      <li><em class="n">3</em><b>仓库</b><p>入库并发货；客户签收后，应收款自动列出。</p></li>
+      <li><em class="n">4</em><b>财务</b><p>登记收款和付款，金额与订单、采购单核对。</p></li>
+      <li><em class="n">5</em><b>系统</b><p>自动核算订单利润，提成计入工资。</p></li>
+    </ol>
+  </section>
+
+  <div class="deps">
+    <nav class="tabs" aria-label="按管理内容查看"><ul>
+      <li><a href="#sales"><span>销售</span></a></li><li><a href="#ops"><span>执行</span></a></li><li><a href="#care"><span>客服</span></a></li><li><a href="#money"><span>财务</span></a></li><li><a href="#staff"><span>人事</span></a></li><li><a href="#boss"><span>经营</span></a></li>
+    </ul></nav>
+
+    <!-- 图里带 data-r 的是一块，数字对应左边第几条；一块可以对应几条 -->
+    <section class="dep" id="sales">
+      <div class="hd"><span class="tag">销售管理</span><h2>员工离职，<br>客户不流失。</h2></div>
+      <div class="pic" aria-hidden="true"><div class="scr">
+        <div class="top"><b>企业数据中台</b><span>客户</span></div>
+        <div class="bd">
+          <div class="cell kh" data-r="1 2"><em class="n">1</em><b>客户</b><div class="g2"><p class="ln">名称<span class="v">客户 A</span></p><p class="ln">负责人<span class="v">销售专员</span></p><p class="ln">来源<span class="v">老客户介绍</span></p><p class="ln">等级<span class="au">自动计算</span></p></div></div>
+          <div class="row" data-r="1 2"><em class="n">2</em><div class="bk bj">报价<span class="v">已确认</span></div><svg class="ic a1"><use href="#i-go"/></svg><div class="bk ht">合同<span class="v a2">已签订</span></div><svg class="ic a3"><use href="#i-go"/></svg><div class="bk hk">收款<span class="v a4">待到账</span></div></div>
+          <div class="cell h3" data-r="1 3"><em class="n">3</em><b>跟进</b><p class="ln o"><span class="v">已发送报价</span></p><p class="ln o"><span class="v">等待客户确认</span></p><p class="bell"><svg class="ic"><use href="#i-bell"/></svg>待跟进</p></div>
+          <div class="cell h3" data-r="1 4"><em class="n">4</em><b>联系人</b><p class="ln">姓名<span class="v">联系人 A</span></p><p class="ln">职务<span class="v">采购经理</span></p><p class="ln">电话<span class="hid">••••••</span><svg class="ic"><use href="#i-lock"/></svg></p></div>
+        </div>
+      </div></div>
+      <ol class="rows">
+        <li><em class="n">1</em><b>数据</b><p>客户、联系人、跟进记录、报价、合同和订单，集中归档在客户名下；员工离职后，转交他人跟进。</p></li>
+        <li><em class="n">2</em><b>流程</b><p>报价确认后，直接转为合同或订单；客户等级按成交额计算。</p></li>
+        <li><em class="n">3</em><b>提醒</b><p>待跟进客户、即将到期的合同，在系统内提醒；<wbr>需要手机通知的，<wbr>可增加小程序或&nbsp;APP。</p></li>
+        <li><em class="n">4</em><b>权限</b><p>员工仅查看自己的客户，主管可查看全组；客户电话仅跟进人员、上级可见。</p></li>
+      </ol>
+    </section>
+
+    <section class="dep band" id="ops">
+      <div class="hd"><span class="tag">业务执行</span><h2>业务进度，<br>实时掌握。</h2></div>
+      <div class="pic" aria-hidden="true"><div class="scr">
+        <div class="top"><b>企业数据中台</b><span>任务</span></div>
+        <div class="bd">
+          <div class="cell xm kan" data-r="1 3"><em class="n">1</em>
+            <div><b>未开始</b><p class="cd">客户验收<span class="v">员工 A</span></p></div>
+            <div><b>进行中</b><p class="cd">采购物料<span class="v">员工 B</span></p><p class="cd">现场安装<span class="warn">已延期</span></p></div>
+            <div><b>已完成</b><p class="cd">确认方案<span class="v">员工 A</span></p><p class="cd">安排人员<span class="v">员工 C</span></p></div></div>
+          <div class="cell h3" data-r="2"><em class="n">2</em><b>管理规则</b><p class="bell"><svg class="ic a1"><use href="#i-bell"/></svg>超出预算</p><p class="bell a3"><svg class="ic" style="color:inherit"><use href="#i-go"/></svg>上级审批</p><p class="bell"><svg class="ic ok"><use href="#i-ok"/></svg>上一步完成</p><p class="bell a4"><svg style="color:inherit" class="ic"><use href="#i-go"/></svg>通知下一人</p></div>
+          <div class="cell h3" data-r="3"><em class="n">3</em><b>库存</b><div class="lv"><span class="v">商品 A</span><i class="b2" style="--w:88%"></i><span class="v">商品 B</span><i class="lo" style="--w:24%"></i><span class="v">商品 C</span><i class="b2" style="--w:66%"></i></div><p class="bell"><svg class="ic"><use href="#i-bell"/></svg>库存不足</p></div>
+          <div class="cell" data-r="4"><em class="n">4</em><div class="who"><p><svg class="ic ok"><use href="#i-ok"/></svg>本人任务</p><p><svg class="ic"><use href="#i-lock"/></svg>成本和利润</p></div></div>
+        </div>
+      </div></div>
+      <ol class="rows">
+        <li><em class="n">1</em><b>数据</b><p>每项任务的负责人、时间安排、进度和完成凭证；采购、生产、库存同步更新。</p></li>
+        <li><em class="n">2</em><b>流程</b><p>管理规则由系统自动执行，例如超出预算，须经上级审批。</p></li>
+        <li><em class="n">3</em><b>提醒</b><p>进度延期、库存不足时，在系统内提醒负责人。</p></li>
+        <li><em class="n">4</em><b>权限</b><p>执行人员、外部协作单位，仅查看本方任务；成本和利润，仅指定人员可见。</p></li>
+      </ol>
+    </section>
+
+    <section class="dep" id="care">
+      <div class="hd"><span class="tag">客户服务</span><h2>客户历史记录，<br>集中查询。</h2></div>
+      <div class="pic" aria-hidden="true"><div class="scr">
+        <div class="top"><b>企业数据中台</b><span>客服</span></div>
+        <div class="bd">
+          <div class="cell h4" data-r="1"><em class="n">1</em><b>客户记录</b><p class="ln">会员资料<span class="v">等级、余额</span></p><p class="ln">购买记录<span class="v">商品、时间</span></p><p class="ln">服务记录<span class="v">内容、人员</span></p><p class="ln">售后进度<span class="v">处理中</span></p></div>
+          <div class="tel h2" data-r="2"><em class="n">2</em><b>小程序</b><p class="tap">下单</p><p>预约</p><p>报修</p></div>
+          <div class="cell h4" data-r="2 3"><em class="n">3</em><b>待处理</b><p class="it new"><span class="sm dd">订单</span><span class="v nm">客户 A</span><span class="warn">即将超时</span></p><p class="it"><span class="sm sh">售后</span><span class="v">客户 B</span></p><p class="it"><span class="sm yy">预约</span><span class="v">客户 C</span></p></div>
+          <div class="cell" data-r="4"><em class="n">4</em><div class="who"><p>分公司<span class="sm bx">本单位</span></p><p>总部<span class="sm hk">全部</span></p></div></div>
+        </div>
+      </div></div>
+      <ol class="rows">
+        <li><em class="n">1</em><b>数据</b><p>会员资料、购买和服务记录、售后进度集中查看。</p></li>
+        <li><em class="n">2</em><b>流程</b><p>增加小程序后，客户可自行下单、预约、报修；也可由员工录入。</p></li>
+        <li><em class="n">3</em><b>提醒</b><p>待处理的售后、即将超时的订单，优先显示。</p></li>
+        <li><em class="n">4</em><b>权限</b><p>门店、分公司仅查看本单位数据，总部可查看全部并汇总。</p></li>
+      </ol>
+    </section>
+
+    <section class="dep band" id="money">
+      <div class="hd"><span class="tag">财务管理</span><h2>每一笔收支，<br>都有据可查。</h2></div>
+      <div class="pic" aria-hidden="true"><div class="scr">
+        <div class="top"><b>企业数据中台</b><span>财务</span></div>
+        <div class="bd">
+          <div class="row" data-r="1"><em class="n">1</em><div class="bk hk">收款<span class="v">已到账</span></div><div class="bk fk">付款<span class="v">审批中</span></div><div class="bk bx">报销<span class="v">已付款</span></div><div class="bk fp">发票<span class="v">未收到</span></div></div>
+          <div class="cell" data-r="2" style="padding:0"><em class="n">2</em><div class="tb wrap due" style="--n:5"><span>客户</span><span>应收</span><span data-s="−">已收</span><span class="y" data-s="=">未收</span><span>状态</span><u><span class="v">客户 A</span></u><u><i class="b1" style="--w:100%"></i></u><u><i class="b2" style="--w:58%"></i></u><u class="y"><i class="b4 a1" style="--w:42%"></i></u><u><span class="v a1">已到期</span></u><u><span class="v">客户 B</span></u><u><i class="b1" style="--w:82%"></i></u><u><i class="b2" style="--w:36%"></i></u><u class="y"><i class="b4 a2" style="--w:46%"></i></u><u><span class="v a2">未到期</span></u><u><span class="v">客户 C</span></u><u><i class="b1" style="--w:60%"></i></u><u><i class="b2" style="--w:60%"></i></u><u class="y"><span class="v">—</span></u><u><span class="v a3">已结清</span></u></div></div>
+          <div class="cell h3" data-r="3"><em class="n">3</em><p class="bell"><svg class="ic"><use href="#i-bell"/></svg>应收款到期</p><p class="bell"><svg class="ic"><use href="#i-bell"/></svg>发票未收到</p><p class="bell"><svg class="ic"><use href="#i-bell"/></svg>大额付款</p></div>
+          <div class="cell h3" data-r="4"><em class="n">4</em><p class="bell"><svg class="ic ok"><use href="#i-ok"/></svg>提交申请</p><p class="bell"><svg class="ic ok"><use href="#i-ok"/></svg>逐级审批</p><p class="bell"><svg class="ic" style="color:inherit"><use href="#i-go"/></svg>确认付款</p></div>
+        </div>
+      </div></div>
+      <ol class="rows">
+        <li><em class="n">1</em><b>数据</b><p>收款、付款、退款、报销和发票，每一笔都可关联合同、订单、项目或部门。</p></li>
+        <li><em class="n">2</em><b>核算</b><p>应收、应付、预收自动核算，定期生成对账单；利润可按订单、项目或门店查看。</p></li>
+        <li><em class="n">3</em><b>提醒</b><p>应收款、应付款到期，发票未收到，大额付款，在系统内提醒。</p></li>
+        <li><em class="n">4</em><b>审批</b><p>申请、审批、付款分步进行，由不同岗位确认；已付款项不能修改。</p></li>
+      </ol>
+    </section>
+
+    <section class="dep" id="staff">
+      <div class="hd"><span class="tag">人事管理</span><h2>工资、社保、个税，<br>每月自动核算。</h2></div>
+      <div class="pic" aria-hidden="true"><div class="scr">
+        <div class="top"><b>企业数据中台</b><span>工资表</span></div>
+        <div class="bd">
+          <div class="cell" data-r="1"><em class="n">1</em><b>员工档案</b><p class="g4"><span class="sm ht">合同</span><span class="sm dd">考勤</span><span class="sm bx">请假</span><span class="sm yy">调薪</span></p></div>
+          <div class="cell" data-r="2" style="padding:0"><em class="n">2</em><div class="tb wrap" style="--n:6"><span>底薪</span><span data-s="+">提成</span><span data-s="−">请假</span><span data-s="−">社保</span><span data-s="−">个税</span><span class="y" data-s="=">实发</span><u><i class="b1" style="--w:64%"></i></u><u><i class="b2" style="--w:48%"></i></u><u><span class="v">—</span></u><u><i class="b3" style="--w:14%"></i></u><u><i class="b3" style="--w:10%"></i></u><u class="y"><i class="b4 a1" style="--w:88%"></i></u><u><i class="b1" style="--w:76%"></i></u><u><i class="b2" style="--w:20%"></i></u><u><i class="b3" style="--w:12%"></i></u><u><i class="b3" style="--w:16%"></i></u><u><i class="b3" style="--w:8%"></i></u><u class="y"><i class="b4 a2" style="--w:60%"></i></u><u><i class="b1" style="--w:58%"></i></u><u><i class="b2" style="--w:62%"></i></u><u><span class="v">—</span></u><u><i class="b3" style="--w:14%"></i></u><u><i class="b3" style="--w:12%"></i></u><u class="y"><i class="b4 a3" style="--w:94%"></i></u></div></div>
+          <div class="cell h3" data-r="3"><em class="n">3</em><b>即将到期</b><p class="bell"><svg class="ic"><use href="#i-bell"/></svg>试用期</p><p class="bell"><svg class="ic"><use href="#i-bell"/></svg>劳动合同</p><p class="bell"><svg class="ic"><use href="#i-bell"/></svg>社保办理</p></div>
+          <div class="cell h3 gz" data-r="4"><em class="n">4</em><b>查看工资</b><p class="bell"><svg class="ic"><use href="#i-ok"/></svg>指定人员</p><p class="bell"><svg class="ic"><use href="#i-ok"/></svg>员工本人</p><p class="bell"><svg class="ic"><use href="#i-lock"/></svg>其他人员</p></div>
+        </div>
+      </div></div>
+      <ol class="rows">
+        <li><em class="n">1</em><b>档案</b><p>一人一份档案，合同、考勤、请假、调薪集中管理。</p></li>
+        <li><em class="n">2</em><b>核算</b><p>计时、计件、提成均可核算；员工入职、调薪、请假后，工资自动重新计算。</p></li>
+        <li><em class="n">3</em><b>提醒</b><p>试用期、合同、证件即将到期，或社保需要办理时，在系统内提醒。</p></li>
+        <li><em class="n">4</em><b>权限</b><p>工资仅指定人员可查看，员工只能查看本人工资条。</p></li>
+      </ol>
+    </section>
+
+    <section class="dep band" id="boss">
+      <div class="hd"><span class="tag">经营分析</span><h2>经营数据，<br>实时汇总。</h2></div>
+      <div class="pic" aria-hidden="true"><div class="scr">
+        <div class="top"><b>企业数据中台</b><span>经营报表</span></div>
+        <div class="bd">
+          <div class="row" data-r="1"><em class="n">1</em><div class="bk ht">销售<span class="mb"><s style="--h:45%"></s><s style="--h:60%"></s><s style="--h:52%"></s><s style="--h:78%"></s><s style="--h:100%"></s></span></div><div class="bk hk">收款<span class="mb"><s style="--h:50%"></s><s style="--h:44%"></s><s style="--h:70%"></s><s style="--h:62%"></s><s style="--h:92%"></s></span></div><div class="bk fk">支出<span class="mb"><s style="--h:66%"></s><s style="--h:58%"></s><s style="--h:74%"></s><s style="--h:60%"></s><s style="--h:70%"></s></span></div><div class="bk gz">欠款<span class="mb"><s style="--h:100%"></s><s style="--h:84%"></s><s style="--h:70%"></s><s style="--h:58%"></s><s style="--h:40%"></s></span></div></div>
+          <div class="cell" data-r="1 2" style="padding:0"><em class="n">2</em><div class="wrap"><div class="tb" style="--n:4"><span>项目</span><span>收入</span><span data-s="−">成本</span><span class="y" data-s="=">利润</span><u><span class="v">项目 A</span></u><u><i class="b1" style="--w:100%"></i></u><u><i class="b3" style="--w:60%"></i></u><u class="y"><i class="b4" style="--w:40%"></i></u><u><span class="v">项目 B</span></u><u><i class="b1" style="--w:78%"></i></u><u><i class="b3" style="--w:54%"></i></u><u class="y tap"><i class="b4" style="--w:24%"></i></u></div><div class="pop"><span class="a1">对应单据：</span><span class="sm ht a2">合同</span><span class="sm fk a3">付款</span><span class="sm gz a4">工资</span></div></div></div>
+          <div class="cell h3" data-r="3"><em class="n">3</em><b>重要提醒</b><p class="bell"><svg class="ic"><use href="#i-bell"/></svg>大额付款</p><p class="bell"><svg class="ic"><use href="#i-bell"/></svg>逾期欠款</p><p class="bell"><svg class="ic"><use href="#i-bell"/></svg>延期项目</p></div>
+          <div class="cell h3" data-r="4"><em class="n">4</em><b>待审批</b><p class="it2">付款申请<span class="sm yy">同意</span></p><p class="it2">合同<span class="sm yy">同意</span></p><p class="it2">请假<span class="sm yy">同意</span></p></div>
+        </div>
+      </div></div>
+      <ol class="rows">
+        <li><em class="n">1</em><b>报表</b><p>销售、收款、支出、欠款实时汇总，可按客户、项目、部门或门店查看。</p></li>
+        <li><em class="n">2</em><b>明细</b><p>每个数字都可点开，查看对应的合同、付款等原始单据。</p></li>
+        <li><em class="n">3</em><b>提醒</b><p>大额付款、逾期欠款、延期项目，在系统内提醒。</p></li>
+        <li><em class="n">4</em><b>审批</b><p>待审批事项集中处理，电脑和手机上均可审批。</p></li>
+      </ol>
+    </section>
+  </div>
+
+  <section class="end">
+    <div><h2>以上功能，<br>均可按需定制。</h2>
+    <p>流程步骤、审批权限、数据范围，均按企业要求设置。</p>
+    <div class="go"><a class="btn" href="index.html#talk">微信咨询</a><a href="process.html">服务流程</a><a href="pricing.html">报价说明</a></div></div>
+    <div class="plan"><div class="top"><b>咨询内容</b><span>发到微信后填写</span></div><ul><li style="--c:#86AEFF">所属行业</li><li style="--c:#62CE93">使用人数</li><li style="--c:#FFD23D">现有管理方式</li><li style="--c:#FF8A2B">主要问题</li></ul><button type="button" class="cp" data-t="你好，我想咨询定制 CRM。" aria-live="polite">复制咨询内容</button></div>
+  </section>
+</main>
+<footer><span>【公司名称】</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">【备案号待填】</a></footer>
+
+<script>
+(() => {
+'use strict';
+const $$ = (s, p = document) => [...p.querySelectorAll(s)];
+let at = ''; const moved = e => { const p = e.screenX + ',' + e.screenY, m = p !== at; at = p; return m }; // 页面滚动时鼠标没动也会触发，位置变了才算
+
+/* 手机菜单：点了链接、点到别处就收起 */
+const menu = document.querySelector('.menu');
+document.addEventListener('click', e => { if (menu.open && (e.target.closest('.menu a') || !menu.contains(e.target))) menu.open = false });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') menu.open = false });
+
+/* 图滚到眼前：一块块落好，再把“自动”那一条演一遍 */
+const play = scr => { scr.classList.remove('play'); void scr.offsetWidth; scr.classList.add('play') };
+const seen = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  seen.unobserve(e.target); e.target.classList.add('seen');
+  const scr = e.target.querySelector('.scr'); if (scr) setTimeout(play, 500, scr);
+}), {threshold: .3});
+$$('.pic').forEach(e => seen.observe(e));
+
+/* 开头那六块滚过去了，顶上才出现部门切换；看到哪个部门就亮哪个 */
+new IntersectionObserver(([e]) => document.querySelector('.tabs').classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 200), {rootMargin: '-90px 0px 0px 0px'}).observe(document.querySelector('.map'));
+const spy = Math.round(Math.min(45, 42000 / innerHeight)); // 判断看到哪一段的线：窗口高的 45%，最低到 420px
+const tabs = $$('.tabs a'), here = new IntersectionObserver(es => es.forEach(e => {
+  const a = tabs.find(t => t.hash === '#' + e.target.id);
+  e.isIntersecting ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+}), {rootMargin: `-${spy}% 0px -${99 - spy}% 0px`});
+
+/* 左边的条目和图上的块互相对应：电脑上指到就亮，手机上点一下亮、再点一下还原 */
+$$('.deps .dep').forEach(dep => {
+  here.observe(dep);
+  const scr = dep.querySelector('.scr'), rows = $$('.rows li', dep); let now = 0;
+  const light = n => {
+    if (n === now) return; now = n;
+    rows.forEach((r, i) => r.classList.toggle('on', i + 1 === n));
+    if (!n) return void delete scr.dataset.on;
+    scr.dataset.on = n; if (n === 2) play(scr);
+  };
+  const bind = (el, n) => {
+    el.addEventListener('pointermove', e => e.pointerType === 'mouse' && moved(e) && light(n));
+    el.addEventListener('pointerleave', e => e.pointerType === 'mouse' && light(0));
+    el.addEventListener('pointerup', e => e.pointerType !== 'mouse' && light(now === n ? 0 : n));
+  };
+  rows.forEach((r, i) => bind(r, i + 1));
+  $$('[data-r]', scr).forEach(b => bind(b, +b.querySelector('.n').textContent));
+});
+
+/* 整体流程：一笔业务，各部门同步更新。每一步：[谁操作, 做什么, 说明, {岗位: 更新后的状态}] */
+const FLOW = {
+  项目型: {who: ['销售', '项目', '采购', '财务', '人事', '负责人'], step: [
+    ['销售', '签订合同', '报价确认后，直接转为合同，内容无需重复录入。', {销售: '合同已签订', 项目: '项目已建立', 财务: '各期款项已列出'}],
+    ['项目', '安排任务', '确定负责人、时间和预算。', {项目: '任务进行中', 采购: '待采购物料', 负责人: '可查看预算'}],
+    ['采购', '提交采购申请', '超出预算时，须经上级审批。', {采购: '审批通过，已下单', 财务: '应付款已列出', 项目: '成本已更新'}],
+    ['项目', '提交验收资料', '验收通过后，按合同约定收款。', {项目: '本阶段已验收', 销售: '可查看验收结果', 财务: '本期款项可收取'}],
+    ['财务', '登记收款和付款', '金额与合同、采购单核对。', {财务: '款项已登记', 销售: '合同款已收到', 采购: '货款已支付'}],
+    ['系统', '自动核算', '合同收入 − 采购 − 人工 − 提成 = 项目利润', {人事: '提成已计入工资', 负责人: '可查看项目利润'}],
+  ]},
+  贸易型: {who: ['销售', '采购', '仓库', '财务', '人事', '负责人'], step: [
+    ['销售', '录入订单', '客户、商品、数量和价格，只需录入一次。', {销售: '订单已确认', 采购: '待采购商品 A', 仓库: '商品 A 库存不足', 财务: '预计收款已列出', 负责人: '可查看订单进度'}],
+    ['采购', '确认采购单', '商品和数量由订单自动带出。', {采购: '已向供应商下单', 仓库: '待入库', 财务: '应付款已列出'}],
+    ['仓库', '入库并发货', '客户签收后，应收款自动列出。', {仓库: '已发货，库存已更新', 销售: '订单已发货', 采购: '采购单已完成', 财务: '应收款已列出'}],
+    ['财务', '登记收款和付款', '金额与订单、采购单核对。', {财务: '款项已登记', 销售: '货款已收到', 采购: '货款已支付'}],
+    ['系统', '自动核算', '销售收入 − 采购成本 − 运费 − 提成 = 订单利润', {人事: '提成已计入工资', 负责人: '可查看订单利润'}],
+  ]},
+  生产型: {who: ['销售', '生产', '采购', '仓库', '财务', '负责人'], step: [
+    ['销售', '录入订单', '客户、产品、数量和交期，只需录入一次。', {销售: '订单已确认', 生产: '待安排生产', 仓库: '成品库存不足', 财务: '预计收款已列出', 负责人: '可查看订单进度'}],
+    ['生产', '确认生产计划', '按产品用料表，自动计算所需物料。', {生产: '计划已确认', 采购: '缺少物料已列出', 销售: '可查看预计交期'}],
+    ['采购', '确认采购单', '物料和数量由生产计划带出。', {采购: '已向供应商下单', 仓库: '待入库', 财务: '应付款已列出'}],
+    ['仓库', '入库并发料', '到货数量与采购单核对。', {仓库: '物料已发放', 生产: '生产中', 采购: '采购单已完成'}],
+    ['生产', '登记完工和质检', '合格数量直接转为成品库存。', {生产: '质检合格，已完工', 仓库: '成品已入库', 销售: '可安排发货'}],
+    ['仓库', '登记发货', '客户签收后，应收款自动列出。', {仓库: '已发货，库存已更新', 销售: '订单已发货', 财务: '应收款已列出'}],
+    ['财务', '登记收款和付款', '金额与订单、采购单核对。', {财务: '款项已登记', 销售: '货款已收到', 采购: '货款已支付'}],
+    ['系统', '自动核算', '销售收入 − 材料 − 人工 − 其他费用 = 订单利润', {负责人: '可查看订单利润'}],
+  ]},
+  门店型: {who: ['顾客', '门店', '仓库', '财务', '人事', '总部'], step: [
+    ['顾客', '提交预约', '增加小程序后，可自行预约；也可由门店录入。', {顾客: '预约成功', 门店: '已列入当日安排', 总部: '可查看各店预约'}],
+    ['门店', '确认到店', '核对会员身份和剩余次数。', {门店: '服务中', 顾客: '次数已扣除', 总部: '可查看到店情况'}],
+    ['门店', '完成服务并收款', '已扣除次数的，无需再次付款。', {门店: '服务已完成', 顾客: '可查看消费记录', 仓库: '所用商品已减少', 财务: '收入已登记', 人事: '提成已计算'}],
+    ['仓库', '补充库存', '低于下限的商品，自动列出。', {仓库: '采购单已生成', 财务: '应付款已列出'}],
+    ['系统', '自动核算', '门店收入 − 商品 − 人工 − 房租 = 门店利润', {人事: '提成已计入工资', 总部: '可查看各店利润'}],
+  ]},
+  服务型: {who: ['客户', '客服', '现场', '财务', '人事', '负责人'], step: [
+    ['客户', '提交报修', '增加小程序后，可自行提交；也可由客服录入。', {客户: '已提交', 客服: '待安排人员', 负责人: '可查看处理进度'}],
+    ['客服', '安排人员', '客户、地址和问题自动带出。', {客服: '已安排人员', 现场: '待上门', 客户: '可查看上门时间'}],
+    ['现场', '提交服务记录', '上传照片，登记所用材料。', {现场: '服务已完成', 客户: '待确认', 财务: '费用已计入账单'}],
+    ['客户', '确认服务', '有问题的，直接退回处理。', {客户: '已确认', 客服: '本次服务已办结'}],
+    ['财务', '登记收款', '按合同约定，生成账单并收款。', {财务: '款项已登记', 客服: '到期前提醒续约'}],
+    ['系统', '自动核算', '服务收入 − 材料 − 人工 − 提成 = 客户利润', {人事: '提成已计入工资', 负责人: '可查看客户利润'}],
+  ]},
+};
+const HUE = {销售: '#2F62F6;#fff', 顾客: '#2F62F6;#fff', 客户: '#2F62F6;#fff', 项目: '#A9E8CD', 生产: '#62CE93', 门店: '#E1EF7C', 客服: '#FFA9C4', 采购: '#8EDDA2', 现场: '#A9E8CD', 仓库: '#C7EE9A', 财务: '#FFD23D', 人事: '#FF5A2E', 负责人: '#fff', 总部: '#fff'};
+{
+  const box = document.querySelector('.flow'), of = s => box.querySelector(s), seg = of('.seg'), lanes = of('.lanes'), now = of('.now'), [back, next] = $$('.stp button', box), list = document.querySelector('.steps');
+  const hue = w => { const [k, t] = (HUE[w] || '#FFD23D').split(';'); return `--k:${k}` + (t ? `;--kt:${t}` : '') };
+  let type = '贸易型', i = 0;
+  seg.innerHTML = Object.keys(FLOW).map(t => `<label><input type="radio" name="biz" value="${t}"${t === type ? ' checked' : ''}><span>${t}</span></label>`).join('');
+  const draw = () => {
+    const {who, step} = FLOW[type], [op, act, note, set] = step[i], all = {};
+    step.slice(0, i + 1).forEach(s => Object.assign(all, s[3]));
+    now.style.cssText = hue(op); now.children[0].textContent = op + '　' + act; now.children[1].textContent = note;
+    lanes.innerHTML = who.map(w => {
+      const c = w === op ? 'src' : set[w] ? 'upd' : '';
+      return `<li class="${c}" style="${hue(w)}"><b>${w}</b><span>${all[w] || '—'}</span>${c ? `<em>${c === 'src' ? '操作' : '自动更新'}</em>` : ''}</li>`;
+    }).join('') + '<svg aria-hidden="true"></svg>';
+    /* 右边的线：从操作的那一行，连到自动更新的几行 */
+    const li = $$('li', lanes), y = k => li[k].offsetTop + li[k].offsetHeight / 2, from = who.indexOf(op), to = who.map((w, k) => k).filter(k => k !== from && set[who[k]]);
+    lanes.querySelector('svg').innerHTML = to.map(k => `<path pathLength="1" d="${from < 0 ? 'M20 -4' : `M6 ${y(from)}H20`}V${y(k)}H6"/>`).join('') + (from < 0 ? to : [...to, from]).map(k => `<circle cx="6" cy="${y(k)}" r="5.6"/>`).join('');
+    of('.stp p').textContent = `第 ${i + 1} 步，共 ${step.length} 步`;
+    back.disabled = !i; next.textContent = i === step.length - 1 ? '重新查看' : '下一步';
+    $$('li', list).forEach((l, k) => l.classList.toggle('on', k === i));
+  };
+  const load = () => { i = 0; list.innerHTML = FLOW[type].step.map(([op, act], k) => `<li><em class="n">${k + 1}</em><b>${op}</b><p>${act}</p></li>`).join(''); draw() };
+  const go = n => { i = n; draw() };
+  seg.addEventListener('change', e => { type = e.target.value; load() });
+  back.addEventListener('click', () => go(i - 1));
+  next.addEventListener('click', () => go((i + 1) % FLOW[type].step.length));
+  list.addEventListener('click', e => { const l = e.target.closest('li'); if (l) go($$('li', list).indexOf(l)) });
+  load();
+  let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; draw() } }); // 手机地址栏伸缩只变高度，不用重画
+}
+
+/* 结尾：点一下，复制要说明的几项，发到微信后填写 */
+const cp = document.querySelector('.cp');
+cp.addEventListener('click', async () => {
+  const t = [cp.dataset.t, ...$$('.plan li').map(e => e.textContent + '：')].join('\n'); let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true } catch { const i = document.createElement('textarea'); i.value = t; i.style.cssText = 'position:fixed;opacity:0'; document.body.append(i); i.select(); try { ok = document.execCommand('copy') } catch {} i.remove() }
+  cp.textContent = ok ? '已复制，发到微信后填写' : '未能复制，请在微信中说明以上内容'; setTimeout(() => cp.textContent = '复制咨询内容', 4000);
+});
+})();
+</script>
+</body>
+</html>
