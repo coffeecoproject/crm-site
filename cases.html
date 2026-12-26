@@ -65,7 +65,7 @@ main{padding-top:var(--nav)}
 .map b{font-size:23px;line-height:1.2;white-space:nowrap}
 .map span{padding-right:26px;font-size:15px;line-height:1.35;font-weight:600}
 .map svg{position:absolute;right:13px;bottom:13px;width:20px;height:20px;transition:transform .2s}
-.map a:focus-visible{outline-offset:-6px}
+.map a:focus-visible,.play:focus-visible{outline-color:currentColor;outline-offset:-6px}
 
 /* ---------- 行业切换：一直留在顶上 ---------- */
 .tabs{position:sticky;top:var(--nav);z-index:8;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -119,6 +119,8 @@ main{padding-top:var(--nav)}
 .top{display:flex;justify-content:space-between;align-items:center;height:2.7em;padding:0 1em}
 .scr .top{margin-bottom:5px;border-radius:13px 13px 8px 8px;background:var(--c);color:var(--t)}
 .bd{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;color:#111318}
+.play{display:flex;justify-content:center;align-items:center;gap:.5em;min-height:50px;margin-top:5px;border-radius:8px 8px 13px 13px;background:var(--c);color:var(--t);font-size:max(17px,1em);text-decoration:none}
+.play .ic{transition:transform .2s}
 .cell{position:relative;grid-column:span 6;padding:.75em .9em .85em;border-radius:10px;background:var(--k,#fff);color:#111318;transition:opacity .25s}
 .h3{grid-column:span 3}.h4{grid-column:span 4}
 .flat{padding:0}
@@ -272,6 +274,7 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
   .rows li+li::before{inset:0 16px auto}
   .scr{border-radius:22px;padding:7px}
   .scr .top{margin-bottom:7px;border-radius:15px 15px 8px 8px}
+  .play{min-height:56px;margin-top:7px;border-radius:8px 8px 15px 15px}
   .bd{gap:7px}
   .cell{padding:1em 1.15em 1.1em}
   .flat{padding:0}
@@ -291,6 +294,7 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
   .go{margin-top:30px}
 }
 @media (min-width:960px){.nav{gap:28px}.links{display:flex;gap:2px;font-size:15px}.menu{display:none}}
+@media (min-width:960px) and (max-width:1039px){.nav{gap:18px}.links a{padding:0 8px}}
 @media (max-height:520px){.menu nav{position:absolute;grid-template-columns:1fr 1fr;column-gap:28px}}
 @media (max-height:520px){
   :root{--tabs:48px;--sec:40px}
@@ -313,7 +317,7 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
   .rows li{padding:9px 12px;margin:0 -12px;gap:0 10px}
   .plan li{min-height:84px;padding:10px 14px}
 }
-@media (hover:hover){.btn:hover{transform:translateY(-1px)}.map a:hover svg{transform:translateY(4px)}.like a:hover svg{transform:translateY(-4px)}}
+@media (hover:hover){.btn:hover{transform:translateY(-1px)}.play:hover .ic{transform:translateX(4px)}.map a:hover svg{transform:translateY(4px)}.like a:hover svg{transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.js .pic:not(.seen) [data-r]{opacity:1}}
 </style>
 </head>
@@ -331,9 +335,9 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
 
 <header class="nav">
   <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#111318"/><path d="M5 5h13v10H5z" fill="#2A55F0"/><path d="M18 5h9v10h-9z" fill="#B9D2FF"/><path d="M5 15h8v12H5z" fill="#FFD23D"/><path d="M13 15h14v12H13z" fill="#FF5B2E"/></svg>【公司名称】</a>
-  <nav class="links" aria-label="网站导航"><a href="departments.html">系统功能</a><a href="process.html">服务流程</a><a href="pricing.html">报价说明</a><a href="compare.html">方案对比</a><a href="ai.html">AI 应用</a><a href="cases.html" aria-current="page">客户案例</a></nav>
+  <nav class="links" aria-label="网站导航"><a href="try.html">在线体验</a><a href="departments.html">系统功能</a><a href="process.html">服务流程</a><a href="pricing.html">报价说明</a><a href="compare.html">方案对比</a><a href="ai.html">AI 应用</a><a href="cases.html" aria-current="page">客户案例</a></nav>
   <a class="btn s" href="index.html#talk">微信咨询</a>
-  <details class="menu"><summary aria-label="菜单"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav aria-label="网站导航"><a href="departments.html">系统功能</a><a href="process.html">服务流程</a><a href="pricing.html">报价说明</a><a href="compare.html">方案对比</a><a href="ai.html">AI 应用</a><a href="cases.html" aria-current="page">客户案例</a></nav></details>
+  <details class="menu"><summary aria-label="菜单"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav aria-label="网站导航"><a href="try.html">在线体验</a><a href="departments.html">系统功能</a><a href="process.html">服务流程</a><a href="pricing.html">报价说明</a><a href="compare.html">方案对比</a><a href="ai.html">AI 应用</a><a href="cases.html" aria-current="page">客户案例</a></nav></details>
 </header>
 
 <main>
@@ -364,14 +368,15 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
           <div><dt>原有数据</dt><dd>由飞书多维表格迁移</dd></div>
         </dl>
       </div>
-      <div class="pic" aria-hidden="true"><div class="scr">
-        <div class="top"><b>传媒企业管理系统</b><span>利润核算</span></div>
-        <div class="bd">
+      <div class="pic"><div class="scr">
+        <div class="top" aria-hidden="true"><b>传媒企业管理系统</b><span>利润核算</span></div>
+        <div class="bd" aria-hidden="true">
           <div class="cell deal ht" data-r="1"><em class="n">1</em><p class="unit">委托部门<span class="sm fk a2">计入成本</span></p><p class="to">内部价格<svg class="ic a1"><use href="#i-go"/></svg></p><p class="unit">承接部门<span class="sm yy a3">计入收入</span></p></div>
           <div class="cell flat" data-r="2"><em class="n">2</em><div class="tb wrap" style="--n:5"><span>部门</span><span>收入</span><span data-s="−">成本</span><span data-s="−">分摊</span><span class="y" data-s="=">利润</span><u><span class="v">部门 A</span></u><u><i class="b1" style="--w:100%"></i></u><u><i class="b3" style="--w:56%"></i></u><u><i class="b3" style="--w:12%"></i></u><u class="y"><i class="b4 g1" style="--w:32%"></i></u><u><span class="v">部门 B</span></u><u><i class="b1" style="--w:82%"></i></u><u><i class="b3" style="--w:30%"></i></u><u><i class="b3" style="--w:12%"></i></u><u class="y"><i class="b4 g2" style="--w:40%"></i></u><u><span class="v">部门 C</span></u><u><i class="b1" style="--w:64%"></i></u><u><i class="b3" style="--w:36%"></i></u><u><i class="b3" style="--w:12%"></i></u><u class="y"><i class="b4 g3" style="--w:16%"></i></u></div><p class="per">每个项目<span class="sm ht">预计毛利</span><span class="sm yy">实际毛利</span></p></div>
           <div class="cell h3" data-r="3"><em class="n">3</em><b>付款申请</b><p class="it2">审批<svg class="ic ok a1"><use href="#i-ok"/></svg></p><p class="it2">审核<svg class="ic ok a2"><use href="#i-ok"/></svg></p><p class="it2">发票<span class="warn a3">未收到</span></p></div>
           <div class="cell h3" data-r="4"><em class="n">4</em><b>工资表</b><p class="it2">请假<span class="au a1">自动计入</span></p><p class="it2">调薪<span class="au a2">自动计入</span></p><p class="it2">个税<span class="au a3">自动计算</span></p></div>
         </div>
+        <a class="play" href="try.html#media">在线体验该案例<svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a>
       </div></div>
       <ol class="rows">
         <li><em class="n">1</em><b>协作</b><p>部门间委托<wbr>按内部价格结算，双方分别记账。</p></li>
@@ -389,14 +394,15 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
           <div><dt>原有数据</dt><dd>沿用原收银软件<wbr>的会员和余额</dd></div>
         </dl>
       </div>
-      <div class="pic" aria-hidden="true"><div class="scr">
-        <div class="top"><b>连锁零售管理系统</b><span>销售与库存</span></div>
-        <div class="bd">
+      <div class="pic"><div class="scr">
+        <div class="top" aria-hidden="true"><b>连锁零售管理系统</b><span>销售与库存</span></div>
+        <div class="bd" aria-hidden="true">
           <div class="cell mem" data-r="1"><em class="n">1</em><p class="dev"><svg class="ic"><use href="#i-ph"/></svg>小程序</p><p class="dev"><svg class="ic"><use href="#i-pos"/></svg>门店收银</p><p class="acc">共用<span><span class="sm yy a1">库存</span><span class="sm hk a2">会员价</span><span class="sm hk a3">余额</span></span></p></div>
           <div class="cell stk" data-r="2"><em class="n">2</em><div><b>库存</b><div class="lv"><span class="v">商品 A</span><i class="b2 g1" style="--w:90%"></i><span class="v">商品 B</span><i class="lo g2" style="--w:22%"></i><span class="v">商品 C</span><i class="b2 g3" style="--w:68%"></i></div><p class="low"><span>下限</span></p></div><svg class="ic a3"><use href="#i-go"/></svg><div class="po a4"><b>采购单</b><p><span class="v">商品 B</span></p><p><span class="v">门店 A</span></p><p><span class="v">供应商 A</span></p></div></div>
           <div class="cell h3" data-r="3"><em class="n">3</em><b>盘点</b><p class="ln">系统数量<i class="b1" style="--w:100%"></i></p><p class="ln">实盘数量<i class="b1 g1" style="--w:70%"></i></p><p class="it2">差异<span class="warn a3">待复核</span></p></div>
           <div class="cell h3" data-r="4"><em class="n">4</em><b>供应商平台</b><p class="it2">发货<span class="sm yy a1">确认</span></p><p class="it2">退货<span class="sm yy a2">确认</span></p><p class="it2">自有库存<span class="v a3">已更新</span></p></div>
         </div>
+        <a class="play" href="try.html#retail">在线体验该案例<svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a>
       </div></div>
       <ol class="rows">
         <li><em class="n">1</em><b>销售</b><p>小程序与门店收银<wbr>共用库存，会员价、余额通用。</p></li>
@@ -414,14 +420,15 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
           <div><dt>原有数据</dt><dd>导入原系统的会员和卡</dd></div>
         </dl>
       </div>
-      <div class="pic" aria-hidden="true"><div class="scr">
-        <div class="top"><b>体育场馆管理系统</b><span>预约与次数</span></div>
-        <div class="bd">
+      <div class="pic"><div class="scr">
+        <div class="top" aria-hidden="true"><b>体育场馆管理系统</b><span>预约与次数</span></div>
+        <div class="bd" aria-hidden="true">
           <div class="cell h4" data-r="1"><em class="n">1</em><b>次卡</b><p class="dots"><s class="u"></s><s class="u"></s><s class="u"></s><s class="k"></s><s></s><s></s><s></s><s></s></p><p class="it2">预约<span class="sm bx a1">占用&nbsp;1&nbsp;次</span></p><p class="it2">到场<span class="sm hk a3">扣除&nbsp;1&nbsp;次</span></p></div>
           <div class="tel" data-r="2"><em class="n">2</em><b>入场码</b><svg class="qr"><use href="#i-qr"/></svg><p class="kid">本人<svg class="ic ok a1"><use href="#i-ok"/></svg></p><p class="kid">孩子<svg class="ic ok a3"><use href="#i-ok"/></svg></p></div>
           <div class="cell h4" data-r="3"><em class="n">3</em><b>课程收款</b><div class="spl"><span class="yy g1">已使用</span><span class="bx">未使用</span><small>计入收入</small><small>列为预收</small></div></div>
           <div class="cell flat" data-r="4"><em class="n">4</em><div class="tb wrap" style="--n:4"><span>教练</span><span>课时费</span><span data-s="+">销售提成</span><span class="y" data-s="=">合计</span><u><span class="v">教练 A</span></u><u><i class="b1" style="--w:62%"></i></u><u><i class="b2" style="--w:28%"></i></u><u class="y"><i class="b4 g1" style="--w:90%"></i></u><u><span class="v">教练 B</span></u><u><i class="b1" style="--w:40%"></i></u><u><i class="b2" style="--w:36%"></i></u><u class="y"><i class="b4 g2" style="--w:76%"></i></u></div></div>
         </div>
+        <a class="play" href="try.html#sports">在线体验该案例<svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a>
       </div></div>
       <ol class="rows">
         <li><em class="n">1</em><b>预约</b><p>预约时先占用次数，到场后扣除，按时取消则退回。</p></li>
@@ -439,14 +446,15 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
           <div><dt>原有数据</dt><dd>合同由表格批量导入</dd></div>
         </dl>
       </div>
-      <div class="pic" aria-hidden="true"><div class="scr">
-        <div class="top"><b>企业服务管理系统</b><span>合同与结算</span></div>
-        <div class="bd">
+      <div class="pic"><div class="scr">
+        <div class="top" aria-hidden="true"><b>企业服务管理系统</b><span>合同与结算</span></div>
+        <div class="bd" aria-hidden="true">
           <div class="cell read ht" data-r="1"><em class="n">1</em><div class="fil"><b>合同文件</b><i></i><i class="m" style="--w:62%"></i><i style="--w:88%"></i><i class="m" style="--w:46%"></i><i class="m" style="--w:74%"></i></div><p class="to"><span class="sm hk">AI</span><svg class="ic"><use href="#i-go"/></svg></p><div class="frm"><p class="ln">客户<span class="v a1">客户 A</span></p><p class="ln">金额<span class="v a2">已读取</span></p><p class="ln">周期<span class="v a3">按年</span></p><p class="sav a4">人工确认</p></div></div>
           <div class="cell" data-r="2"><em class="n">2</em><p class="it2"><b>每月任务</b><span class="au">自动生成</span></p><p class="mon"><s class="u"></s><s class="u"></s><s class="u"></s><s class="u"></s><s class="x"></s><s class="k a1"></s><s></s><s></s><s></s><s></s><s></s><s></s></p><p class="up"><span class="warn">逾期</span><span class="a1">经办人</span><svg class="ic a2"><use href="#i-go"/></svg><span class="a2">审核人</span><svg class="ic a3"><use href="#i-go"/></svg><span class="a3">管理人员</span></p></div>
           <div class="cell h3" data-r="3"><em class="n">3</em><b>结算条件</b><p class="it2">任务完成<svg class="ic ok a1"><use href="#i-ok"/></svg></p><p class="it2">收款到账<span class="warn a2">不足</span></p><p class="lock a3"><svg class="ic"><use href="#i-lock"/></svg>暂不能结算</p></div>
           <div class="cell h3" data-r="4"><em class="n">4</em><b>AI&nbsp;查询</b><p class="ask a1">哪些合同<wbr>未收款？</p><p class="ln a2">合同 1<span class="v">未收款</span></p><p class="ln a3">合同 2<span class="v">部分收款</span></p></div>
         </div>
+        <a class="play" href="try.html#service">在线体验该案例<svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a>
       </div></div>
       <ol class="rows">
         <li><em class="n">1</em><b>合同</b><p>AI&nbsp;读取合同文件<wbr>并填写信息，人工确认后保存。</p></li>

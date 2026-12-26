@@ -1,0 +1,1128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>在线体验｜【公司名称】</title>
+<meta name="description" content="在线体验定制 CRM 和企业数据中台：选择零售、场馆、企业服务或传媒行业，以不同岗位的身份办理单据，查看数据如何同步更新。">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F2F4F7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111318'/%3E%3Cpath d='M5 5h13v10H5z' fill='%232A55F0'/%3E%3Cpath d='M18 5h9v10h-9z' fill='%23B9D2FF'/%3E%3Cpath d='M5 15h8v12H5z' fill='%23FFD23D'/%3E%3Cpath d='M13 15h14v12H13z' fill='%23FF5B2E'/%3E%3C/svg%3E">
+<script>document.documentElement.className='js'</script>
+<style>
+/* ---------- 底子：和首页同一套 ---------- */
+/* 间距只用三个数：--m 左右边距，--sec 每段上下留白，--gap 标题、图、说明之间 */
+:root{color-scheme:light;color-scheme:only light;--bg:#F2F4F7;--fg:#111318;--fg2:#434A57;--line:#C6CDD7;--m:20px;--sec:48px;--gap:24px;--nav:56px;--tabs:52px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg);scroll-padding-top:calc(var(--nav) + var(--tabs))}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font:400 17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","HarmonyOS Sans SC","MiSans","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+h1,h2,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2{font-weight:600;white-space:nowrap}
+h1{font-size:clamp(35px,12vw,60px);line-height:1.16;letter-spacing:-.035em}
+h2{font-size:clamp(26px,8.3vw,40px);line-height:1.2;letter-spacing:-.025em}
+b{font-weight:600}
+a{color:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #2A55F0;outline-offset:3px;border-radius:8px}
+.nb{white-space:nowrap}
+
+/* ---------- 顶栏 ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:9;height:var(--nav);padding:0 var(--m);display:flex;align-items:center;gap:8px;background:var(--bg)}
+.logo{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:16px;text-decoration:none;margin-right:auto;white-space:nowrap}
+.logo svg{width:26px;height:26px;flex:none}
+.links{display:none}
+/* 手机上的菜单：不用脚本也能展开 */
+.menu summary{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;border-radius:12px;list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.menu nav{position:fixed;top:var(--nav);left:0;right:0;display:grid;padding:0 var(--m) 10px;background:var(--bg);border-bottom:3px solid var(--fg)}
+.menu nav a{display:flex;align-items:center;min-height:50px;border-top:1px solid var(--line);font-size:18px;font-weight:600;text-decoration:none}
+.menu nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:14px;background:var(--fg);color:var(--bg);font-weight:600;font-size:17px;text-decoration:none;white-space:nowrap;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.s{min-height:44px;padding:0 16px;font-size:15px;border-radius:12px}
+
+/* ---------- 开头：标题、选行业 ---------- */
+main{padding-top:var(--nav)}
+.hero{padding:16px var(--m) var(--sec)}
+h1{font-size:min(34px,8.6vw);line-height:1.3;white-space:nowrap}
+.say p{margin-top:6px;font-size:16px;color:var(--fg2)}
+.say p,.more p,.end p,.sys p{word-break:keep-all;overflow-wrap:anywhere}
+[data-k="retail"]{--c:#B9D2FF;--t:#111318;--l:#EAF1FF}
+[data-k="sports"]{--c:#FFD23D;--t:#111318;--l:#FFF6D3}
+[data-k="service"]{--c:#FF8A5E;--t:#111318;--l:#FFEBE3}
+[data-k="media"]{--c:#2F62F6;--t:#fff;--l:#E6EDFF}
+.stage{margin-top:14px;container-type:inline-size;container-name:stage}
+html:not(.js) .pick,html:not(.js) .sys,html:not(.js) .more{display:none}
+.js .nojs{display:none}
+.nojs{padding:20px;border:5px solid #111318;border-radius:18px;background:#fff}
+/* 四个行业是系统窗口上的四个标签，选中的和下面的标题条连成一片 */
+.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:5px;border-radius:18px 18px 0 0;background:#111318}
+.pick label{position:relative;display:grid;min-height:60px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pick span{display:grid;align-content:center;justify-items:center;padding:6px 2px;border-radius:5px;background:#fff;line-height:1.35;white-space:nowrap;transition:background-color .2s,color .2s}
+.pick label:first-child span{border-top-left-radius:13px}
+.pick label:last-child span{border-top-right-radius:13px}
+.pick b{font-size:16px}
+.pick small{font-size:14px}
+.pick input:checked+span{margin-bottom:-6px;border-radius:5px 5px 0 0;background:var(--c);color:var(--t)}
+.pick input:focus-visible+span{outline:3px solid #2A55F0;outline-offset:-6px}
+.more{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 16px;margin-top:12px}
+.more small{grid-column:span 2;font-size:15px;line-height:1.6;color:var(--fg2);word-break:keep-all}
+.more p{font-weight:600}
+.more a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;text-underline-offset:5px;white-space:nowrap}
+
+/* ---------- 系统窗口 ---------- */
+.sys{position:relative;--ln:#DCE2EA;--g:#F4F6F9;--t2:#4A5361;padding:0 5px 5px;border-radius:0 0 18px 18px;background:#111318;color:#111318;font-size:15px;line-height:1.5}
+.sys p,.sys h2,.sys dl,.sys dd{margin:0}
+.sys button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.sys h2{font-size:19px;line-height:1.4;letter-spacing:0}
+.sys small{display:block;font-size:13px;line-height:1.45;color:var(--t2);font-weight:400}
+.sys b{font-variant-numeric:tabular-nums}
+.sys i{font-style:normal}
+.sys td i.w{display:none}
+.ic{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.top{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 12px;background:var(--c);color:var(--t);white-space:nowrap}
+.top b{font-size:16px}
+.top i{padding:1px 8px;border-radius:6px;background:rgba(255,255,255,.65);color:#111318;font-size:13px}
+.re{min-height:44px;margin:0 -6px 0 auto;padding:0 6px;border:0;border-radius:8px;background:none;text-decoration:underline;text-underline-offset:4px}
+/* 下一步：往下滚时留在顶上，按钮直接带到对应的岗位 */
+.tip{position:sticky;top:var(--nav);z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:88px;padding:8px 10px 8px 12px;background:#111318;color:#fff}
+.tip p{display:grid;grid-template-columns:auto minmax(0,1fr);justify-items:start;align-items:center;gap:5px 9px;min-width:0;font-weight:600;font-size:16px;line-height:1.4}
+.tip em{padding:1px 10px;border-radius:99px;background:#FFD23D;color:#111318;font-style:normal;font-size:14px;white-space:nowrap}
+.tip i{color:#C9D0DA;font-size:14px;font-weight:400;white-space:nowrap}
+.tip span{grid-column:span 2}
+.tip.done em{background:#8CDCA4}
+.tip.why em{background:#fff}
+@keyframes nudge{from{background:#7A5C00}}
+.tip.why{animation:nudge .7s ease-out}
+.to{flex:none;display:grid;align-content:center;justify-items:center;min-width:88px;min-height:54px;padding:4px 12px;border:0;border-radius:10px;background:#FFD23D;font-weight:600;line-height:1.3;white-space:nowrap}
+.sys .to{color:#111318;font-weight:600}
+.sys .to small{color:#111318}
+.to[hidden]{display:none}
+/* 流程走到哪里：手机上是一排小格，宽的时候写出每一步的名称 */
+.flow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:0 12px 10px;background:#111318}
+.flow li{position:relative;height:5px;border-radius:3px;background:#444B58}
+.flow i{display:none}
+.flow span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.flow .f{background:#8CDCA4}
+.flow .o{background:#FFD23D}
+
+/* ---------- 岗位 ---------- */
+.who{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:#E3E8EF}
+.who button{position:relative;display:grid;align-content:center;justify-items:center;gap:3px;min-height:66px;padding:6px 1px;border:0;border-radius:0;background:none;text-align:center;font-size:14px;white-space:nowrap}
+.who button+button{border-left:1px solid #CBD3DD}
+.who button[aria-pressed="true"]{background:#fff}
+.who svg{width:29px;height:29px;padding:6px;border-radius:8px;background:var(--k);fill:none;stroke:#111318;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.who small{display:none}
+.who b{display:block;font-size:14px;line-height:1.35}
+.who u{position:absolute;top:4px;left:calc(50% + 7px);width:20px;height:20px;border:2px solid #fff;text-align:center;border-radius:10px;background:#D3370F;color:#fff;font-size:13px;line-height:16px;font-weight:600;text-decoration:none}
+/* 当前岗位能用的功能 */
+.sub{display:flex;padding:0 6px;border-bottom:1px solid var(--ln);background:#fff}
+.sub button{min-height:46px;padding:0 9px;border:0;background:none;color:var(--t2);white-space:nowrap}
+.who button:focus-visible,.sub button:focus-visible,.re:focus-visible{outline-offset:-4px}
+.sys .sub button[aria-pressed="true"]{color:#111318;font-weight:600;box-shadow:inset 0 -3px 0 #111318}
+.desk{display:flex;flex-direction:column;min-width:0;background:#fff}
+.page{flex:1;display:flex;flex-direction:column;container-type:inline-size;container-name:page}
+.view{flex:1;display:flex;flex-direction:column;gap:12px;min-height:392px;padding:14px 12px 12px}
+.lim{display:flex;align-items:center;gap:6px;padding:8px 12px;border-top:1px solid var(--ln);background:var(--g);color:var(--t2);font-size:13px}
+.lim .ic{width:15px;height:15px}
+
+/* ---------- 页面里的零件 ---------- */
+.hd{display:flex;align-items:center;gap:4px 10px;min-height:28px;white-space:nowrap}
+.no{color:var(--t2);font-variant-numeric:tabular-nums}
+.tag{display:inline-block;padding:1px 8px;border-radius:6px;background:#E9EDF2;color:#3C4553;font-size:13px;line-height:1.6;white-space:nowrap}
+.hd .tag{margin-left:auto}
+.tag.y{background:#FFEFB0;color:#5E4300}
+.tag.b{background:#DEE8FF;color:#1B3FA6}
+.tag.g{background:#D6F2DE;color:#0A5C35}
+.tag.r{background:#FFDFD3;color:#99270A}
+.said+.ft0{display:none}
+.new .said{animation:land .3s both}
+.new .doc.run~.said{animation-delay:1.3s}
+.said{display:flex;gap:8px;align-items:center;padding:8px 12px;border-radius:9px;background:#D6F2DE;color:#0A5C35;font-weight:600}
+.sys table{width:100%;border-collapse:collapse}
+.sys th{padding:7px 6px;background:var(--g);color:var(--t2);font-size:13px;font-weight:400;text-align:left;white-space:nowrap}
+.sys td{padding:8px 6px;border-bottom:1px solid var(--ln);font-variant-numeric:tabular-nums}
+.sys td b{font-weight:600;white-space:nowrap}
+.sys td small{word-break:keep-all}
+.sys .r{text-align:right}
+.sys .c{text-align:center;width:1%;white-space:nowrap}
+.sys .w{display:none}
+.sys .sum td{border-bottom:0;font-weight:600}
+.kv{display:grid;border-top:1px solid var(--ln)}
+.kv div{display:flex;justify-content:space-between;gap:12px;padding:8px 6px;border-bottom:1px solid var(--ln)}
+.kv dt{color:var(--t2);white-space:nowrap}
+.kv dd{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.fd{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:0 0 0 6px}
+.fd>span:first-child{color:var(--t2);white-space:nowrap}
+.fd>b{padding-right:6px}
+.num{display:inline-grid;grid-template-columns:38px 30px 38px;align-items:center;border:1.5px solid #AFB8C4;border-radius:9px;background:#fff;text-align:center;vertical-align:middle}
+.num button{-webkit-user-select:none;user-select:none;height:44px;padding:0;border:0;background:none;font-size:20px;line-height:1}
+.num [aria-disabled]{color:#8A93A0}
+.num output{font-weight:600;font-variant-numeric:tabular-nums}
+.seg{display:inline-flex;border:1.5px solid #AFB8C4;border-radius:9px;background:#fff;white-space:nowrap}
+.seg button{min-height:44px;padding:0 12px;border:0;border-radius:7px;background:none}
+.sys .seg [aria-pressed="true"]{background:#111318;color:#fff}
+.nt{display:flex;gap:8px;padding:8px 10px;border-radius:9px;background:var(--g);color:var(--t2);font-size:14px;line-height:1.55}
+.nt b{flex:none;align-self:flex-start;padding:0 6px;border-radius:5px;background:#DDE4EC;color:#111318;font-size:13px;line-height:1.7}
+/* 页面底部：左边合计，右边按钮；位置固定，一路点下来不用找 */
+.ft{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;margin-top:auto}
+.ft p{min-width:0;color:var(--t2)}
+.ft p b{margin-left:8px;color:#111318;font-size:19px;white-space:nowrap}
+.ft p .bad,.ft p b.bad{color:#B5300C;font-weight:600}
+.ft>span{display:flex;gap:8px;margin-left:auto}
+.act,.alt{min-height:48px;padding:0 20px;border-radius:10px;white-space:nowrap}
+.sys .act,.sys .alt{font-weight:600}
+.sys .act{border:2px solid #111318;background:#111318;color:#fff}
+.sys .act.off{border:2px dashed #AAB3BF;background:none;color:#5A6270}
+.alt{border:2px solid #111318;background:#fff}
+.act:active,.alt:active,.to:active{transform:scale(.97)}
+@keyframes ring{from{box-shadow:0 0 0 0 rgba(17,19,24,.4)}to{box-shadow:0 0 0 12px rgba(17,19,24,0)}}
+.hot .act:not(.off){animation:ring 1.2s .6s ease-out 3}
+.none{flex:1;display:grid;align-content:center;justify-items:center;gap:4px;min-height:170px;padding:20px;border:2px dashed #CBD3DD;border-radius:12px;text-align:center;word-break:keep-all}
+.none b{font-size:17px}
+.none span{color:var(--t2)}
+.bad{color:#B5300C}
+/* 单据进度 */
+.ch{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:6px 0 2px;text-align:center}
+.ch li{position:relative;color:var(--t2)}
+.ch li+li::before{content:"";position:absolute;top:12px;right:calc(50% + 17px);width:calc(100% - 34px);border-top:2px solid #CBD3DD}
+.ch i{display:grid;place-items:center;width:26px;height:26px;margin:0 auto 4px;border:2px solid #AAB3BF;border-radius:50%;background:#fff}
+.ch .ic{width:15px;height:15px;stroke-width:3.4}
+.ch b{display:block;font-size:14px;line-height:1.4}
+.ch .f,.ch .o{color:#111318}
+.ch .f i{border-color:#1F8A52;background:#1F8A52;color:#fff}
+.ch .f+li::before{border-color:#1F8A52}
+.ch .o i{border:7px solid #111318}
+.ck{display:grid;border-top:1px solid var(--ln)}
+.ck li{display:flex;align-items:center;gap:8px;padding:8px 6px;border-bottom:1px solid var(--ln)}
+.ck i{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:#FFD23D}
+.ck .ic{width:14px;height:14px;stroke-width:3.4}
+.ck .f i{background:#1F8A52;color:#fff}
+.ck .x i{background:#D3370F;color:#fff}
+.ck small{margin-left:auto;font-size:14px;text-align:right}
+/* 报表：点数字，看它是由哪些单据算出来的 */
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kpi button{display:grid;gap:1px;padding:9px 12px;border:1.5px solid #AFB8C4;border-radius:11px;background:#fff;text-align:left}
+.kpi span{color:var(--t2);font-size:14px}
+.kpi b{font-size:20px;line-height:1.35;white-space:nowrap}
+.kpi small{text-decoration:underline;text-underline-offset:3px}
+.kpi [aria-pressed="true"]{border-color:#111318;box-shadow:inset 0 0 0 1.5px #111318;background:var(--l)}
+.k3 button:last-child{grid-column:span 2}
+.hot .kpi button:first-child{animation:ring 1.2s .6s ease-out 3}
+.src{display:grid;gap:8px}
+.src>p{font-weight:600}
+.path{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.path i{color:var(--t2)}
+.dn,.path button{min-height:44px;margin:-6px 0;padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.sys .dn{font-weight:600}
+.dn+small{margin-top:-4px}
+/* 库存：竖线是下限 */
+.lv{display:block;max-width:150px}
+.lv i{position:relative;display:block;height:7px;margin:3px 0 4px;border-radius:4px;background:linear-gradient(#2F62F6,#2F62F6) 0/var(--n) 100% no-repeat #E1E6ED}
+.lv.low i{background-image:linear-gradient(#D3370F,#D3370F)}
+.lv i::after{content:"";position:absolute;left:var(--m);top:-3px;bottom:-3px;border-left:2px solid #111318}
+.lk{display:inline-flex;align-items:center;gap:4px;color:var(--t2);font-size:14px;white-space:nowrap}
+.lk .ic{width:14px;height:14px}
+/* 小程序页面 */
+.duo{flex:1;display:grid;gap:12px}
+.ph{display:flex;flex-direction:column;gap:10px;min-width:0}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:32px;font-size:16px}
+.bar i{position:relative;width:62px;height:26px;border:1.5px solid #CBD3DD;border-radius:13px}
+.bar i::before,.bar i::after{content:"";position:absolute;top:50%}
+.bar i::before{left:10px;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:#111318;box-shadow:6px 0 #111318,12px 0 #111318}
+.bar i::after{right:9px;width:7px;height:7px;margin-top:-6.5px;border:2.5px solid #111318;border-radius:50%}
+.aside{display:none}
+.aside li{display:flex;gap:8px;align-items:flex-start}
+.gd{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center}
+.box{width:104px;height:104px;padding:16px;border-radius:12px;background:var(--l)}
+.box .a{fill:#FFD23D}.box .b{fill:#FFC21A}.box .c{fill:#F0A800}.box .d{fill:#fff}
+.box path{stroke:#111318;stroke-width:2.4;stroke-linejoin:round}
+.gd b{font-size:18px}
+.gd strong{font-size:22px;margin-right:8px}
+.gd s{color:var(--t2)}
+.vc{display:grid;gap:8px;padding:12px;border-radius:12px;background:var(--l)}
+.vc>p:first-child{display:flex;align-items:baseline;gap:8px}
+.vc>p:first-child b{margin-left:auto;font-size:19px}
+.vc div{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.vc i{display:block;height:14px;border:2px solid #111318;border-radius:4px;background:#fff}
+.vc .f{background:#111318}
+.vc .k{border-style:dashed;background:#FF8A2B}
+.key{display:flex;gap:16px;font-size:13px}
+.key span{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.key i{width:13px;height:13px}
+.ls{display:grid;gap:8px}
+.ls button{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:5px 12px;border:1.5px solid #AFB8C4;border-radius:10px;background:#fff;text-align:left}
+.ls i{flex:none;width:20px;height:20px;border:2px solid #8A93A0;border-radius:50%}
+.ls em{margin-left:auto;font-style:normal;white-space:nowrap}
+.ls [aria-pressed="true"]{border-color:#111318;box-shadow:inset 0 0 0 1.5px #111318}
+.ls [aria-pressed="true"] i{border:6px solid #111318}
+.ls [aria-disabled]{background:var(--g);color:var(--t2)}
+.tk{display:grid;justify-items:center;gap:10px;padding:16px 12px;border-radius:12px;background:var(--l);text-align:center}
+.tk b,.tk span{display:block}
+.tk b{font-size:18px}
+.tk .yes{display:grid;place-items:center;width:84px;height:84px;margin:14px 0;border-radius:50%;background:#1F8A52;color:#fff}
+.yes .ic{width:44px;height:44px}
+.qr{width:138px;height:138px;border-radius:8px;background:#fff}
+/* 合同：左边原文，右边 AI 填好的字段 */
+.doc{display:grid;gap:12px}
+.paper{padding:12px 14px;border:1.5px solid #CBD3DD;border-radius:10px;background:#FCFCFA;font-size:14px}
+.paper>b{display:block;margin-bottom:4px;text-align:center;font-size:15px}
+.paper mark{background:none;color:inherit}
+.form{border-top:1px solid var(--ln)}
+.form div{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:38px;padding:3px 6px;border-bottom:1px solid var(--ln)}
+.form dt{color:var(--t2);white-space:nowrap}
+.form dd{font-weight:600}
+.form .ask{grid-template-columns:72px minmax(0,1fr);min-height:78px;background:#FFF7DB}
+.form .ask small{grid-column:2;color:#5E4300}
+.doc.run mark{background:linear-gradient(#CFE0FF,#CFE0FF) no-repeat 0/100% 100%}
+.form div:nth-child(2),.paper p:nth-of-type(2){--d:1}
+.form div:nth-child(3),.paper mark+mark{--d:2}
+.form div:nth-child(4),.paper p:nth-of-type(3){--d:3}
+.form div:nth-child(5),.paper p:nth-of-type(4){--d:4}
+.new .doc.run mark{animation:mark .3s calc(var(--d,0)*.26s) ease-out backwards}
+.doc.run .q{background-image:linear-gradient(#FFE28A,#FFE28A)}
+@keyframes mark{from{background-size:0 100%}}
+@keyframes fill{from{opacity:0;transform:translateX(-8px)}}
+.new .doc.run dd,.new .doc.run small{animation:fill .3s calc(var(--d,0)*.26s + .16s) ease-out backwards}
+.tick{display:grid;gap:8px}
+.tick button{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:0 12px;border:1.5px solid #AFB8C4;border-radius:10px;background:#fff;text-align:left}
+.tick i{display:grid;place-items:center;width:22px;height:22px;border:2px solid #8A93A0;border-radius:6px;color:transparent}
+.tick .ic{width:14px;height:14px;stroke-width:3.6}
+.tick [aria-pressed="true"]{background:var(--g)}
+.tick [aria-pressed="true"] i{border-color:#1F8A52;background:#1F8A52;color:#fff}
+/* 预算：竖线是预算 */
+.bud{display:grid;gap:6px;padding:10px 12px;border-radius:10px;background:var(--g)}
+.bud p{display:flex;justify-content:space-between}
+.bud div{position:relative;display:flex;gap:2px;height:28px;border-radius:6px;background:#DDE4EC}
+.bud i{display:grid;place-items:center;width:var(--w);border-radius:5px;background:#FFB27A;font-size:13px;white-space:nowrap}
+.bud i+i{background:#9DBBFF}
+.bud.over i+i{background:#FF9C7C}
+.bud s{position:absolute;left:var(--x);top:-4px;bottom:-4px;border-left:2.5px solid #111318}
+.bud.over p:last-child b{color:#B5300C}
+
+/* ---------- 共用数据、操作记录 ---------- */
+.data{background:#fff;border-top:1px solid var(--ln)}
+.cap{display:flex;align-items:center;justify-content:space-between;min-height:38px;padding:0 12px;background:var(--g);white-space:nowrap}
+.cap span{color:var(--t2);font-size:13px}
+.cap .on{padding:1px 8px;border-radius:6px;background:#FFD23D;color:#111318}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--ln)}
+.facts div{display:grid;padding:7px 12px;background:#fff}
+.facts dt{color:var(--t2);font-size:13px;white-space:nowrap}
+.facts dd{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.facts b{font-size:17px}
+.facts del{color:var(--t2);font-size:13px}
+.facts .ic,.key2 .ic{width:13px;height:13px;margin-left:5px;vertical-align:-1px}
+.facts .no2 b{color:#6A7280}
+.key2{display:flex;align-items:center;gap:4px;padding:6px 12px;border-top:1px solid var(--ln);background:#fff;color:var(--t2);font-size:13px}
+.key2[hidden]{display:none}
+.key2 .ic{margin:0}
+.facts .up{background:#FFF3C2}
+@keyframes flash{from{background:#FFD23D}}
+.facts.run .up{animation:flash .9s ease-out}
+.log{display:grid;align-content:start;min-height:112px;padding:4px 12px 6px;background:#fff;font-size:14px}
+.log li{display:flex;align-items:baseline;gap:8px;padding:3px 0}
+.log time{color:var(--t2);font-variant-numeric:tabular-nums;font-size:13px}
+.log b{flex:none;padding:0 6px;border-radius:5px;background:#E7EBF1;font-size:13px}
+.log span{min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+.log .sy b{background:#FFD23D}
+.log .no0{color:var(--t2)}
+.log li:nth-child(n+4){display:none}
+@keyframes land{from{opacity:0;transform:translateY(-6px)}}
+.log.run li:first-child{animation:land .3s both}
+/* 企业规则：换一条，流程跟着变 */
+.rule{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px;padding:10px 12px;border-top:1px solid var(--ln);border-radius:0 0 13px 13px;background:var(--l)}
+.rule p:first-child{display:grid;font-size:14px;line-height:1.45}
+.rule p:first-child b{font-size:15px}
+.why2{grid-column:span 2;font-size:14px;color:var(--t2)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.page.in .view>*{animation:rise .28s ease-out backwards}
+
+/* ---------- 结尾 ---------- */
+.end{padding:var(--sec) var(--m);background:#FFD23D}
+.end p{margin-top:14px;color:#3B3524}
+.plan{margin-top:calc(var(--gap) + 8px);padding:0 8px 8px;border-radius:18px;background:#111318;color:#fff;font-weight:600;font-size:15px}
+.plan ul{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.plan li{min-height:76px;padding:10px 12px;border:2px dashed var(--c);border-radius:10px}
+.cp{display:grid;place-items:center;width:100%;min-height:48px;margin:8px 0 0;padding:0 12px;border:0;border-radius:10px;background:#fff;color:#111318;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html:not(.js) .cp{display:none}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:20px}
+.go a:not(.btn){display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px}
+footer{display:flex;flex-wrap:wrap;gap:4px 20px;padding:20px var(--m) calc(20px + env(safe-area-inset-bottom));font-size:14px;line-height:24px;color:var(--fg2)}
+footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
+.sprite{position:absolute;width:0;height:0}
+
+/* ---------- 系统窗口按自己的宽度排 ---------- */
+@container page (min-width:520px){
+  .sys .w{display:table-cell}
+  .sys .n{display:none}
+  .sys td i.w{display:inline}
+  .sys th,.sys td{padding-left:10px;padding-right:10px}
+  .kv{grid-template-columns:1fr 1fr;column-gap:28px}
+  .kv div,.ck li{padding-left:10px;padding-right:10px}
+  .ph .kv{grid-template-columns:1fr}
+  .ph .kv div{padding-left:2px;padding-right:2px}
+  .ph .fd{padding-left:2px}
+  .fd{padding-left:10px}
+  .fd>b{padding-right:10px}
+  .num{grid-template-columns:44px 40px 44px}
+  .kpi{grid-template-columns:repeat(4,1fr);gap:10px}
+  .kpi.k3{grid-template-columns:repeat(3,1fr)}
+  .k3 button:last-child{grid-column:auto}
+  .duo{grid-template-columns:320px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:12px 28px;align-items:center}
+  .duo .said{grid-area:2/2}
+  .ph{grid-row:1/3;align-self:stretch;padding:8px 14px 14px;border:7px solid #111318;border-radius:32px;background:#fff}
+  .aside{display:grid;gap:14px}
+  .aside>b{font-size:18px}
+  .aside ul{display:grid;gap:10px;color:var(--t2)}
+  .aside .ic{margin-top:2px;color:#1F8A52}
+  .doc{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px}
+  .paper p+p{margin-top:8px}
+}
+@container stage (min-width:600px){
+  .tip{min-height:62px;padding:8px 12px 8px 14px}
+  .tip p{display:flex;align-items:center;gap:12px}
+  .tip i{display:none}
+  .to{display:flex;align-items:center;gap:6px;min-height:46px;padding:0 16px}
+  .sys .to small{font-size:15px;font-weight:600}
+  .flow{gap:0;padding:0 12px;background:var(--g);border-bottom:1px solid var(--ln);grid-auto-columns:auto;justify-content:space-between}
+  .flow li,.flow .f,.flow .o{display:flex;align-items:center;gap:5px;height:46px;border-radius:0;background:none;color:var(--t2);font-size:13px;white-space:nowrap}
+  .flow span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+  .flow i{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:#D5DCE5;font-size:13px;font-weight:600;color:#111318}
+  .flow .ic{width:13px;height:13px;stroke-width:3.6}
+  .flow .f i{background:#1F8A52;color:#fff}
+  .flow .o{color:#111318;font-weight:600}
+  .flow .o i{background:#FFD23D}
+  .who button{min-height:62px;grid-template-columns:auto auto;justify-content:start;justify-items:start;align-items:center;gap:8px;padding-left:9px;text-align:left}
+  .who small{display:block}
+  .who b{font-size:15px}
+  .who svg{width:32px;height:32px}
+  .who u{left:27px;top:5px}
+  .sub{padding:0 10px}
+  .sub button{padding:0 14px}
+  .view{min-height:432px;padding:16px 20px}
+  .cap,.log,.rule,.key2{padding-left:20px;padding-right:20px}
+  .desk{position:relative}
+  .lim{position:absolute;top:0;right:0;height:46px;padding:0 20px 0 0;border:0;background:none}
+  .facts{grid-template-columns:repeat(3,1fr)}
+  .facts div{padding-left:20px}
+  .rule{grid-template-columns:auto auto minmax(0,1fr);gap:16px}
+  .rule p:first-child{display:flex;gap:10px;align-items:center}
+  .why2{grid-column:auto}
+}
+@container stage (min-width:660px){.flow li,.flow .f,.flow .o{gap:6px;font-size:14px}.who button{padding-left:14px}.who u{left:32px}}
+/* 宽：左边岗位，中间办理，右边共用数据和记录 */
+@container stage (min-width:1040px){
+  .body{display:grid;grid-template-columns:200px minmax(0,1fr) 292px}
+  .view{min-height:420px}
+  .top{height:50px;padding:0 20px 0 18px}
+  .top b{font-size:17px}
+  .tip{min-height:60px;padding:7px 14px 7px 18px}
+  /* 流程步骤放进标题条，少占一行 */
+  .flow{position:absolute;top:0;left:270px;right:116px;height:50px;padding:0;border:0;background:none}
+  .flow li,.flow .f,.flow .o{height:50px;color:inherit}
+  .sys .flow{color:var(--t)}
+  .flow i,.flow .f i{background:rgba(255,255,255,.6);color:#111318}
+  .flow .f i{background:#111318;color:#fff}
+  .flow .o i{background:#fff}
+  .who{grid-auto-flow:row;grid-auto-columns:auto;grid-auto-rows:min-content;align-content:start;gap:4px;padding:10px;background:var(--g);border-right:1px solid var(--ln)}
+  .who button{grid-template-columns:32px minmax(0,1fr);justify-content:start;justify-items:start;gap:11px;min-height:58px;padding:8px 10px;border-radius:11px}
+  .who button+button{border-left:0}
+  .sys .who [aria-pressed="true"]{background:#111318;color:#fff}
+  .who [aria-pressed="true"] small{color:#D6DBE3}
+  .who u{top:19px;left:auto;right:10px;border-color:transparent}
+  .data{display:flex;flex-direction:column;border-top:0;border-left:1px solid var(--ln)}
+  .cap{padding:0 16px}
+  .key2{padding:4px 16px;border-top:0}
+  .facts{display:block;background:none}
+  .facts div{display:flex;align-items:center;justify-content:space-between;min-height:40px;padding:0 16px;border-bottom:1px solid var(--ln)}
+  .facts dt{font-size:14px}
+  .facts b{font-size:16px}
+  .log{flex:1 1 0;display:flex;flex-flow:column wrap;align-content:flex-start;min-height:116px;padding:2px 0;overflow:hidden}
+  .sys .log li{display:grid;grid-template-columns:auto auto 1fr;gap:1px 8px;width:100%;padding:6px 16px}
+  .log li span{grid-column:1/4}
+  .log li+li{border-top:1px solid var(--ln)}
+  .log .no0{display:block}
+}
+/* 大屏：字和两侧栏一起放大，不让中间空得太开 */
+@container stage (min-width:1480px){
+  .sys{font-size:17px}
+  .body{grid-template-columns:240px minmax(0,1fr) 360px}
+  .sys small,.lim,.key2,.tag,.sys th,.facts del,.log b,.log time,.cap span{font-size:14px}
+  .who b,.facts b,.sys .tip p{font-size:18px}
+  .facts dt,.log,.nt,.kpi span{font-size:15px}
+  .facts div{min-height:44px}
+  .view{min-height:470px;padding:22px 28px}
+  .kpi b{font-size:24px}
+  .duo{grid-template-columns:350px minmax(0,1fr);gap:12px 48px}
+}
+@media (max-width:350px){.say p{font-size:15px}.pick b{font-size:15px}.who b{font-size:13px}.view{padding:12px 8px}.act,.alt{padding:0 14px}.top i{display:none}.to{min-width:76px;padding:4px 8px}.sub button{padding:0 7px}.sys{font-size:14px}.sys h2{font-size:17px}.seg button{padding:0 8px}.lk .ic{display:none}.sys th,.sys td{padding-left:3px;padding-right:3px}.facts{grid-template-columns:1fr}.facts div{display:flex;justify-content:space-between;align-items:center;min-height:38px}}
+@media (min-width:640px) and (max-width:959px){h1{font-size:44px}.say p{font-size:18px}}
+@media (min-width:640px) and (max-width:959px) and (min-height:521px){
+  :root{--m:max(40px,calc((100vw - 760px)/2));--sec:68px;--gap:28px}
+  .hero{padding-top:24px}
+  .stage{margin-top:22px}
+  .end p{margin-top:16px}
+}
+/* ---------- 电脑 ---------- */
+@media (min-width:960px),(min-width:640px) and (max-height:520px){
+  :root{--nav:72px;--m:clamp(28px,5.5vw,112px);--sec:clamp(60px,10.5vh,112px)}
+  body{font-size:clamp(16px,1.25vw,20px)}
+  h1{font-size:clamp(34px,min(3vw,5.4vh),60px)}
+  h2{font-size:clamp(32px,min(3.3vw,7vh),60px)}
+  .links a{display:flex;align-items:center;min-height:44px;padding:0 11px;text-decoration:none;white-space:nowrap}
+  .links a:hover{text-decoration:underline;text-underline-offset:6px}
+  .links a[aria-current]{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+  .hero{padding-top:6px}
+  .say{display:flex;align-items:baseline;justify-content:space-between;gap:12px 40px;flex-wrap:wrap}
+  .say p{margin:0;font-size:clamp(17px,1.35vw,22px)}
+  .stage{margin-top:16px}
+  .pick label{min-height:54px}
+  .pick span{grid-auto-flow:column;gap:10px;justify-content:center;align-items:baseline}
+  .pick b{font-size:18px}
+  .pick small{font-size:15px}
+  .more{grid-template-columns:auto auto minmax(0,1fr);gap:0 24px}
+  .more small{grid-column:auto;text-align:right}
+  .end{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,55fr);column-gap:4vw;align-items:center}
+  .plan{margin:0;padding:0 10px 10px;border-radius:22px;font-size:clamp(17px,1.3vw,22px)}
+  .plan ul{gap:10px}
+  .plan li{min-height:clamp(110px,17vh,170px);padding:16px 20px}
+  .end p{margin-top:20px;font-size:clamp(17px,1.45vw,23px)}
+  .go{margin-top:30px}
+}
+@media (min-width:960px){.nav{gap:28px}.links{display:flex;gap:2px;font-size:15px}.menu{display:none}}
+@media (min-width:960px) and (max-width:1039px){.nav{gap:18px}.links a{padding:0 8px}}
+@media (max-height:520px){.tip{top:0}.menu nav{position:absolute;grid-template-columns:1fr 1fr;column-gap:28px}.nav{position:absolute}}
+@media (min-width:640px) and (max-width:959px) and (max-height:520px){
+  :root{--nav:56px;--m:28px;--sec:28px}
+  h1{font-size:30px}
+  h2{font-size:26px}
+  .hero{padding-top:0}
+  .say p{font-size:16px}
+  .stage{margin-top:12px}
+  .plan li{min-height:84px;padding:10px 14px}
+}
+@media (hover:hover){.btn:hover{transform:translateY(-1px)}.pick label:hover input:not(:checked)+span,.num button:hover,.seg button:not([aria-pressed="true"]):hover,.alt:hover,.ls button:not([aria-disabled]):hover,.tick button:hover{background:#E7EBF1}.who button:not([aria-pressed="true"]):hover{background:#EEF1F5}.sub button:hover{color:#111318}.kpi button:not([aria-pressed="true"]):hover{border-color:#111318}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-go" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-no" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></symbol>
+</svg>
+
+<header class="nav">
+  <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#111318"/><path d="M5 5h13v10H5z" fill="#2A55F0"/><path d="M18 5h9v10h-9z" fill="#B9D2FF"/><path d="M5 15h8v12H5z" fill="#FFD23D"/><path d="M13 15h14v12H13z" fill="#FF5B2E"/></svg>【公司名称】</a>
+  <nav class="links" aria-label="网站导航"><a href="try.html" aria-current="page">在线体验</a><a href="departments.html">系统功能</a><a href="process.html">服务流程</a><a href="pricing.html">报价说明</a><a href="compare.html">方案对比</a><a href="ai.html">AI 应用</a><a href="cases.html">客户案例</a></nav>
+  <a class="btn s" href="index.html#talk">微信咨询</a>
+  <details class="menu"><summary aria-label="菜单"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav aria-label="网站导航"><a href="try.html" aria-current="page">在线体验</a><a href="departments.html">系统功能</a><a href="process.html">服务流程</a><a href="pricing.html">报价说明</a><a href="compare.html">方案对比</a><a href="ai.html">AI 应用</a><a href="cases.html">客户案例</a></nav></details>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="say">
+      <h1>选择行业，体验系统。</h1>
+      <p>一个岗位操作，其他岗位同步更新，就是企业数据中台。</p>
+    </div>
+    <div class="stage">
+      <p class="nojs">操作演示需要开启浏览器脚本。<br><a href="cases.html">查看客户案例</a></p>
+      <div class="pick" role="radiogroup" aria-label="选择行业"><label data-k="retail"><input type="radio" name="k" value="retail" checked><span><b>连锁零售</b><small>库存</small></span></label><label data-k="sports"><input type="radio" name="k" value="sports"><span><b>体育场馆</b><small>次数</small></span></label><label data-k="service"><input type="radio" name="k" value="service"><span><b>企业服务</b><small>结算</small></span></label><label data-k="media"><input type="radio" name="k" value="media"><span><b>传媒企业</b><small>利润</small></span></label></div>
+      <!-- 系统界面由脚本生成，四个行业的内容都在脚本开头的 K 里 -->
+      <div class="sys" role="region">
+        <div class="top"><b></b><i>示例数据</i><button type="button" class="re">重新开始</button></div>
+        <div class="tip"><p><em></em><i></i><span aria-live="polite"></span></p><button type="button" class="to"></button></div>
+        <ol class="flow" aria-label="业务流程"></ol>
+        <div class="body">
+          <div class="who" role="group" aria-label="切换岗位"></div>
+          <div class="desk">
+            <div class="sub" role="group" aria-label="当前岗位的功能"></div>
+            <div class="page"></div>
+          </div>
+          <div class="data">
+            <div class="cap"><b>企业数据中台</b><span></span></div>
+            <dl class="facts"></dl>
+            <p class="key2"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>当前岗位无权查看，此处仅供演示</p>
+            <div class="cap"><b>操作记录</b></div>
+            <ol class="log"></ol>
+          </div>
+        </div>
+        <div class="rule"></div>
+      </div>
+    </div>
+    <div class="more"><p></p><a data-to="cases.html" href="cases.html">查看该案例</a><small>演示由客户案例简化而成，单据和数据均为示例。</small></div>
+  </section>
+
+  <section class="end">
+    <div><h2>规则不同，<br>同样可以定制。</h2>
+    <p>演示仅包含部分功能。正式系统，按企业自己的流程和规则开发。</p>
+    <div class="go"><a class="btn" href="index.html#talk">微信咨询</a><a href="cases.html">客户案例</a><a href="pricing.html">报价说明</a></div></div>
+    <div class="plan"><div class="top"><b>咨询内容</b><span>发到微信后填写</span></div><ul><li style="--c:#86AEFF">所属行业</li><li style="--c:#B9D2FF">使用人数</li><li style="--c:#FFD23D">现有管理方式</li><li style="--c:#FF8A2B">主要问题</li></ul><button type="button" class="cp" data-t="你好，我想咨询定制 CRM。" aria-live="polite">复制咨询内容</button></div>
+  </section>
+</main>
+<footer><span>【公司名称】</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">【备案号待填】</a></footer>
+
+<script>
+(() => {
+'use strict';
+/* ---------- 小零件：每个返回一段 HTML，四个行业共用 ---------- */
+const _ = '\u00a0', yuan = n => (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('en-US') + _ + '元', jian = n => n + _ + '件', ci = n => n + _ + '次';
+const ic = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const LOCK = `<span class="lk">${ic('lock')}无权查看</span>`;
+const tag = (t, c) => `<span class="tag ${c || ''}">${t}</span>`;
+const hd = (t, st, no) => `<div class="hd"><h2>${t}</h2>${no ? `<span class="no">${no}</span>` : ''}${st || ''}</div>`;
+/* 表格：列写成 [表头, 样子]，r 靠右，w 只在宽的时候显示；窄的时候改由第一列的 .n 小字补上 */
+const tb = (cols, rows, sum) => `<table><thead><tr>${cols.map(c => `<th scope="col" class="${c[1] || ''}">${c[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((x, i) => `<td class="${cols[i][1] || ''}">${x}</td>`).join('')}</tr>`).join('')}${sum ? `<tr class="sum">${sum.map((x, i) => `<td class="${cols[i][1] || ''}">${x}</td>`).join('')}</tr>` : ''}</tbody></table>`;
+const nm = (a, b, n) => `<b>${a}</b>${b || n ? `<small>${b || ''}${n ? `<i class="n">${b ? '，' : ''}${n}</i>` : ''}</small>` : ''}`;
+const kv = a => `<dl class="kv">${a.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>`;
+const fd = (t, d) => `<div class="fd"><span>${t}</span>${d}</div>`;
+const num = (s, k, lo, hi, name) => { const b = (d, t, off) => `<button type="button" data-inc="${k},${d},${lo},${hi}" aria-label="${t}"${off ? ' aria-disabled="true"' : ''}>${d < 0 ? '−' : '+'}</button>`; return `<span class="num" role="group" aria-label="${name}">${b(-1, '减少', s[k] <= lo)}<output>${s[k]}</output>${b(1, '增加', s[k] >= hi)}</span>` };
+const seg = (s, k, opts, name) => `<span class="seg" role="group" aria-label="${name}">${opts.map(([v, t]) => `<button type="button" data-set="${k},${v}" aria-pressed="${s[k] === v}">${t}</button>`).join('')}</span>`;
+const nt = (t, b) => `<p class="nt"><b>${b || '规则'}</b><span>${t}</span></p>`;
+const go = (a, t, off) => `<button type="button" class="act${off ? ' off' : ''}" data-do="${a}"${off ? ' aria-disabled="true"' : ''}>${t}</button>`;
+const alt = (a, t) => `<button type="button" class="alt" data-do="${a}">${t}</button>`;
+const ft = (t, b, c) => `<div class="ft ${c || ''}"><p>${t}</p><span>${b || ''}</span></div>`;
+const none = (t, d) => `<div class="none"><b>${t}</b><span>${d}</span></div>`;
+/* 单据走到哪一步：f 已办，o 正在办 */
+const ch = a => `<ol class="ch">${a.map(([t, w, st]) => `<li class="${st}"><i>${st === 'f' ? ic('ok') : ''}</i><b>${t}</b><small>${w}</small></li>`).join('')}</ol>`;
+const ck = a => `<ul class="ck">${a.map(([ok, t, d]) => `<li class="${ok}"><i>${ic(ok === 'f' ? 'ok' : ok === 'x' ? 'x' : 'no')}</i><span>${t}</span><small>${d}</small></li>`).join('')}</ul>`;
+const kpi = (s, a) => `<div class="kpi k${a.length}">${a.map(([k, t, v]) => `<button type="button" data-see="${k}" aria-pressed="${s.see === k}"><span>${t}</span><b>${v}</b><small>查看来源</small></button>`).join('')}</div>`;
+/* 报表下半部分：数字怎么算、来自哪些单据；再点单号，看单据内容 */
+const src = (s, o, doc) => {
+  const x = o[s.see]; if (!x) return none('数字来自单据', '点击上方任一数字，查看由哪些单据计算');
+  if (!s.doc) return `<div class="src"><p>${x[0]}</p>${x[1]}</div>`;
+  const [t, a, more] = doc(s, s.doc);
+  return `<div class="src"><p class="path"><button type="button" data-doc="">${x[0].split(' = ')[0]}</button><i>/</i>${t}${_}${s.doc}</p>${kv(a)}${more || ''}</div>`;
+};
+const dn = (no, b, n) => `<button type="button" class="dn" data-doc="${no}">${no}</button>${b || n ? `<small>${b || ''}${n ? `<i class="n">${b ? '，' : ''}${n}</i>` : ''}</small>` : ''}`;
+const clock = () => { const d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) };
+const phone = (t, body, h, tips) => `<div class="duo"><div class="ph"><p class="bar"><b>${t}</b><i aria-hidden="true"></i></p>${body}</div><div class="aside"><b>${h}</b><ul>${tips.map(x => `<li>${ic('ok')}${x}</li>`).join('')}</ul></div></div>`;
+/* 示意用的入场码，扫不出内容 */
+const QR = (() => {
+  const eye = (x, y, a, b) => { const u = x - a, v = y - b; return u < -1 || u > 7 || v < -1 || v > 7 ? 0 : u >= 0 && u < 7 && v >= 0 && v < 7 && (u % 6 === 0 || v % 6 === 0 || (u > 1 && u < 5 && v > 1 && v < 5)) ? 1 : -1 };
+  let d = '';
+  for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) { const e = eye(x, y, 0, 0) || eye(x, y, 14, 0) || eye(x, y, 0, 14); if (e ? e > 0 : (x * 7 + y * 13 + x * y * 3) % 7 < 3) d += `M${x} ${y}h1v1h-1z` }
+  return `<svg class="qr" viewBox="-1 -1 23 23" role="img" aria-label="入场码示意"><path d="${d}"/></svg>`;
+})();
+const BOX = '<svg class="box" viewBox="0 0 64 64" aria-hidden="true"><path class="a" d="M8 20 32 9l24 11-24 11z"/><path class="b" d="M8 20v26l24 11V31z"/><path class="c" d="M56 20v26L32 57V31z"/><path class="d" d="m20 14.5 24 11v9l-6-2.8v-9.2"/></svg>';
+
+/* ---------- 连锁零售：小程序和门店共用库存，低于下限补货，总部采购、供应商发货、门店收货 ---------- */
+/* 代号: [名称, 规格, 零售价, 会员价, 进货价, 下限, 补到] */
+const GOODS = {A: [`商品${_}A`, `500${_}克`, 60, 50, 30, 10, 30], B: [`商品${_}B`, `1${_}千克`, 80, 70, 40, 10, 30], C: [`商品${_}C`, `250${_}克`, 40, 35, 20, 8, 24]};
+const cart = s => [['A', s.a], ['B', s.b], ['C', s.c]].filter(x => x[1]);
+const dear = (s, g) => GOODS[g][s.vip ? 3 : 2];
+const lack = s => s.A + s.way < GOODS.A[5] && !(s.po && s.po.st < 4);
+const PO = [['已退回', 'r'], ['待审批', 'y'], ['待发货', 'y'], ['已发货', 'b'], ['已入库', 'g']];
+const poTag = p => p.st === 4 && p.got < p.q ? tag('部分到货', 'y') : tag(...PO[p.st]);
+const sale = (s, at, list, amt, by, how) => {
+  const no = 'XS-000' + (s.sale.length + 1), was = lack(s);
+  s.sale.push({no, at, by, how, list: list.map(([g, q]) => [g, q, GOODS[g][at === '小程序' || s.vip ? 3 : 2]]), t: clock(), q: list.reduce((t, x) => t + x[1], 0), amt, cost: list.reduce((t, x) => t + x[1] * GOODS[x[0]][4], 0)});
+  list.forEach(([g, q]) => { s[g] -= q });
+  s.q = Math.max(1, 30 - s.A - s.way);
+  return [no, !was && lack(s) ? [['系统', `商品${_}A${_}低于下限，列入补货清单`]] : []];
+};
+const sum = (s, k) => s.sale.reduce((t, x) => t + x[k], 0);
+const bought = s => (s.old || []).concat(s.po ? [s.po] : []).filter(p => p.st === 4);
+const owe = s => bought(s).reduce((t, p) => t + p.got * 30, 0);
+const poFlow = (s, p) => ch([
+  ['开单', '采购', 'f'], ...(p.ask ? [['审批', '总经理', p.st > 1 ? 'f' : 'o']] : []),
+  ['发货', '供应商', p.st > 2 ? 'f' : p.st === 2 ? 'o' : ''], ['收货', '店员', p.st > 3 ? 'f' : p.st === 3 ? 'o' : '']]);
+const poInfo = p => [['商品', `商品${_}A，500${_}克`], ['收货门店', `门店${_}A`], ['订购数量', jian(p.q)], ['进货价', yuan(30)]];
+
+const retail = {
+  sys: '连锁零售管理系统', say: '线上与门店，共用一份库存。',
+  rule: ['采购单审批', [[0, '不需要', '采购单生成后，直接通知供应商。'], [1, '需要', '总经理批准后，再通知供应商。']]],
+  who: [
+    ['顾客', '小程序', 'xcx', ['mall'], '仅可查看本人的订单和余额', [1, 2, 4, 5]],
+    ['店员', `门店${_}A`, 'md', ['sell', 'recv', 'stock'], '不能查看进货价和毛利', [5]],
+    ['采购', '总部', 'cg', ['need', 'po', 'stock'], '不能查看会员资料', [3]],
+    ['供应商', '供应商平台', 'dd', ['ship'], '仅可查看本企业的订单', [0, 3, 4, 5]],
+    ['总经理', '总部', 'bb', ['rep', 'appr', 'stock'], '可以查看全部数据', []]
+  ],
+  init: r => ({r, A: 10, B: 24, C: 18, way: 0, bal: 500, m: 2, vip: 1, a: 1, b: 0, c: 0, sale: [], q: 1, po: null, sent: 0, by: 0, got: 0, why: 0, see: 0}),
+  steps: s => [
+    ['mall', 0, 'mall', '线上下单', '选择购买数量，提交订单。'],
+    ['sell', 1, 'sell', '门店收银', '选择商品数量，确认收款。'],
+    ['need', 2, 'need', '补货采购', '核对补货数量，生成采购单。'],
+    ...(s.r ? [['appr', 4, 'appr', '采购审批', '核对采购单，批准采购。']] : []),
+    ['ship', 3, 'ship', '供应商发货', '核对发货数量，确认发货。'],
+    ['recv', 1, 'recv', '门店收货', '清点实收数量，确认入库。'],
+    ['see', 4, 'rep', '经营报表', '点击任一数字，查看来源单据。']
+  ],
+  wait: s => { const p = s.po ? s.po.st : 0; return [0, p === 3, lack(s), p === 2, p === 1] },
+  facts: s => [
+    [`商品${_}A${_}可售库存`, jian(s.A)], ['在途数量', jian(s.way)], ['采购单', s.po ? s.po.st === 4 && s.po.got < s.po.q ? '部分到货' : PO[s.po.st][0] : '暂无'],
+    [`会员${_}A${_}余额`, yuan(s.bal)], ['销售额', yuan(sum(s, 'amt'))], ['应付货款', yuan(owe(s))]
+  ],
+  page: {
+    mall: ['小程序商城', s => phone(`门店${_}A${_}商城`, `<div class="gd">${BOX}<p><b>商品${_}A</b><small>500${_}克</small><strong>${yuan(50)}</strong><s>${yuan(60)}</s></p></div>` +
+      kv([['可购数量', s.A ? jian(s.A) : '已售完'], ['会员余额', yuan(s.bal)]]) + fd('购买数量', num(s, 'm', 1, Math.max(1, Math.min(5, s.A)), '购买数量')) +
+      ft(`应付<b>${yuan(s.m * 50)}</b>`, go('mall', '提交订单', !s.A)),
+      '小程序与门店，共用库存', ['可购数量，即门店实时库存', '付款后，余额、销售额同时更新', '低于下限，自动列入补货清单'])],
+    sell: ['收银开单', s => {
+      const n = cart(s).reduce((t, x) => t + x[1], 0), m = cart(s).reduce((t, x) => t + x[1] * dear(s, x[0]), 0);
+      return hd('新建销售单', '', `门店${_}A`) + fd('顾客', seg(s, 'vip', [[1, `会员${_}A`], [0, '非会员']], '顾客')) +
+        tb([['商品'], ['可售', 'r w'], [s.vip ? '会员价' : '零售价', 'r'], ['数量', 'c'], ['小计', 'r w']], ['A', 'B', 'C'].map(g => {
+          const k = g.toLowerCase(), x = GOODS[g];
+          return [nm(x[0], x[1], `可售${_}${s[g]}`), jian(s[g]), yuan(dear(s, g)), num(s, k, 0, Math.min(5, s[g]), x[0] + '数量'), yuan(s[k] * dear(s, g))];
+        })) + ft(`共${_}${jian(n)}，应收<b>${yuan(m)}</b>`, go('sell', '确认收款', !n), n ? '' : 'ft0');
+    }],
+    stock: ['商品库存', (s, who) => {
+      const see = who !== 1, w = g => g === 'A' ? s.way : 0;
+      return hd(`门店${_}A${_}库存`, tag(`共${_}3${_}种商品`)) + tb([['商品'], ['可售库存'], ['在途', 'r w'], ['下限', 'r w'], ['状态', 'r'], ['进货价', 'r w']], ['A', 'B', 'C'].map(g => {
+        const x = GOODS[g], low = s[g] < x[5];
+        return [nm(x[0], x[1], `在途${_}${w(g)}`), `<span class="lv${low ? ' low' : ''}" style="--n:${Math.min(100, s[g] / x[6] * 100)}%;--m:${x[5] / x[6] * 100}%"><b>${jian(s[g])}</b><i></i></span>`, jian(w(g)), jian(x[5]), low ? tag('低于下限', 'r') : tag('正常', 'g'), see ? yuan(x[4]) : LOCK];
+      })) + nt('小程序、门店收银和总部，读取同一份库存。竖线为库存下限。');
+    }],
+    need: ['补货清单', s => !lack(s) ? none('暂无需要补货的商品', s.po && s.po.st < 4 ? `商品${_}A${_}已生成采购单，请查看进度` : '库存低于下限时，自动列入清单') :
+      hd('待补货商品', tag(`待处理${_}1${_}项`, 'y')) + tb([['商品'], ['可售', 'r w'], ['在途', 'r w'], ['下限', 'r w'], ['建议补货', 'c'], ['进货价', 'r w'], ['金额', 'r']],
+        [[nm(`商品${_}A`, `<i class="w">500${_}克</i>`) + `<small class="n">可售${_}${s.A}，下限${_}10</small>`, jian(s.A), jian(s.way), jian(10), num(s, 'q', 1, 60, '补货数量'), yuan(30), yuan(s.q * 30)]]) +
+        nt(`建议补货 = 补货上限${_}30 − 可售${_}${s.A} − 在途${_}${s.way} = ${jian(30 - s.A - s.way)}`) +
+        kv([['收货门店', `门店${_}A`], ['供应商', `供应商${_}A`]]) + ft(`共${_}${jian(s.q)}，合计<b>${yuan(s.q * 30)}</b>`, go('need', '生成采购单'))],
+    po: ['采购单', s => {
+      const all = (s.old || []).concat(s.po ? [s.po] : []);
+      return (all.length ? hd('全部采购单', tag(`共${_}${all.length}${_}张`)) + tb([['单号'], ['供应商', 'w'], ['订购', 'r'], ['实收', 'r w'], ['金额', 'r w'], ['状态', 'r']], all.map(p => [nm(p.no, '', `供应商${_}A`), `供应商${_}A`, jian(p.q), p.st === 4 ? jian(p.got) : '—', yuan(p.q * 30), poTag(p)])) +
+        (s.po ? poFlow(s, s.po) + (s.po.st === 4 && s.po.got < s.po.q ? nt(`短缺${_}${jian(s.po.q - s.po.got)}，按实收数量计算货款。`) : '') : '') : none('暂无采购单', '在补货清单中生成'));
+    }],
+    ship: ['采购订单', s => {
+      const p = s.po;
+      return !p || p.st < 2 ? none('暂无订单', p && p.st === 1 ? '采购单审批通过后收到' : '总部生成采购单后收到') :
+        hd('采购单', poTag(p), p.no) + kv(p.st === 2 ? poInfo(p) : [...poInfo(p), ['发货数量', jian(p.sent)], ['送货方式', s.by ? '送货上门' : '物流']]) + (p.st === 2 ? fd('发货数量', num(s, 'sent', 1, p.q, '发货数量')) + fd('送货方式', seg(s, 'by', [[0, '物流'], [1, '送货上门']], '送货方式')) + ft(`货款<b>${yuan(s.sent * 30)}</b>`, go('ship', '确认发货')) :
+          poFlow(s, p));
+    }],
+    recv: ['收货入库', s => {
+      const p = s.po, d = p ? p.sent - s.got : 0;
+      return !p || p.st < 3 ? none('暂无待收货商品', '供应商发货后显示') :
+        hd('采购单', p.st === 3 ? tag('待收货', 'y') : poTag(p), p.no) + kv([['商品', `商品${_}A，500${_}克`], ['供应商', `供应商${_}A`], ['订购数量', jian(p.q)], ['发货数量', jian(p.sent)], ...(p.st === 3 ? [] : [['实收数量', jian(p.got)], ['差异', p.sent > p.got ? jian(p.sent - p.got) + '，' + ['', '数量不足', '商品破损'][p.why] : '无']])]) +
+        (p.st === 3 ? fd('实收数量', num(s, 'got', 0, p.sent, '实收数量')) + (d ? fd('差异原因', seg(s, 'why', [[1, '数量不足'], [2, '商品破损']], '差异原因')) : nt('实收少于发货时，须选择原因。')) + ft(`差异<b class="${d ? 'bad' : ''}">${jian(d)}</b>`, go('recv', '确认入库', d && !s.why)) :
+          poFlow(s, p));
+    }],
+    appr: ['采购审批', s => {
+      const p = s.po;
+      return !s.r ? none('当前规则不需要审批', '可在下方切换企业规则') : !p || !p.ask ? none('暂无待审批的采购单', '采购生成采购单后显示') :
+        hd('采购单', poTag(p), p.no) + kv([...poInfo(p), ['申请岗位', '采购'], ['合计金额', yuan(p.q * 30)]]) + nt(`可售${_}${jian(p.had)}，低于下限${_}10${_}件，补到${_}30${_}件。`, '依据') + poFlow(s, p) + (p.st === 1 ? ft('', alt('back', '退回') + go('appr', '批准采购')) : '');
+    }],
+    rep: ['经营报表', s => {
+      const amt = sum(s, 'amt'), cost = sum(s, 'cost'), got = bought(s);
+      return hd(`门店${_}A${_}经营数据`, '', '本次演示') + kpi(s, [['amt', '销售额', yuan(amt)], ['cost', '销售成本', yuan(cost)], ['net', '毛利', yuan(amt - cost)], ['owe', '应付货款', yuan(owe(s))]]) + src(s, {
+        amt: [`销售额 = 已收款的销售单合计`, tb([['销售单'], ['来源'], ['数量', 'r'], ['金额', 'r']], s.sale.map(x => [dn(x.no), x.at, jian(x.q), yuan(x.amt)]), ['合计', '', jian(sum(s, 'q')), yuan(amt)])],
+        cost: [`销售成本 = 销售数量 × 进货价`, tb([['销售单'], ['来源'], ['数量', 'r'], ['成本', 'r']], s.sale.map(x => [dn(x.no), x.at, jian(x.q), yuan(x.cost)]), ['合计', '', jian(sum(s, 'q')), yuan(cost)])],
+        net: [`毛利 = 销售额 − 销售成本`, tb([['项目'], ['来源'], ['金额', 'r']], [[nm('销售额'), s.sale.length + `${_}张销售单`, yuan(amt)], [nm('销售成本'), '进货价', '−' + yuan(cost)]], ['毛利', '', yuan(amt - cost)])],
+        owe: [`应付货款 = 实收数量 × 进货价`, got.length ? tb([['采购单'], ['供应商', 'w'], ['实收', 'r'], ['货款', 'r']], got.map(p => [dn(p.no), `供应商${_}A`, jian(p.got), yuan(p.got * 30)]), ['合计', '', '', yuan(owe(s))]) : none('暂无应付货款', '门店收货入库后计入')]
+      }, retail.doc);
+    }]
+  },
+  doc: (s, no) => {
+    const x = s.sale.find(x => x.no === no), p = bought(s).find(p => p.no === no);
+    return x ? ['销售单', [['来源', x.at], ['经手岗位', x.by], ['收款方式', x.how], ['收款时间', x.t]], tb([['商品'], ['单价', 'r'], ['数量', 'r'], ['金额', 'r']], x.list.map(([g, q, m]) => [nm(GOODS[g][0], GOODS[g][1]), yuan(m), jian(q), yuan(q * m)]))] :
+      ['采购单', [['供应商', `供应商${_}A`], ['订购数量', jian(p.q)], ['发货数量', jian(p.sent)], ['实收数量', jian(p.got)], ['进货价', yuan(30)], ['应付货款', yuan(p.got * 30)]], poFlow(s, p)];
+  },
+  act: {
+    mall(s) {
+      const q = s.m, m = q * 50;
+      if (!s.A) return '库存为零，小程序与门店同时停售。';
+      if (m > s.bal) return s.bal < 50 ? '会员余额不足，请先充值。' : '会员余额不足，请减少数量。';
+      const [no, low] = sale(s, '小程序', [['A', q]], m, '顾客本人', '会员余额'); s.bal -= m; s.m = Math.min(s.m, Math.max(1, s.A)); s.a = Math.min(s.a, s.A);
+      return [`订单${_}${no}${_}已付款。`, [['顾客', `提交订单${_}${no}，${jian(q)}`], ...low]];
+    },
+    sell(s) {
+      const l = cart(s), m = l.reduce((t, x) => t + x[1] * dear(s, x[0]), 0), q = l.reduce((t, x) => t + x[1], 0);
+      if (!q) return '尚未选择商品，请先选择数量。';
+      if (s.vip && m > s.bal) return '会员余额不足，请减少数量，或改为非会员。';
+      const [no, low] = sale(s, '门店收银', l, m, '店员', s.vip ? '会员余额' : '扫码付款'); if (s.vip) s.bal -= m; s.a = s.b = s.c = 0; s.m = Math.min(s.m, Math.max(1, s.A));
+      return [`${no}${_}已收款${_}${yuan(m)}。`, [['店员', `确认收款${_}${no}，${jian(q)}`], ...low]];
+    },
+    need(s) {
+      if (s.po) (s.old = s.old || []).push(s.po);
+      const no = 'CG-000' + ((s.old || []).length + 1);
+      s.po = {no, q: s.q, had: s.A, st: s.r ? 1 : 2, ask: s.r}; s.sent = s.q;
+      return [`${no}${_}已生成，${s.r ? '等待总经理审批' : `已通知供应商${_}A`}。`, [['采购', `生成采购单${_}${no}，${jian(s.q)}`], ['系统', s.r ? '提交总经理审批' : `通知供应商${_}A${_}发货`]], ''];
+    },
+    back(s) { const no = s.po.no; s.po = null; s.ok.need = 0; return [`${no}${_}已退回，由采购修改。`, [['总经理', `退回采购单${_}${no}`]]] },
+    appr(s) { s.po.st = 2; return [`${s.po.no}${_}已批准，已通知供应商。`, [['总经理', `批准采购单${_}${s.po.no}`], ['系统', `通知供应商${_}A${_}发货`]]] },
+    ship(s) { const p = s.po; p.st = 3; p.sent = s.got = s.way = s.sent; return [`已发货${_}${jian(p.sent)}，等待门店收货。`, [['供应商', `确认发货${_}${p.no}，${jian(p.sent)}`]]] },
+    recv(s) {
+      const p = s.po, d = p.sent - s.got;
+      if (d && !s.why) return '实收少于发货，请选择差异原因。';
+      p.st = 4; p.got = s.got; p.why = d ? s.why : 0; s.A += s.got; s.way = 0; s.why = 0; s.a = s.a || (s.A ? 1 : 0);
+      return [`已入库${_}${jian(p.got)}，库存同步增加。`, [['店员', `确认入库${_}${p.no}，${jian(p.got)}`], ...(d ? [['系统', `登记差异${_}${jian(d)}，${['', '数量不足', '商品破损'][p.why]}`]] : [])]];
+    }
+  }
+};
+
+/* ---------- 体育场馆：预约先占用次数，到场扣除；次卡使用后才计入收入，教练课时费自动计算 ---------- */
+/* [时间, 课程, 教练, 名额, 已约] */
+const CLS = [['10:00–11:00', '基础课', `教练${_}A`, 8, 4], ['14:00–15:00', '进阶课', `教练${_}A`, 8, 5], ['19:00–20:00', '基础课', `教练${_}B`, 8, 8]];
+/* 已约人数，加上演示里约的；上过的课不能重复约 */
+const took = (s, i) => CLS[i][4] + s.in.filter(x => x.c === i).length + (s.bk === 1 && s.sel === i ? 1 : 0);
+const shut = (s, i) => s.in.some(x => x.c === i) ? '已上课' : took(s, i) >= CLS[i][3] ? '已满' : '';
+const lesson = s => s.r ? (CLS[s.sel][4] + 1) * 40 : 200;
+const coach = s => 50 + s.fee;
+const card = s => `<div class="vc"><p><span>次卡</span><b>可用${_}${ci(10 - s.used - s.hold)}</b><small>共${_}10${_}次</small></p><div>${Array.from({length: 10}, (x, i) => `<i class="${i < s.used ? 'f' : i < s.used + s.hold ? 'k' : ''}"></i>`).join('')}</div><p class="key"><span><i class="f"></i>已使用${_}${s.used}</span><span><i class="k"></i>占用${_}${s.hold}</span><span><i></i>未使用${_}${10 - s.used - s.hold}</span></p></div>`;
+const feeRows = s => [[nm('课时费', '', s.fee ? s.std : '暂无课时'), s.fee ? s.std : '暂无课时', yuan(s.fee)], [nm('销售提成', '', `次卡${_}1,000 × 5%`), `次卡${_}1,000${_}元 × 5%`, yuan(50)]];
+
+const sports = {
+  sys: '体育场馆管理系统', say: '会员到场，自动扣除次数。',
+  rule: ['教练课时费', [[0, '按节计算', `每节课${_}200${_}元。`], [1, '按人数计算', `到场人数 × 40${_}元。`]]],
+  who: [
+    ['会员', '小程序', 'yy', ['book', 'mine'], '仅可查看本人的预约和次卡', [3, 4, 5]],
+    ['前台', `门店${_}A`, 'hy', ['gate', 'plan'], '不能查看收入和教练提成', [3, 4, 5]],
+    ['教练', `教练${_}A`, 'kb', ['teach', 'fee'], '仅可查看本人的课程和提成', [0, 1, 2, 3, 4]],
+    ['财务', '总部', 'hk', ['bill', 'income'], '可以查看全部门店的收支', []]
+  ],
+  init: r => ({r, used: 3, hold: 0, sel: 1, bk: 0, fee: 0, n: 0, std: '', bill: 0, in: [], see: 0}),
+  steps: () => [
+    ['book', 0, 'book', '预约课程', '选择一节课程，提交预约。'],
+    ['gate', 1, 'gate', '入场核验', '核对预约信息，核验入场。'],
+    ['teach', 2, 'teach', '上课确认', '核对到场人数，确认上课。'],
+    ['bill', 3, 'bill', '教练对账', '核对课时和提成，生成对账单。'],
+    ['see', 3, 'income', '收入报表', '点击任一数字，查看计算来源。']
+  ],
+  wait: s => [0, s.bk === 1, s.bk === 2, s.fee && !s.bill],
+  facts: s => [
+    ['可用次数', ci(10 - s.used - s.hold)], ['占用次数', ci(s.hold)], ['已使用次数', ci(s.used)],
+    ['预收余额', yuan((10 - s.used) * 100)], ['确认收入', yuan(s.used * 100)], [`教练${_}A${_}费用`, yuan(coach(s))]
+  ],
+  page: {
+    book: ['预约课程', s => phone(`门店${_}A${_}预约`, s.bk ? `<div class="tk"><p><b>${CLS[s.sel][1]}</b><span>${CLS[s.sel][0]}，${CLS[s.sel][2]}</span></p>${s.bk === 1 ? QR : `<i class="yes">${ic('ok')}</i>`}<p>${['', '到场时出示入场码', '已入场，扣除' + _ + '1' + _ + '次', '课程已完成'][s.bk]}</p></div>` +
+        ft('', s.bk === 1 ? alt('drop', '取消预约') : s.bk === 3 ? alt('more', '继续预约') : '') :
+        card(s) + `<ul class="ls">${CLS.map((c, i) => `<li><button type="button" data-set="sel,${i}" aria-pressed="${s.sel === i}"${shut(s, i) ? ` data-no="该课程${shut(s, i) === '已满' ? '名额已满' : '已上课'}，请选择其他课程。" aria-disabled="true"` : ''}><i></i><span><b>${c[1]}</b><small>${c[0]}，${c[2]}</small></span><em>${shut(s, i) || `余${_}${c[3] - took(s, i)}${_}位`}</em></button></li>`).join('')}</ul>` + ft('', go('book', '预约课程')),
+      '先占用，到场后扣除', ['预约时，占用' + _ + '1' + _ + '次', '按时取消，次数自动退回', '家长可为孩子预约课程'])],
+    mine: ['我的次卡', s => hd(`会员${_}A`, tag('使用中', 'g')) + card(s) + tb([['记录'], ['次数', 'r'], ['可用', 'r']], [
+      [nm('购买次卡', `实收${_}1,000${_}元`), `+10${_}次`, ci(10)], [nm('历次入场', '到场扣除'), `−3${_}次`, ci(7)],
+      ...(s.used > 3 ? [[nm('本次演示入场', '到场扣除'), `−${ci(s.used - 3)}`, ci(10 - s.used)]] : []), ...(s.hold ? [[nm('预约占用', CLS[s.sel][1]), `占用${_}1${_}次`, ci(9 - s.used)]] : [])])],
+    gate: ['入场核验', s => {
+      const c = CLS[s.sel], t = c[0].slice(0, 5) + _ + c[1];
+      return hd('今日入场名单', s.bk === 1 ? tag(`待入场${_}1${_}人`, 'y') : '') + tb([['会员'], ['预约课程', 'w'], ['次数', 'r'], ['状态', 'r']], [
+        ...(s.bk ? [[nm(`会员${_}A`, '次卡', t), t, s.bk === 1 ? `占用${_}1${_}次` : `扣除${_}1${_}次`, s.bk === 1 ? tag('待入场', 'y') : tag('已入场', 'g')]] : []),
+        [nm(`会员${_}B`, '次卡', t), t, `扣除${_}1${_}次`, tag('已入场', 'g')], [nm(`会员${_}C`, '次卡', t), t, `退回${_}1${_}次`, tag('已取消')]]) +
+        nt('预约时占用次数，到场后扣除，按时取消则退回。') + ft(s.bk === 1 ? `会员${_}A${_}已出示入场码` : s.bk ? `会员${_}A${_}已入场` : '暂无待入场的会员', s.bk > 1 ? '' : go('gate', '核验入场', !s.bk));
+    }],
+    plan: ['课程安排', s => hd('今日课程', tag(`共${_}3${_}节`)) + tb([['时间'], ['课程'], ['教练', 'w'], ['已约', 'r'], ['状态', 'r']], CLS.map((c, i) => { const n = took(s, i); return [nm(c[0]), `${c[1]}<small class="n">${c[2]}</small>`, c[2], `${n}/${c[3]}`, n >= c[3] ? tag('已满') : tag('可预约', 'g')] })) + nt('预约后，名额立即减少；取消后，名额自动恢复。')],
+    teach: ['上课确认', s => {
+      const c = CLS[s.sel], n = c[4] + 1;
+      return s.bk < 1 ? none('暂无待确认的课程', '会员预约并入场后显示') :
+        hd(c[1], s.bk === 3 ? tag('已确认', 'g') : tag('待确认', 'y'), c[0]) + kv([ ['预约人数', n + _ + '人'], ['到场人数', (s.bk > 1 ? n : n - 1) + _ + '人']]) +
+        ck([[s.bk > 1 ? 'f' : 'o', `会员${_}A${_}入场`, s.bk > 1 ? `扣除${_}1${_}次` : '等待前台核验'], ['f', `其他会员入场`, `${c[4]}${_}人`]]) + nt(s.r ? `课时费 = 到场${_}${n}${_}人 × 40${_}元` : `课时费按节计算，每节${_}200${_}元。`) +
+        ft(`本节课时费<b>${yuan(lesson(s))}</b>`, s.bk === 3 ? '' : go('teach', '确认上课', s.bk < 2));
+    }],
+    fee: ['课时提成', s => hd(`教练${_}A`, s.bill ? tag('已对账', 'g') : tag('未对账', 'y'), '本月') + tb([['项目'], ['计算方式', 'w'], ['金额', 'r']], feeRows(s), ['合计', '', yuan(coach(s))]) + nt('确认上课后，课时费自动计入。')],
+    bill: ['教练对账', s => hd('对账单', s.bill ? tag('已生成', 'g') : s.fee ? tag('待生成', 'y') : '', 'DZ-0001') + kv([['教练', `教练${_}A`], ['上课节数', s.n + _ + '节']]) + tb([['项目'], ['计算方式', 'w'], ['金额', 'r']], feeRows(s), ['合计', '', yuan(coach(s))]) +
+      nt('课时费、提成由系统计算，不需要手工汇总。') + ft(`应发<b>${yuan(coach(s))}</b>`, s.bill ? '' : go('bill', '生成对账单', !s.fee))],
+    income: ['收入报表', s => hd(`会员${_}A${_}次卡`, '', `实收${_}1,000${_}元`) + kpi(s, [['pre', '预收余额', yuan((10 - s.used) * 100)], ['got', '确认收入', yuan(s.used * 100)], ['fee', '教练费用', yuan(coach(s))]]) + src(s, {
+      pre: [`预收余额 = 未使用次数 × 每次单价`, tb([['项目'], ['次数', 'r'], ['金额', 'r']], [[nm('次卡实收', `1,000${_}元 ÷ 10${_}次`), ci(10), yuan(1000)], [nm('已使用', `每次${_}100${_}元`), '−' + ci(s.used), '−' + yuan(s.used * 100)]], ['预收余额', ci(10 - s.used), yuan((10 - s.used) * 100)])],
+      got: [`确认收入 = 已使用次数 × 每次单价`, tb([['入场记录'], ['次数', 'r'], ['收入', 'r']], [[nm('历次入场'), ci(3), yuan(300)], ...s.in.map(x => [dn(x.no, CLS[x.c][1]), ci(1), yuan(100)])], ['合计', ci(s.used), yuan(s.used * 100)])],
+      fee: [`教练费用 = 课时费 + 销售提成`, tb([['项目'], ['计算方式', 'w'], ['金额', 'r']], feeRows(s), ['合计', '', yuan(coach(s))])]
+    }, sports.doc)]
+  },
+  doc: (s, no) => { const x = s.in.find(x => x.no === no), c = CLS[x.c]; return ['入场记录', [['会员', `会员${_}A`], ['课程', c[1]], ['上课时间', c[0]], ['授课教练', c[2]], ['核验岗位', '前台'], ['核验时间', x.t], ['扣除次数', ci(1)], ['确认收入', yuan(100)]]] },
+  act: {
+    book(s) { if (shut(s, s.sel)) return '今日没有可预约的课程。'; if (10 - s.used - s.hold < 1) return '次数已用完，请先续卡。'; s.bk = 1; s.hold = 1; const c = CLS[s.sel]; return ['预约成功，占用' + _ + '1' + _ + '次。', [['会员', `预约${_}${c[0].slice(0, 5)}${_}${c[1]}`], ['系统', `占用${_}1${_}次，名额减少${_}1${_}位`]]] },
+    drop(s) { s.bk = 0; s.hold = 0; s.ok.book = 0; return ['预约已取消，次数自动退回。', [['会员', '取消预约'], ['系统', `退回${_}1${_}次，恢复${_}1${_}个名额`]]] },
+    more(s) { s.bk = 0; s.sel = Math.max(0, CLS.findIndex((c, i) => !shut(s, i))); return ['可以继续预约其他课程。', []] },
+    gate(s) { if (!s.bk) return '暂无预约。会员预约后，才能核验。'; s.bk = 2; s.hold = 0; s.used++; s.in.push({no: 'RC-000' + (s.in.length + 1), c: s.sel, t: clock()}); return [`会员${_}A${_}已入场，扣除${_}1${_}次。`, [['前台', `核验入场，会员${_}A`], ['系统', `扣除${_}1${_}次，收入增加${_}100${_}元`]]] },
+    teach(s) { if (s.bk < 2) return '会员尚未入场，请先由前台核验。'; const f = lesson(s); s.bk = 3; s.n++; s.fee += f; s.bill = 0; s.std = !s.r ? `${s.n}${_}节 × 200${_}元` : s.n > 1 ? `${s.n}${_}节，按到场人数合计` : `到场${_}${f / 40}${_}人 × 40${_}元`; return [`已确认上课，课时费${_}${yuan(f)}。`, [['教练', `确认上课，${CLS[s.sel][1]}`], ['系统', `计入课时费${_}${yuan(f)}`]]] },
+    bill(s) { if (!s.fee) return '暂无课时费。教练确认上课后，才能生成。'; s.bill = 1; return ['对账单已生成，教练可以查看。', [['财务', `生成对账单${_}DZ-0001`], ['系统', `通知教练${_}A${_}核对`]]] }
+  }
+};
+
+/* ---------- 企业服务：AI 读取合同，人工确认；任务完成、款项到账，才能向人员结算 ---------- */
+const DUE = s => s.term * 10000, HAVE = s => s.paid - (s.t ? 2000 : 0) - (s.z ? 6000 : 0);
+const JOB = ['收集客户资料', '完成本期服务', '上传服务成果'];
+const LEFT = s => s.r ? '合同结余' : '可结算余额';
+const ready = s => s.t && (s.r || HAVE(s) >= 6000);
+const nth = (s, i) => s.term === 3 ? `第${_}${i}${_}季度` : `第${_}${i}${_}期`;
+const people = [[nm(`员工${_}A`, '执行人'), '完成服务', yuan(4000)], [nm(`员工${_}B`, '审核人'), '审核成果', yuan(2000)]];
+const field = (t, v, from, st) => `<div class="${st || ''}"><dt>${t}</dt><dd>${v}</dd><small>${from}</small></div>`;
+
+const service = {
+  sys: '企业服务管理系统', say: '合同、收款、结算，逐笔对应。',
+  rule: ['结算条件', [[0, '收款后结算', '任务完成、款项到账，才能结算。'], [1, '完成任务即结算', '任务完成即可结算，不等待收款。']]],
+  who: [
+    ['业务', '业务部', 'ht', ['draft', 'list'], '不能查看人员结算金额', [4, 5]],
+    ['经办', '服务部', 'dd', ['job', 'list'], '不能查看合同金额和收款', [2, 3, 4, 5]],
+    ['财务', '财务部', 'hk', ['due', 'list'], '可以查看全部收款和结算', []],
+    ['主管', '管理层', 'fk', ['pay', 'cash', 'list'], '可以查看全部数据', []]
+  ],
+  init: r => ({r, c: 0, term: 0, k1: 0, k2: 0, k3: 0, t: 0, half: 0, paid: 0, z: 0, see: 0}),
+  steps: s => [
+    ['read', 0, 'draft', '读取合同', `由${_}AI${_}读取合同，自动填写信息。`],
+    ['save', 0, 'draft', '人工确认', '选择付款周期，核对后保存。'],
+    ['job', 1, 'job', '完成任务', '逐项勾选，提交本期任务。'],
+    ...(s.r ? [['done', 3, 'pay', '人员结算', '任务已完成，办理结算。']] : [['try', 3, 'pay', '申请结算', '办理第' + _ + '1' + _ + '期人员结算。']]),
+    ['due', 2, 'due', '登记收款', s.paid ? '可结算余额不足，请登记剩余款项。' : '选择到账金额，登记收款。'],
+    ...(s.r ? [] : [['done', 3, 'pay', '人员结算', '条件已满足，确认结算。']]),
+    ['see', 3, 'cash', '合同收支', '点击任一数字，查看来源单据。']
+  ],
+  wait: s => [s.c < 2, s.c > 1 && !s.t, s.c > 1 && s.paid < DUE(s), ready(s) && !s.z],
+  facts: s => [
+    ['合同状态', ['未录入', '待确认', '已生效'][s.c]], ['任务完成', s.c < 2 ? '暂无' : (s.t ? 1 : 0) + `${_}/${_}` + 12 + _ + '期'], ['应收款', yuan(s.c > 1 ? 120000 : 0)],
+    ['已收款', yuan(s.paid)], [LEFT(s), yuan(HAVE(s))], ['已结算', yuan(s.z ? 6000 : 0)]
+  ],
+  page: {
+    draft: ['新建合同', s => hd('合同信息', [tag('待读取', 'y'), tag('待确认', 'y'), tag('已生效', 'g')][s.c], s.c > 1 ? 'HT-0001' : '') + `<div class="doc${s.c === 1 ? ' run' : ''}"><div class="paper"><b>服务合同</b><p><mark>甲方：客户${_}A</mark></p><p>第一条，<mark>服务期限${_}12${_}个月</mark>，<mark>每月提供一次服务</mark>。</p><p>第二条，<mark>合同金额${_}120,000${_}元</mark>。</p><p>第三条，<mark class="q">款项按期支付</mark>。</p></div><dl class="form">` +
+      (s.c ? field('客户', `客户${_}A`, '来自甲方') + field('服务期限', `12${_}个月`, '来自第一条') + field('服务周期', '每月' + _ + '1' + _ + '期', '来自第一条') + field('合同金额', yuan(120000), '来自第二条') +
+        field('付款周期', s.c > 1 ? (s.term === 3 ? '每季度' : '每月') : seg(s, 'term', [[1, '每月'], [3, '每季度']], '付款周期'), s.c > 1 ? '人工确认' : '第三条未写明，请选择', s.c > 1 ? '' : 'ask') :
+        ['客户', '服务期限', '服务周期', '合同金额', '付款周期'].map(t => field(t, '—', '待读取')).join('')) + '</dl></div>' +
+      (s.c > 1 ? nt(`已生成${_}12${_}期任务，${12 / s.term}${_}笔应收款。`) : ft(s.c ? `AI${_}填写，人工核对后保存` : '合同文件已上传', s.c ? go('save', '确认保存', !s.term) : go('read', `AI${_}读取合同`)))],
+    list: ['合同台账', (s, who, sum1 = n => who === 1 ? LOCK : yuan(n)) => hd('全部合同', tag(`共${_}${s.c > 1 ? 3 : 2}${_}份`)) + tb([['合同'], ['合同金额', 'r w'], ['任务', 'r'], ['已收款', 'r'], ['状态', 'r']], [
+      ...(s.c > 1 ? [[nm('HT-0001', `客户${_}A`), sum1(120000), `${s.t ? 1 : 0}/12`, sum1(s.paid), who === 1 ? tag(s.t ? '本期完成' : '进行中', s.t ? 'g' : 'b') : s.paid ? tag('部分收款', 'b') : tag('未收款', 'y')]] : []),
+      [nm('HT-0002', `客户${_}B`), sum1(90000), '6/12', sum1(45000), who === 1 ? tag('进行中', 'b') : tag('部分收款', 'b')], [nm('HT-0003', `客户${_}C`), sum1(60000), '12/12', sum1(60000), tag('已完成', 'g')]]) +
+      nt(['业务、经办、财务、主管，使用同一份合同台账。', '任务完成后，合同进度自动更新。', '登记收款后，合同状态自动更新。', '合同、任务、收款和结算，逐笔对应。'][who])],
+    job: ['我的任务', s => s.c < 2 ? none('暂无任务', '合同保存后，自动生成') :
+      hd(`第${_}1${_}期服务任务`, s.t ? tag('已完成', 'g') : tag('进行中', 'b'), 'HT-0001') + kv([['客户', `客户${_}A`], ['完成期限', '本月底'], ['执行人', `员工${_}A`], ['审核人', `员工${_}B`]]) +
+      `<ul class="tick">${JOB.map((t, i) => { const k = 'k' + (i + 1), v = s[k]; return `<li><button type="button" ${s.t ? 'data-no="任务已经提交。" aria-disabled="true"' : `data-set="${k},${v ? 0 : 1}"`} aria-pressed="${!!v}"><i>${ic('ok')}</i><span>${t}</span></button></li>` }).join('')}</ul>` +
+      nt('逾期未完成，系统逐级提醒经办人、审核人和主管。') + ft(`已完成${_}${s.k1 + s.k2 + s.k3}/3${_}项`, s.t ? '' : go('job', '提交任务', s.k1 + s.k2 + s.k3 < 3))],
+    due: ['应收款', s => {
+      if (s.c < 2) return none('暂无应收款', '合同保存后，自动生成');
+      const d = DUE(s), rest = d - s.paid, now = s.half && !s.paid ? d / 2 : rest;
+      return hd('收款计划', tag(`共${_}${12 / s.term}${_}笔`), 'HT-0001') + tb([['期次'], ['应收', 'r'], ['已收', 'r'], ['状态', 'r']], [1, 2, 3].map(i => [nm(nth(s, i), i > 1 ? '未到期' : '已到期'), yuan(d), i > 1 ? yuan(0) : yuan(s.paid), i > 1 ? tag('未到期') : rest <= 0 ? tag('已收款', 'g') : s.paid ? tag('部分收款', 'b') : tag('待收款', 'y')])) +
+        (rest > 0 ? (s.paid ? '' : fd('到账金额', seg(s, 'half', [[0, '全部到账'], [1, '部分到账']], '到账金额'))) + ft(`本次到账<b>${yuan(now)}</b>`, go('due', '登记收款')) : nt('款项到账后，可结算余额同步增加。'));
+    }],
+    pay: ['人员结算', s => {
+      if (s.c < 2) return none('暂无结算事项', '合同保存后显示');
+      const h = HAVE(s);
+      return hd(`第${_}1${_}期结算单`, s.z ? tag('已结算', 'g') : ready(s) ? tag('可以结算', 'g') : tag('条件未满足', 'r'), 'JS-0001') +
+        ck([[s.t ? 'f' : 'x', '本期任务已完成', s.t ? '已提交' : '未完成'], ...(s.r ? [['o', '款项到账', '当前规则不要求']] : [[s.paid ? 'f' : 'x', '客户款项已到账', '已收' + _ + yuan(s.paid)], [s.z || h >= 6000 ? 'f' : 'x', '余额不少于结算金额', `可结算${_}${yuan(s.z ? h + 6000 : h)}`]])]) +
+        tb([['人员'], ['工作', 'w'], ['结算金额', 'r']], people) + nt(s.r ? '任务完成即可结算，由主管确认。' : `可结算余额 = 已收款 − 直接成本 − 已结算`) + ft(`合计<b>${yuan(6000)}</b>`, s.z ? '' : go('pay', '确认结算', s.ok.try && !ready(s)));
+    }],
+    cash: ['合同收支', s => hd(`客户${_}A`, '', 'HT-0001') + kpi(s, [['in', '已收款', yuan(s.paid)], ['cost', '直接成本', yuan(s.t ? 2000 : 0)], ['out', '已结算', yuan(s.z ? 6000 : 0)], ['left', LEFT(s), yuan(HAVE(s))]]) + src(s, {
+      in: [`已收款 = 财务登记的到账金额合计`, s.paid ? tb([['收款单'], ['期次'], ['金额', 'r']], s.log1.map(([m], i) => [dn('SK-000' + (i + 1)), nth(s, 1), yuan(m)]), ['合计', '', yuan(s.paid)]) : none('暂无收款', '财务登记收款后显示')],
+      cost: [`直接成本 = 本期已发生的费用`, s.t ? tb([['费用单'], ['内容'], ['金额', 'r']], [[dn('FY-0001'), '服务材料', yuan(2000)]], ['合计', '', yuan(2000)]) : none('暂无直接成本', '任务完成后计入')],
+      out: [`已结算 = 主管确认的结算金额`, s.z ? tb([['结算单'], ['期次'], ['金额', 'r']], [[dn('JS-0001'), `第${_}1${_}期`, yuan(6000)]], ['合计', '', yuan(6000)]) : none('暂无结算', '主管确认结算后显示')],
+      left: [`${LEFT(s)} = 已收款 − 直接成本 − 已结算`, tb([['项目'], ['来源', 'w'], ['金额', 'r']], [[nm('已收款'), '收款单', yuan(s.paid)], [nm('直接成本'), '费用单', '−' + yuan(s.t ? 2000 : 0)], [nm('已结算'), '结算单', '−' + yuan(s.z ? 6000 : 0)]], [LEFT(s), '', yuan(HAVE(s))])]
+    }, service.doc)]
+  },
+  doc: (s, no) => {
+    const of = [['合同', 'HT-0001'], ['客户', `客户${_}A`]];
+    if (no === 'FY-0001') return ['费用单', [...of, ['费用内容', '服务材料'], ['对应任务', `第${_}1${_}期`], ['费用金额', yuan(2000)], ['登记岗位', '经办']]];
+    if (no === 'JS-0001') return ['结算单', [...of, ['确认岗位', '主管'], ['确认时间', s.zt]], tb([['人员'], ['工作', 'w'], ['金额', 'r']], people)];
+    const [m, t] = s.log1[+no.slice(-1) - 1]; return ['收款单', [...of, ['对应期次', nth(s, 1)], ['到账金额', yuan(m)], ['登记岗位', '财务'], ['登记时间', t]]];
+  },
+  act: {
+    read(s) { s.c = 1; return [`AI${_}已填写${_}4${_}项，1${_}项需人工确认。`, [['AI', '读取合同，填写' + _ + '4' + _ + '项信息']]] },
+    save(s) { if (!s.term) return '付款周期未写明，请选择后再保存。'; s.c = 2; return ['合同已保存，任务和应收款自动生成。', [['业务', `确认保存合同${_}HT-0001`], ['系统', `生成${_}12${_}期任务，${12 / s.term}${_}笔应收款`]]] },
+    job(s) { const n = 3 - s.k1 - s.k2 - s.k3; if (n) return `还有${_}${n}${_}项未完成，请先逐项勾选。`; s.t = 1; return ['本期任务已完成，合同进度同步更新。', [['经办', `提交第${_}1${_}期任务`], ['系统', `计入直接成本${_}${yuan(2000)}`]]] },
+    due(s) { const d = DUE(s), m = s.half && !s.paid ? d / 2 : d - s.paid; (s.log1 = s.log1 || []).push([m, clock()]); s.paid += m; s.half = 0; if (!s.r && HAVE(s) < 6000 && !s.z) { s.ok.due = 0} else s.ok.due = 1; return [`已登记收款${_}${yuan(m)}。`, [['财务', `登记收款${_}${yuan(m)}`], ...(s.ok.due ? [] : [['系统', '可结算余额不足，暂不能结算']])]] },
+    pay(s) {
+      s.ok.try = 1;
+      if (!s.t) return '暂不能结算：本期任务尚未完成。';
+      if (!s.r && !s.paid) return '暂不能结算：客户尚未付款。';
+      if (!ready(s)) return `暂不能结算：可结算余额${_}${yuan(HAVE(s))}，低于${_}${yuan(6000)}。`;
+      s.z = 1; s.zt = clock(); s.ok.done = 1; return ['结算完成，结算金额已计入合同收支。', [['主管', `确认结算第${_}1${_}期，${yuan(6000)}`]]];
+    }
+  }
+};
+
+/* ---------- 传媒企业：部门间按内部价格委托，付款先审批再审核，部门和项目分别核算 ---------- */
+const PLAN = 35000, inner = s => s.w > 1 ? s.price : 0, outer = s => s.p > 3 ? s.amt : 0;
+const room = s => PLAN - inner(s) - s.amt;
+const WT = [['待委托', ''], ['待承接', 'y'], ['已承接', 'g']], FK = [['', ''], ['待审批', 'y'], ['待审核', 'y'], ['待付款', 'b'], ['已付款', 'g']];
+const payFlow = s => ch([['申请', '项目经理', 'f'], ...(s.ask ? [['审批', '总经理', s.p > 1 ? 'f' : 'o']] : []), ['审核', '财务', s.p > 2 ? 'f' : s.p === 2 ? 'o' : ''], ['付款', '出纳', s.p > 3 ? 'f' : '']]);
+const payInfo = s => [['项目', `项目${_}A`], ['收款方', `供应商${_}A`], ['费用类型', '场地费用'], ['付款金额', yuan(s.amt)]];
+const asked = s => s.r ? room(s) < 0 : true;
+
+const media = {
+  sys: '传媒企业管理系统', say: '部门、项目，分别核算利润。',
+  rule: ['付款审批', [[0, '全部审批', '所有付款，均须总经理批准。'], [1, '超出预算才审批', '预算以内的付款，直接由财务审核。']]],
+  who: [
+    ['项目经理', '业务部', 'xm', ['proj', 'pay'], '不能查看其他部门的收入', [4]],
+    ['制作部', '部门负责人', 'dd', ['job'], '不能查看项目收入和毛利', [0, 2, 3, 5]],
+    ['财务', '财务部', 'fk', ['audit', 'inv'], '可以查看全部收支', []],
+    ['总经理', '管理层', 'bb', ['gain', 'dept', 'appr'], '可以查看全部数据', []]
+  ],
+  init: r => ({r, w: 0, price: 18000, amt: 12000, inv: 0, p: 0, ask: 0, see: 0}),
+  steps: s => [
+    ['proj', 0, 'proj', '内部委托', '选择内部价格，发起委托。'],
+    ['job', 1, 'job', '部门承接', '核对委托内容，确认承接。'],
+    ['pay', 0, 'pay', '付款申请', '选择付款金额，提交申请。'],
+    ...(s.p ? s.ask : asked(s)) ? [['appr', 3, 'appr', '付款审批', '核对项目预算，批准付款。']] : [],
+    ['audit', 2, 'audit', '付款审核', '查看核对结果，审核付款。'],
+    ['see', 3, 'gain', '项目利润', '点击任一数字，查看来源单据。']
+  ],
+  wait: s => [0, s.w === 1, s.p === 2, s.p === 1],
+  facts: s => [
+    ['项目收入', yuan(100000)], ['内部成本', yuan(inner(s))], ['外部成本', yuan(outer(s))],
+    ['项目毛利', yuan(100000 - inner(s) - outer(s))], ['制作部收入', yuan(inner(s))], ['待收发票', (s.p > 3 && !s.inv ? 1 : 0) + _ + '张']
+  ],
+  page: {
+    proj: ['项目详情', s => hd(`项目${_}A`, tag('执行中', 'b'), `客户${_}A`) + kv([['项目收入', yuan(100000)], ['预算成本', yuan(PLAN)]]) +
+      tb([['工作内容'], ['负责部门', 'w'], ['内部价格', 'r'], ['状态', 'r']], [[nm('策划', '', '业务部'), '业务部', '—', tag('已完成', 'g')], [nm('拍摄', '', s.w ? '制作部' : '待委托'), s.w ? '制作部' : '待委托', s.w ? yuan(s.price) : '—', tag(...WT[s.w])], [nm('剪辑', '', '业务部'), '业务部', '—', tag('未开始')]]) +
+      (s.w ? nt(s.w > 1 ? '业务部计入成本，制作部计入收入。' : '制作部承接后，双方分别记账。') : fd('承接部门', '<b>制作部</b>') + fd('内部价格', seg(s, 'price', [[15000, '15,000'], [18000, '18,000'], [20000, '20,000']], '内部价格')) + ft(`委托拍摄<b>${yuan(s.price)}</b>`, go('proj', '发起委托')))],
+    pay: ['付款申请', s => {
+      const x = room(s);
+      return s.p ? hd('付款单', tag(...FK[s.p]), 'FK-0001') + kv([...payInfo(s), ['发票', s.inv ? '已收到' : '后补'], ['项目预算', x < 0 ? '超出' + _ + yuan(-x) : '预算以内']]) + payFlow(s) + nt('审批、审核、付款，由不同人员完成。') :
+        hd('付款单', tag('填写中'), 'FK-0001') + kv([['项目', `项目${_}A`], ['收款方', `供应商${_}A`], ['费用类型', '场地费用']]) + fd('付款金额', seg(s, 'amt', [[12000, '12,000'], [20000, '20,000']], '付款金额')) + fd('发票', seg(s, 'inv', [[0, '后补'], [1, '已收到']], '发票')) +
+        nt(`预算${_}${PLAN.toLocaleString('en-US')} − 已用${_}${inner(s).toLocaleString('en-US')} − 本次${_}${s.amt.toLocaleString('en-US')} = ${yuan(x)}`) + ft(x < 0 ? '<span class="bad">超出预算，须经总经理批准</span>' : '预算以内', go('pay', '提交申请', s.w < 2));
+    }],
+    job: ['内部委托', s => !s.w ? none('暂无委托', '业务部发起委托后收到') :
+      hd('委托单', tag(...WT[s.w]), 'WT-0001') + kv([['委托部门', '业务部'], ['所属项目', `项目${_}A`], ['工作内容', '拍摄'], ['内部价格', yuan(s.price)]]) + ch([['委托', '业务部', 'f'], ['承接', '制作部', s.w > 1 ? 'f' : 'o'], ['记账', '系统', s.w > 1 ? 'f' : '']]) +
+      nt('承接后，业务部计入成本，制作部计入收入。') + (s.w === 1 ? ft('', alt('back', '退回') + go('job', '确认承接')) : '')],
+    audit: ['付款审核', s => s.p < 2 ? none('暂无待审核的付款', s.p ? '总经理批准后显示' : '项目经理提交申请后显示') :
+      hd('付款单', tag(...FK[s.p]), 'FK-0001') + kv(payInfo(s)) + ck([['f', '项目预算', s.ask ? (room(s) < 0 ? '超出预算，已批准' : '预算以内，已批准') : '预算以内'], ['f', '收款账户', '与合同一致'], ['f', '重复付款', '没有重复'], [s.inv ? 'f' : 'o', '发票', s.inv ? '已收到' : '未收到，付款后提醒']]) + payFlow(s) +
+      (s.p === 2 ? ft('系统已自动核对', alt('deny', '退回') + go('audit', '审核通过')) : '')],
+    inv: ['待收发票', s => (s.p > 3 ? hd('已付款的费用', tag(s.inv ? '发票已收齐' : `待收${_}1${_}张`, s.inv ? 'g' : 'y')) + tb([['付款单'], ['收款方', 'w'], ['金额', 'r'], ['发票', 'r']], [[nm('FK-0001', '', `供应商${_}A`), `供应商${_}A`, yuan(s.amt), s.inv ? tag('已收到', 'g') : tag('未收到', 'y')]]) + nt('已付款、未收到发票的，自动列出。') + (s.inv ? '' : ft('', go('inv', '登记发票'))) : none('暂无待收发票', '付款后未收到发票的，自动列出'))],
+    appr: ['付款审批', s => !s.p ? none('暂无待审批的付款', '项目经理提交申请后显示') : !s.ask ? none('该付款在预算以内', '当前规则不需要总经理审批') :
+      hd('付款单', tag(...FK[s.p]), 'FK-0001') + kv(payInfo(s)) + `<div class="bud${room(s) < 0 ? ' over' : ''}"><p><span>预算成本</span><b>${yuan(PLAN)}</b></p><div><i style="--w:${inner(s) / 400}%">内部</i><i style="--w:${s.amt / 400}%">本次</i><s style="--x:${PLAN / 400}%"></s></div><p><span>批准后剩余</span><b>${yuan(room(s))}</b></p></div>` + payFlow(s) + (s.p === 1 ? ft('', alt('deny', '退回') + go('appr', '批准付款')) : '')],
+    gain: ['项目利润', s => {
+      const a = inner(s), b = outer(s), g = 100000 - a - b;
+      return hd(`项目${_}A`, tag('执行中', 'b'), `客户${_}A`) + kpi(s, [['in', '项目收入', yuan(100000)], ['a', '内部成本', yuan(a)], ['b', '外部成本', yuan(b)], ['g', '项目毛利', yuan(g)]]) + src(s, {
+        in: [`项目收入 = 合同约定的收入`, tb([['合同'], ['客户'], ['金额', 'r']], [[dn('HT-0001'), `客户${_}A`, yuan(100000)]], ['合计', '', yuan(100000)])],
+        a: [`内部成本 = 已承接的内部委托合计`, a ? tb([['委托单'], ['承接部门'], ['金额', 'r']], [[dn('WT-0001', '拍摄'), '制作部', yuan(a)]], ['合计', '', yuan(a)]) : none('暂无内部成本', '其他部门承接委托后计入')],
+        b: [`外部成本 = 已付款的外部费用合计`, b ? tb([['付款单'], ['收款方'], ['金额', 'r']], [[dn('FK-0001', '场地费用'), `供应商${_}A`, yuan(b)]], ['合计', '', yuan(b)]) : none('暂无外部成本', '财务审核付款后计入')],
+        g: [`项目毛利 = 项目收入 − 内部成本 − 外部成本`, tb([['项目'], ['预计', 'r'], ['实际', 'r']], [[nm('项目收入'), yuan(100000), yuan(100000)], [nm('项目成本'), '−' + yuan(PLAN), '−' + yuan(a + b)]], ['项目毛利', yuan(100000 - PLAN), yuan(g)])]
+      }, media.doc);
+    }],
+    dept: ['部门利润', s => { const a = inner(s), b = outer(s); return hd('部门利润表', '', '本月') + tb([['部门'], ['收入', 'r'], ['成本', 'r w'], ['分摊费用', 'r w'], ['利润', 'r']], [
+      [nm('业务部', '', `成本${_}${(a + b).toLocaleString('en-US')}，分摊${_}10,000`), yuan(100000), yuan(a + b), yuan(10000), `<b>${yuan(90000 - a - b)}</b>`], [nm('制作部', '', a ? `成本${_}6,000，分摊${_}4,000` : '暂无收入'), yuan(a), yuan(a ? 6000 : 0), yuan(a ? 4000 : 0), `<b>${yuan(a ? a - 10000 : 0)}</b>`]]) + nt('公共费用分摊到各部门，每月生成部门利润表。') }]
+  },
+  doc: (s, no) => no === 'HT-0001' ? ['合同', [['客户', `客户${_}A`], ['对应项目', `项目${_}A`], ['合同金额', yuan(100000)], ['负责部门', '业务部']]] :
+    no === 'WT-0001' ? ['委托单', [['工作内容', '拍摄'], ['内部价格', yuan(s.price)], ['委托部门', '业务部，计入成本'], ['承接部门', '制作部，计入收入']], ch([['委托', '业务部', 'f'], ['承接', '制作部', 'f'], ['记账', '系统', 'f']])] :
+    ['付款单', [...payInfo(s), ['发票', s.inv ? '已收到' : '未收到'], ['项目预算', s.ask && room(s) < 0 ? '超出预算，已批准' : '预算以内']], payFlow(s)],
+  act: {
+    proj(s) { s.w = 1; return ['委托已发起，等待制作部承接。', [['项目经理', `发起委托${_}WT-0001，${yuan(s.price)}`]]] },
+    job(s) { s.w = 2; return ['已承接，双方分别记账。', [['制作部', `承接委托${_}WT-0001`], ['系统', `业务部计入成本，制作部计入收入`]]] },
+    back(s) { s.w = 0; s.ok.proj = 0; return ['委托已退回，由业务部修改。', [['制作部', `退回委托${_}WT-0001`]]] },
+    pay(s) { if (s.w < 2) return '请先完成内部委托，再申请外部付款。'; s.ask = asked(s) ? 1 : 0; s.p = s.ask ? 1 : 2; return [`申请已提交，等待${s.ask ? '总经理审批' : '财务审核'}。`, [['项目经理', `提交付款申请${_}FK-0001`], ['系统', s.ask ? '提交总经理审批' : '预算以内，直接提交财务']]] },
+    deny(s) { const by = s.p === 1 ? '总经理' : '财务'; s.p = 0; s.ok.pay = s.ok.appr = 0; return ['申请已退回，由项目经理修改。', [[by, `退回付款申请${_}FK-0001`]]] },
+    appr(s) { s.p = 2; return ['已批准，提交财务审核。', [['总经理', `批准付款${_}FK-0001`]]] },
+    audit(s) { s.p = 4; return ['审核通过，出纳已付款。', [['财务', `审核通过${_}FK-0001`], ['出纳', `付款${_}${yuan(s.amt)}`], ...(s.inv ? [] : [['系统', '列入待收发票']])]] },
+    inv(s) { s.inv = 1; return ['发票已登记。', [['财务', `登记发票，对应${_}FK-0001`]]] }
+  }
+};
+
+/* ---------- 界面：点岗位、点功能、改数量、办单据，都从这里走 ---------- */
+const K = {retail, sports, service, media}, TILE = {
+  xcx: ['#FFA9C4', '<rect x="14" y="4" width="28" height="48" rx="6"/><path d="M27 13h8M22 41h12"/>'],
+  md: ['#E3F07C', '<path d="M8 27v23h40V27M23 50V37h10v13M5 20l6-13h34l6 13a8 8 0 0 1-15.3 0 8 8 0 0 1-15.4 0A8 8 0 0 1 5 20z"/>'],
+  cg: ['#8CDCA4', '<path d="M4 8h8l7 28h23l7-20H14"/><circle cx="22" cy="46" r="4"/><circle cx="40" cy="46" r="4"/>'],
+  dd: ['#9FE0F0', '<path d="M20 9h-9v42h34V9h-9"/><path d="M20 5h16v9H20zM19 27h18M19 38h18"/>'],
+  bb: ['#FFD23D', '<path d="M7 50h42M14 42V28M28 42V10M42 42V20"/>'],
+  yy: ['#A9E8CD', '<rect x="6" y="10" width="44" height="40" rx="5"/><path d="M6 23h44M18 5v10M38 5v10M19 37l6 6 12-12"/>'],
+  hy: ['#F0F4A8', '<rect x="5" y="11" width="46" height="34" rx="5"/><path d="M5 22h46M13 35h12"/>'],
+  kb: ['#FF8F73', '<path d="M28 14C22 9 14 8 6 9v36c8-1 16 0 22 5 6-5 14-6 22-5V9c-8-1-16 0-22 5zM28 14v36"/>'],
+  hk: ['#FFD23D', '<path d="M28 6v25M17 21l11 11 11-11M6 36v14h44V36"/>'],
+  ht: ['#B9D2FF', '<path d="M12 5h21l12 12v34H12z"/><path d="M20 40c4-9 7-9 7 0s5 2 9-4M20 20h8"/>'],
+  fk: ['#FF8A2B', '<path d="M28 33V7M17 18 28 7l11 11M6 36v14h44V36"/>'],
+  xm: ['#A9E8CD', '<rect x="5" y="8" width="12" height="40" rx="2"/><rect x="22" y="8" width="12" height="25" rx="2"/><rect x="39" y="8" width="12" height="33" rx="2"/>']
+};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const sys = $('.sys'), who = $('.who'), sub = $('.sub'), page = $('.page'), facts = $('.facts'), log = $('.log'), tip = $('.tip'), to = $('.to'), flow = $('.flow'), ruleBox = $('.rule');
+/* k 行业，s 单据数据，me 当前岗位，at 当前页面，was 操作前的共用数据 */
+let k, s, me, at, was, list, rule = {}, said, later;
+const next = () => K[k].steps(s).find(x => !s.ok[x[0]]);
+const play = (e, c) => { e.classList.remove(c); void e.offsetWidth; e.classList.add(c) };
+
+/* 顶上的提示：说明原因，或者下一步由哪个岗位做什么 */
+const guide = why => {
+  clearTimeout(later);
+  const all = K[k].steps(s), x = all.find(y => !s.ok[y[0]]), i = all.indexOf(x), [em, text] = [tip.querySelector('em'), tip.querySelector('span')];
+  flow.innerHTML = all.map((y, n) => `<li class="${s.ok[y[0]] ? 'f' : y === x ? 'o' : ''}"${y === x ? ' aria-current="step"' : ''}><i>${s.ok[y[0]] ? ic('ok') : n + 1}</i><span>${y[3]}</span></li>`).join('');
+  tip.className = 'tip' + (why ? ' why' : x ? '' : ' done');
+  if (why) play(tip, 'why');
+  em.textContent = why ? '提示' : x ? `第${_}${i + 1}/${all.length}${_}步` : '已完成';
+  tip.querySelector('i').textContent = !why && x ? x[3] : '';
+  text.textContent = why || (x ? x[4] : '可切换企业规则，再次体验。');
+  const there = x && me === x[1] && at === x[2];
+  to.hidden = there; to.innerHTML = x ? me === x[1] ? `<small>打开</small>${K[k].page[x[2]][0]}` : `<small>切换到</small>${K[k].who[x[1]][0]}` : `<small>查看</small>下一个行业`;
+  page.classList.toggle('hot', !!there);
+};
+const people2 = () => {
+  const w = K[k].wait(s);
+  who.innerHTML = K[k].who.map(([n, p, t], i) => `<button type="button" data-who="${i}" aria-pressed="${i === me}"><svg viewBox="0 0 56 56" aria-hidden="true" style="--k:${TILE[t][0]}">${TILE[t][1]}</svg><span><b>${n}</b><small>${p}</small></span>${w[i] ? '<u aria-label="有待办">1</u>' : ''}</button>`).join('');
+  sub.innerHTML = K[k].who[me][3].map(p => `<button type="button" data-at="${p}" aria-pressed="${p === at}">${K[k].page[p][0]}</button>`).join('');
+};
+/* 页面整块重写后，把焦点放回原来的按钮；按钮没了就放到“下一步” */
+const view = () => {
+  const a = document.activeElement, on = page.contains(a) && a, key = on && ['data-inc', 'data-set', 'data-do', 'data-see', 'data-doc'].map(n => a.hasAttribute(n) && `[${n}="${a.getAttribute(n)}"]`).find(Boolean);
+  page.classList.remove('in'); page.classList.toggle('new', !!said);
+  page.innerHTML = `<div class="view">${K[k].page[at][1](s, me)}</div><p class="lim">${ic('lock')}<span>${K[k].who[me][0]}权限：${K[k].who[me][4]}</span></p>`;
+  if (said) { const p = document.createElement('p'), duo = page.querySelector('.duo'), x = !duo && (page.querySelector('.nt') || page.querySelector('.view>.ft')); p.className = 'said'; p.innerHTML = ic('ok') + `<span>${said}</span>`; x ? x.className === 'nt' ? x.replaceWith(p) : x.before(p) : (duo || page.querySelector('.view')).append(p) }
+  if (on) { const b = key && page.querySelector(key); b ? b.focus({preventScroll: true}) : !to.hidden && to.focus({preventScroll: true}) }
+};
+const shared = () => {
+  const now = K[k].facts(s); let n = 0; facts.classList.remove('run');
+  facts.innerHTML = now.map(([t, v], i) => { const old = was && was[i][1] !== v ? was[i][1] : ''; if (old) n++; const no = K[k].who[me][5].includes(i); return `<div class="${old ? 'up' : ''}${no ? ' no2' : ''}"><dt>${t}${no ? ic('lock') : ''}</dt><dd>${old ? `<del>${old}</del>` : ''}<b>${v}</b></dd></div>` }).join('');
+  $('.cap span').textContent = n ? `本次更新${_}${n}${_}项` : '各岗位读取同一份'; $('.cap span').className = n ? 'on' : '';
+  $('.key2').hidden = !K[k].who[me][5].length;
+};
+const notes = () => { log.classList.remove('run'); log.innerHTML = list.length ? list.slice(0, 4).map(([t, w, x]) => `<li${w === '系统' || w === 'AI' ? ' class="sy"' : ''}><time>${t}</time><b>${w}</b><span>${x}</span></li>`).join('') : '<li class="no0">办理单据后，在此显示记录</li>' };
+const draw = why => { people2(); shared(); guide(why); view() };
+const goTo = (i, p) => { me = i; s.doc = ''; at = p || K[k].who[i][3][0]; said = ''; draw(); play(page, 'in') };
+
+/* 手机和平板上，共用数据在页面下方：办完单据后滚到能看见的位置 */
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+const roll = y => Math.abs(y) > 4 && scrollBy({top: y, behavior: calm.matches ? 'auto' : 'smooth'});
+const under = () => { const low = facts.getBoundingClientRect().bottom + 12 - innerHeight, e = page.querySelector('.said'); if (low > 0 && e) roll(Math.min(low, e.getBoundingClientRect().top - tip.offsetHeight - parseFloat(getComputedStyle(tip).top) - 8)) };
+const upper = () => { const y = who.getBoundingClientRect().top - (getComputedStyle(flow).position === 'absolute' ? 0 : flow.getBoundingClientRect().height) - tip.getBoundingClientRect().bottom; if (y < 0) roll(y) };
+
+const press = a => {
+  const old = K[k].facts(s), r = K[k].act[a](s);
+  if (typeof r === 'string') { said = ''; draw(r); return }
+  if (!(a in s.ok) || !s.ok[a]) { const st = K[k].steps(s).find(x => x[0] === a); if (st && !(a === 'due' && s.ok.due === 0)) s.ok[a] = 1 }
+  const t = clock();
+  was = old; said = r[0]; list = [...r[1].map(x => [t, ...x]).reverse(), ...list];
+  draw(); notes(); play(facts, 'run'); play(log, 'run'); under();
+};
+const start = () => {
+  s = K[k].init(rule[k] || 0); s.ok = {}; list = []; was = null; said = '';
+  const x = next(); me = x[1]; at = x[2]; draw(); notes(); law();
+};
+/* 企业规则：同一套系统，换一条规则，流程跟着变 */
+const law = () => {
+  const [t, o] = K[k].rule, v = rule[k] || 0;
+  ruleBox.innerHTML = `<p><b>企业规则</b><span>${t}</span></p><span class="seg" role="group" aria-label="${t}">${o.map(x => `<button type="button" data-rule="${x[0]}" aria-pressed="${x[0] === v}">${x[1]}</button>`).join('')}</span><p class="why2">${o[v][2]}</p>`;
+};
+const open = n => {
+  k = n; sys.dataset.k = n; $('.top b').textContent = K[n].sys; sys.setAttribute('aria-label', K[n].sys + '，可以操作');
+  $('.more p').textContent = K[n].say; $('.more a').href = $('.more a').dataset.to + '#' + n;
+  $(`.pick input[value="${n}"]`).checked = true; start();
+};
+const turn = n => { open(n); play(page, 'in'); history.replaceState(null, '', '#' + n) };
+
+sys.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const g = n => b.getAttribute('data-' + n);
+  if (b === to) { const x = next(); if (!x) { const l = Object.keys(K); turn(l[(l.indexOf(k) + 1) % l.length]); const y = $('.pick').getBoundingClientRect().top - parseFloat(getComputedStyle(tip).top) - 10; if (y < 0) scrollBy(0, y); return } goTo(x[1], x[2]); sub.querySelector('[aria-pressed="true"]').focus({preventScroll: true}); upper(); return }
+  if (b.className === 're') return start();
+  if (g('rule')) { rule[k] = +g('rule'); const y = ruleBox.getBoundingClientRect().top; start(); guide('规则已切换，流程重新开始。'); later = setTimeout(guide, 2800); ruleBox.querySelector('[aria-pressed="true"]').focus({preventScroll: true}); scrollBy(0, ruleBox.getBoundingClientRect().top - y); return }
+  if (g('who')) { goTo(+g('who')); who.children[me].focus({preventScroll: true}); return }
+  if (g('at')) { goTo(me, g('at')); [...sub.children].find(x => x.getAttribute('data-at') === at).focus({preventScroll: true}); return }
+  if (g('no')) return guide(g('no'));
+  if (g('do')) return press(g('do'));
+  if (g('inc')) { const [n, d, lo, hi] = g('inc').split(','), v = s[n] + +d; if (v < +lo || v > +hi) return guide(v < +lo ? '已经是最小数量。' : '已经是可选的最大数量。'); s[n] = v }
+  if (g('set')) { const [n, v] = g('set').split(','); s[n] = +v }
+  if (g('see')) { s.see = g('see'); s.doc = ''; if (K[k].steps(s).every(x => x[0] === 'see' || s.ok[x[0]])) s.ok.see = 1 }
+  if (b.hasAttribute('data-doc')) s.doc = g('doc');
+  said = ''; guide(); view();
+});
+$$('.pick input').forEach(e => e.addEventListener('change', () => turn(e.value)));
+const from = () => K[location.hash.slice(1)] ? location.hash.slice(1) : 'retail';
+addEventListener('hashchange', () => from() !== k && open(from()));
+open(from());
+
+/* 手机菜单：点了链接、点到别处就收起 */
+const menu = document.querySelector('.menu');
+document.addEventListener('click', e => { if (menu.open && (e.target.closest('.menu a') || !menu.contains(e.target))) menu.open = false });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') menu.open = false });
+
+/* 结尾：点一下，复制要说明的几项，发到微信后填写 */
+const cp = document.querySelector('.cp');
+cp.addEventListener('click', async () => {
+  const t = [cp.dataset.t, ...$$('.plan li').map(e => e.textContent + '：')].join('\n'); let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true } catch { const i = document.createElement('textarea'); i.value = t; i.style.cssText = 'position:fixed;opacity:0'; document.body.append(i); i.select(); try { ok = document.execCommand('copy') } catch {} i.remove() }
+  cp.textContent = ok ? '已复制，发到微信后填写' : '未能复制，请在微信中说明以上内容'; setTimeout(() => cp.textContent = '复制咨询内容', 4000);
+});
+})();
+</script>
+</body>
+</html>
