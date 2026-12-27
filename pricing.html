@@ -32,7 +32,7 @@ b{font-weight:600}
 a{color:inherit;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid #2A55F0;outline-offset:3px;border-radius:8px}
 #range,#know{--c:#111318;--t:#fff}#ask{--c:#86AEFF;--t:#111318}#build{--c:#2F62F6;--t:#fff}#year{--c:#FFD23D;--t:#111318}
-#extra{--c:#FF8A2B;--t:#111318}#flow{--c:#62CE93;--t:#111318}#faq{--c:#fff;--t:#111318}
+#extra{--c:#FF8A2B;--t:#111318}#flow{--c:#62CE93;--t:#111318}#duty{--c:#FFA9C4;--t:#111318}#faq{--c:#fff;--t:#111318}
 
 /* ---------- 顶栏 ---------- */
 .nav{position:fixed;inset:0 0 auto;z-index:9;height:var(--nav);padding:0 var(--m);display:flex;align-items:center;gap:8px;background:var(--bg)}
@@ -193,22 +193,27 @@ legend i{font-style:normal;font-weight:400}
 .ask[data-empty] .out{background:#E6EAF0}
 .ask[data-empty] .tier strong,.ask[data-empty] .when,.ask[data-empty] .copy{display:none}
 
-/* ---------- 签约须知：五点集中列出 ---------- */
+/* ---------- 签约须知、我们的责任：同一种清单 ---------- */
 .kn{display:grid;gap:5px;padding-top:5px;color:#111318}
 .kn li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:.2em .75em;padding:1em 1em 1.05em .9em}
 .kn .n{position:static;background:#FFD23D}
 .kn b{margin:0;font-size:1.15em;line-height:1.45}
 .kn p{grid-column:2;font-weight:400;color:#434A57;line-height:1.6}
 
+/* 延期怎样减收：按时间分三格 */
+.late{grid-column:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:.5em 0 .4em}
+.late div{padding:.5em .65em .6em;border-radius:8px;background:var(--k)}
+.late dt{font-weight:400;white-space:nowrap}
+.late dd{word-break:keep-all}
 /* 付款安排：沿用这张清单的样子，时间和条件排成一行 */
 .kn.pay{padding-top:0;gap:0;color:#fff}
 .pay .top b{font-size:inherit}
 .kn.pay li{grid-template-columns:26px 4em minmax(0,1fr);align-items:center;padding:.75em 1em .8em .9em}
 .pay p{grid-column:auto}
-/* 下一步：签约前确认的 10 个问题 */
+/* 下一步：签约前确认的 12 个问题 */
 .nxt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 14px;margin-top:var(--gap);padding:14px 18px 15px;border:4px solid #111318;border-radius:20px;background:#FFD23D;text-decoration:none}
 .nxt b{font-size:19px;line-height:1.45}
-.nxt span{grid-column:1;font-size:16px;line-height:1.55;color:#3B3524;word-break:keep-all;overflow-wrap:anywhere}
+.nxt>span{grid-column:1;font-size:16px;line-height:1.55;color:#3B3524;word-break:keep-all;overflow-wrap:anywhere}
 .nxt .ic{grid-area:1/2/3/3;width:22px;height:22px;transition:transform .2s}
 
 /* ---------- 动效：图出现时一块块落好；指到哪一条，那一块再演一遍 ---------- */
@@ -285,6 +290,7 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
   .rows .only-pc:first-child+li::before{display:none}
 }
 
+@media (max-width:479px){.late{grid-column:1/-1}}
 @media (max-width:350px){.inc{padding-right:12px;padding-left:12px}.inc li{gap:3px;font-size:15px}.rows p{font-size:16px}.f3 span{gap:3px}.man{width:16px;height:16px}.faq summary{font-size:16px}.faq p{padding-right:0}}
 @media (min-width:640px){.inc ul{grid-template-columns:repeat(5,auto)}}
 @media (min-width:640px) and (max-width:959px){
@@ -335,7 +341,7 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
   .kn.pay li{grid-template-columns:28px 4.5em minmax(0,1fr);padding:1.05em 1.2em 1.1em 1.1em}
   .nxt{grid-area:3/1;margin-top:34px;padding:18px 22px 20px;border-width:5px;border-radius:22px}
   .nxt b{font-size:clamp(19px,1.6vw,27px)}
-  .nxt span{font-size:clamp(16px,1.15vw,19px)}
+  .nxt>span{font-size:clamp(16px,1.15vw,19px)}
   #ask .pic{align-self:start}
   .rows li{grid-template-columns:28px auto 1fr;padding:14px 16px;margin:0 -16px;gap:0 14px;cursor:default}
   .rows li+li::before{inset:0 16px auto}
@@ -441,7 +447,7 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
     </div>
   </section>
 
-  <!-- 改价格时一起改：这三张卡（参考价位从卡片里读，会跟着变）、开头的起步价、“年度服务费”那两张图、网页标题和描述，还有首页的网页标题和价格那一屏、方案对比页的费用测算、“签约前确认的 10 个问题”第 5 题。
+  <!-- 改价格时一起改：这三张卡（参考价位从卡片里读，会跟着变）、开头的起步价、“年度服务费”那两张图、网页标题和描述，还有首页的网页标题和价格那一屏、方案对比页的费用测算、“签约前确认的 12 个问题”第 5 题。
        改分档规则时一起改：这三张卡的说明、“参考价位”的选项和四条说明、脚本里选价位的那一行。
        改梳理费时一起改：这三张卡、“付款安排”、“签约须知”第 1 条，还有首页的流程那一屏、服务流程页的沟通、梳理、方案三段和常见问题 -->
   <section class="rng" id="range">
@@ -591,9 +597,21 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
       <li class="cell"><em class="n">3</em><b>更换开发公司，<wbr>需要源代码</b><p>由其他公司继续开发时，<wbr>才需要源代码，<wbr>可单独报价；<wbr>日常使用不受影响。</p></li>
       <li class="cell"><em class="n">4</em><b>需要到现场的，<wbr>差旅费另计</b><p>沟通、梳理、培训和验收<wbr>均可在线进行；<wbr>差旅费在协议或报价中列明。</p></li>
       <li class="cell"><em class="n">5</em><b>使用&nbsp;AI&nbsp;应用，<wbr>内容会发送给<wbr>模型服务商</b><p>包括提问内容、<wbr>查询结果和上传的文件；<wbr>默认使用国内模型，<wbr>更换须经贵公司<wbr>书面同意。</p></li>
-      <li class="cell"><em class="n">6</em><b>中途停止开发，<wbr>按已完成部分结算</b><p>多付的费用退还；<wbr>已完成的内容<wbr>交付贵公司。</p></li>
+      <li class="cell"><em class="n">6</em><b>贵公司提出停止开发，<wbr>按已完成部分结算</b><p>多付的费用退还；<wbr>已完成的内容<wbr>交付贵公司。</p></li>
     </ol></div>
-    <a class="nxt" href="check.html"><b>签约前确认的&nbsp;10&nbsp;个问题</b><span>附合同核对清单，<wbr>咨询任何一家开发公司都可以使用。</span><svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a>
+    <a class="nxt" href="check.html"><b>签约前确认的 <span class="nb">12&nbsp;个问题</span></b><span>附合同核对清单，<wbr>咨询任何一家开发公司<wbr>都可以使用。</span><svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a>
+  </section>
+
+  <!-- 这四条是对客户的承诺，开发合同里要有同样的条款。
+       改这里时一起改：“签约须知”第 6 条，服务流程页“方案签约”第 3 条、“试运行上线”第 4 条、常见问题里的延期和验收，“签约前确认的 12 个问题”第 2、10、11、12 题 -->
+  <section class="dep band" id="duty">
+    <div class="hd"><span class="tag">我们的责任</span><h2>延期或未完成，<br>减收或退还费用</h2><p class="tip"><span class="nb">以下四种情况的处理办法，</span><wbr><span class="nb">写入开发合同。</span></p></div>
+    <div class="pic"><ol class="scr kn">
+      <li class="cell"><em class="n">1</em><b>延期上线，<wbr>减收开发费</b><p>因我们的原因，<wbr>晚于合同约定的上线时间的，<wbr>按开发费的比例减收：</p><dl class="late"><div style="--k:#E6EAF0"><dt>15&nbsp;天以内</dt><dd>不减收</dd></div><div style="--k:#FFE48A"><dt>第&nbsp;16&nbsp;天起</dt><dd>每周<wbr>减收&nbsp;1%</dd></div><div style="--k:#FFC39A"><dt>合计最多</dt><dd>减收&nbsp;10%</dd></div></dl><p>需求变更，<wbr>或贵公司提供资料延后的，<wbr>双方书面确认新的上线时间。</p></li>
+      <li class="cell"><em class="n">2</em><b>验收未通过，<wbr>修改后重新核对</b><p>与流程清单不一致的，<wbr>由我们修改，<wbr>不另外收费；<wbr>全部通过后，<wbr>正式上线。</p></li>
+      <li class="cell"><em class="n">3</em><b>未完成开发，<wbr>只收取可以使用的部分</b><p>因我们的原因未完成的，<wbr>按流程清单核对，<wbr>由贵公司确认可以使用的部分；<wbr>其余费用退还。</p></li>
+      <li class="cell"><em class="n">4</em><b>我们停止经营，<wbr>提前交付源代码</b><p>同时交付数据备份和安装说明；<wbr>系统安装在<wbr>贵公司名下的服务器上，<wbr>数据归贵公司所有，<wbr>可以继续使用。</p></li>
+    </ol></div>
   </section>
 
   <section class="dep" id="faq">
