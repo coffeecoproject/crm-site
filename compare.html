@@ -68,6 +68,7 @@ main{padding-top:var(--nav)}
 .map a .p2{background:#FFEAD8;color:#111318}
 .map .mh b{border-bottom:3px solid #111318}
 .map .mo{position:relative;grid-template-columns:minmax(46px,15%) 1fr}
+.map .ww{padding:0 4px;white-space:normal;word-break:keep-all;text-align:center;line-height:1.25}
 .mo span{justify-items:start;padding:0 40px 0 14px;background:#fff;color:#111318}
 .mo svg{position:absolute;right:13px;top:calc(50% - 10px);width:20px;height:20px;background:none!important;color:#111318;transition:transform .2s}
 .map a:focus-visible{outline-offset:-5px;outline-color:#fff;box-shadow:inset 0 0 0 9px #111318}
@@ -245,11 +246,10 @@ html:not(.js) #fit .pic{display:none}
 
 /* ---------- 结尾 ---------- */
 .end{padding:var(--sec) var(--m);background:#FFD23D}
-.end p{margin-top:14px;color:#3B3524}
-.plan{margin-top:calc(var(--gap) + 8px);padding:0 8px 8px;border-radius:18px;background:#111318;color:#fff;font-weight:600;font-size:15px}
-.plan ul{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.plan li{min-height:76px;padding:10px 12px;border:2px dashed var(--c);border-radius:10px}
-.cp{display:grid;place-items:center;width:100%;min-height:48px;margin:8px 0 0;padding:0 12px;border:0;border-radius:10px;background:#fff;color:#111318;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.end h2+p{margin-top:14px;color:#3B3524}
+.plan{margin-top:calc(var(--gap) + 8px);padding:16px 18px 18px;border-radius:18px;background:#111318;color:#fff}
+.plan p{line-height:1.7}
+.cp{display:grid;place-items:center;width:100%;min-height:48px;margin:14px 0 0;padding:0 12px;border:0;border-radius:10px;background:#fff;color:#111318;font:inherit;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
 html:not(.js) .cp{display:none}
 .go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:20px}
 .go a:not(.btn){display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px}
@@ -257,13 +257,18 @@ footer{display:flex;flex-wrap:wrap;gap:4px 20px;padding:20px var(--m) calc(20px 
 footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
 .sprite{position:absolute;width:0;height:0}
 
+/* ---------- 一栏时（手机和小窗口）这几段只看图，说明不重复 ---------- */
+@media (max-width:639px),(max-width:959px) and (min-height:521px){
+  .only-pic .rows{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+
 @media (max-width:359px){.pl>.two{gap:.35em}.two p{align-content:space-between;padding:.4em .45em .55em}.two b{white-space:normal;word-break:keep-all}.st span{padding:.28em .15em}}
-@media (max-width:350px){.rows p,.ct td{font-size:16px}.map .mh{font-size:15px}.map a{font-size:15px}.mo span{padding-right:34px;font-size:14px}.faq summary{font-size:16px}.faq p{padding-right:0}}
+@media (max-width:350px){.rows p,.ct td{font-size:16px}.map .mh{font-size:15px}.map a{font-size:15px}.mo span{padding:0 32px 0 10px;font-size:14px}.faq summary{font-size:16px}.faq p{padding-right:0}}
 @media (min-width:640px) and (max-width:959px) and (min-height:521px){
   :root{--m:max(40px,calc((100vw - 760px)/2));--sec:68px;--gap:32px}
   .hero{padding-top:36px}
   .tag{margin-bottom:14px}
-  .hero p,.hd p,.end p{margin-top:16px}
+  .hero p,.hd p,.end h2+p{margin-top:16px}
 }
 /* ---------- 电脑：左边文字，右边图 ---------- */
 @media (min-width:960px),(min-width:640px) and (max-height:520px){
@@ -316,7 +321,6 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
   .sq s{height:1.1em}
   /* 三种方案并排看的大表，通栏放 */
   .oth{grid-template-columns:minmax(0,1fr)}
-  .oth h2 br{display:none}
   .ct{grid-area:3/1;margin-top:clamp(18px,3.4vh,36px);border:5px solid #111318;border-radius:22px;background:#111318;overflow:hidden}
   .ct table{display:table;width:100%;table-layout:fixed;border-spacing:0}
   .ct thead{display:table-header-group;position:static;width:auto;height:auto;clip-path:none}
@@ -334,10 +338,9 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
   #faq .hd,.faq{grid-area:auto;margin:0}
   .faq summary{min-height:66px;font-size:clamp(18px,1.4vw,23px)}
   .end{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,55fr);column-gap:4vw;align-items:center}
-  .plan{margin:0;padding:0 10px 10px;border-radius:22px;font-size:clamp(17px,1.3vw,22px)}
-  .plan ul{gap:10px}
-  .plan li{min-height:clamp(110px,17vh,170px);padding:16px 20px}
-  .end p{margin-top:20px;font-size:clamp(17px,1.45vw,23px)}
+  .plan{margin:0;padding:28px 30px 30px;border-radius:22px;font-size:clamp(17px,1.3vw,22px)}
+  .cp{margin-top:22px}
+  .end h2+p{margin-top:20px;font-size:clamp(17px,1.45vw,23px)}
   .go{margin-top:30px}
 }
 @media (min-width:960px){.nav{gap:28px}.links{display:flex;gap:2px;font-size:15px}.menu{display:none}}
@@ -375,7 +378,6 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
   .pl{grid-template-columns:3.6em minmax(0,1fr)}
   .yrs{grid-template-columns:3.6em repeat(3,minmax(0,1fr))}
   .sq{grid-template-columns:repeat(3,1em)}
-  .plan li{min-height:84px;padding:10px 14px}
 }
 @media (hover:hover){.btn:hover{transform:translateY(-1px)}.map a:hover>b{text-decoration:underline;text-underline-offset:5px}.mo:hover svg{transform:translateY(4px)}.faq summary:hover{text-decoration:underline;text-underline-offset:6px}.seg input:hover:not(:checked)+span,.opt input:hover:not(:checked)+span{background:#E6EAF0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.js .pic:not(.seen) [data-r]{opacity:1}}
@@ -399,18 +401,18 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
 <main>
   <section class="hero">
     <div>
-      <h1>定制之前，<br>先对比方案。</h1>
-      <p>企业数据中台，即全公司共用的定制&nbsp;CRM。与在线表格，以及通用&nbsp;CRM、进销存等成品软件相比，各有适用范围，以下逐项对比。</p>
+      <h1>在线表格、<br>成品软件和<br>定制&nbsp;CRM&nbsp;对比</h1>
+      <p><span class="nb">定制&nbsp;CRM&nbsp;与在线表格，</span><wbr>以及通用&nbsp;CRM、进销存等成品软件相比，<wbr><span class="nb">各有适用范围，</span><wbr><span class="nb">以下逐项对比。</span></p>
     </div>
     <!-- 先给答案：一行一个方面，点一行跳到详细说明 -->
     <div class="map">
       <p class="mh"><i></i><b class="p1">在线表格</b><b class="p2">成品软件</b><b class="p3">定制&nbsp;CRM</b></p>
-      <a href="#fit" aria-label="适用：在线表格，起步阶段；成品软件，部分业务；定制 CRM，全公司"><b>适用</b><span class="p1">起步阶段</span><span class="p2">部分业务</span><span class="p3">全公司</span></a>
+      <a href="#fit" aria-label="适用：在线表格，起步阶段；成品软件，一项或几项业务；定制 CRM，全公司"><b>适用</b><span class="p1">起步阶段</span><span class="p2">一项或几项</span><span class="p3">全公司</span></a>
       <a href="#flow" aria-label="流程：在线表格，自行设置；成品软件，标准流程；定制 CRM，按需开发"><b>流程</b><span class="p1">自行设置</span><span class="p2">标准流程</span><span class="p3">按需开发</span></a>
-      <a href="#data" aria-label="数据：在线表格，分表管理；成品软件，各自存放；定制 CRM，集中共用"><b>数据</b><span class="p1">分表管理</span><span class="p2">各自存放</span><span class="p3">集中共用</span></a>
+      <a href="#data" aria-label="数据：在线表格，分表管理；成品软件，多为分开存放；定制 CRM，集中共用"><b>数据</b><span class="p1">分表管理</span><span class="p2"><span class="ww">多为<wbr>分开存放</span></span><span class="p3">集中共用</span></a>
       <a href="#cost" aria-label="费用：在线表格，有免费版；成品软件，按人收费；定制 CRM，整套报价"><b>费用</b><span class="p1">有免费版</span><span class="p2">按人收费</span><span class="p3">整套报价</span></a>
       <a href="#keep" aria-label="升级：在线表格，自行维护；成品软件，统一更新；定制 CRM，持续升级"><b>升级</b><span class="p1">自行维护</span><span class="p2">统一更新</span><span class="p3">持续升级</span></a>
-      <a href="#more" class="mo"><b>其他</b><span>开通、权限、数据存放等</span><svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg></a>
+      <a href="#more" class="mo"><b>其他</b><span>上线时间、权限、数据存放等</span><svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg></a>
     </div>
   </section>
 
@@ -422,7 +424,7 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
     <!-- 绿色是在线表格，橙色是成品软件，蓝色是定制 CRM，全页一致 -->
     <!-- 选三项，看适合哪种方案。判断依据就是下面三条说明，结果对应哪一条就亮哪一条；关掉脚本时只显示说明 -->
     <section class="dep band" id="fit">
-      <div class="hd"><span class="tag">适用情况</span><h2>选择现有情况，<br>查看适合的方案。</h2><p>成品软件可以满足的，无需定制。</p></div>
+      <div class="hd"><span class="tag">适用情况</span><h2>按现有情况，<br>判断适合哪种方案</h2><p>成品软件可以满足的，无需定制。</p></div>
       <div class="pic"><div class="scr pick">
         <div class="top"><b>现有情况</b><span>三项选择</span></div>
         <div class="bd">
@@ -442,8 +444,8 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
       </ul>
     </section>
 
-    <section class="dep" id="flow">
-      <div class="hd"><span class="tag">业务流程</span><h2>业务有自身规则，<br>可按规则开发。</h2></div>
+    <section class="dep only-pic" id="flow">
+      <div class="hd"><span class="tag">业务流程</span><h2>审批和核算规则，<br>定制可按要求开发</h2></div>
       <div class="pic" aria-hidden="true"><div class="scr">
         <div class="top"><b>业务流程</b><span>申请到付款</span></div>
         <div class="bd">
@@ -459,25 +461,25 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
       </ul>
     </section>
 
-    <section class="dep band" id="data">
-      <div class="hd"><span class="tag">数据核算</span><h2>成本和利润，<br>由系统自动核算。</h2></div>
+    <section class="dep band only-pic" id="data">
+      <div class="hd"><span class="tag">数据核算</span><h2>成本和利润，<br>定制可自动核算</h2></div>
       <div class="pic" aria-hidden="true"><div class="scr">
         <div class="top"><b>数据核算</b><span>成本和利润</span></div>
         <div class="bd">
           <div class="pl p1" data-r="1"><em>在线<br>表格</em><div><p class="shs"><span class="sh">订单</span><s></s><span class="sh">收款</span><s></s><span class="sh">付款</span></p><p class="nt">关联和公式自行设置</p></div></div>
           <div class="pl p2" data-r="2"><em>成品<br>软件</em><div class="two"><p><b>通用 CRM</b><span class="chs"><span>客户</span></span></p><p class="a1"><b>进销存</b><span class="chs"><span>库存</span></span></p><p class="a2"><b>财务软件</b><span class="chs"><span>收付款</span></span></p></div></div>
-          <div class="pl p3" data-r="3"><em>定制<br>CRM</em><div><p class="eq"><span class="a1">收入</span><i>−</i><span class="a2">成本</span><i>=</i><span class="hot a3">利润</span></p><p class="bs">企业数据中台</p></div></div>
+          <div class="pl p3" data-r="3"><em>定制<br>CRM</em><div><p class="eq"><span class="a1">收入</span><i>−</i><span class="a2">成本</span><i>=</i><span class="hot a3">利润</span></p><p class="bs">全公司共用数据</p></div></div>
         </div>
       </div></div>
       <ul class="rows">
         <li class="p1"><em class="n"></em><b>在线表格</b><p>跨表关联和核算公式，由企业自行设置。</p></li>
-        <li class="p2"><em class="n"></em><b>成品软件</b><p>客户、库存、财务等数据，分别存放在不同软件中；汇总时需要导出，或在软件之间同步数据。</p></li>
+        <li class="p2"><em class="n"></em><b>成品软件</b><p><span class="nb">使用多个软件时，</span><wbr>客户、库存、财务数据分开存放，<wbr><span class="nb">汇总时需要导出或同步；</span><wbr><span class="nb">ERP&nbsp;可以集中管理，</span><wbr><span class="nb">但按标准流程使用。</span></p></li>
         <li class="p3"><em class="n"></em><b>定制&nbsp;CRM</b><p>订单、收付款、工资集中管理，自动核算成本和利润。</p></li>
       </ul>
     </section>
 
     <section class="dep" id="cost">
-      <div class="hd"><span class="tag">费用对比</span><h2>使用人数增加，<br>定制不另收费。</h2></div>
+      <div class="hd"><span class="tag">费用对比</span><h2>使用人数增加，<br>定制不另收费</h2></div>
       <!-- 费用测算。改价格时一起改：这里写死的数字、下面脚本里的 DEV、报价说明页 -->
       <div class="pic"><div class="scr calc">
         <div class="top"><b>费用测算</b><span>条件可调整</span></div>
@@ -500,12 +502,12 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
       <ul class="rows">
         <li class="p1"><em class="n"></em><b>在线表格</b><p>有免费版；付费版通常按人数收费。</p></li>
         <li class="p2"><em class="n"></em><b>成品软件</b><p>通常按账号、按年收费；安装培训、在原软件上增加功能，可能另外收费。</p></li>
-        <li class="p3"><em class="n"></em><b>定制&nbsp;CRM</b><p>前期投入较高；开发费为一次性费用，服务费从第二年起支付。</p></li>
+        <li class="p3"><em class="n"></em><b>定制&nbsp;CRM</b><p>前期投入较高；开发费为一次性费用，年度服务费从第二年起支付。</p></li>
       </ul>
     </section>
 
-    <section class="dep band" id="keep">
-      <div class="hd"><span class="tag">升级维护</span><h2>业务发生变化，<br>系统持续升级。</h2></div>
+    <section class="dep band only-pic" id="keep">
+      <div class="hd"><span class="tag">升级维护</span><h2>定制每年含<br>12～48&nbsp;项功能升级</h2></div>
       <div class="pic" aria-hidden="true"><div class="scr">
         <div class="top"><b>升级维护</b><span>上线之后</span></div>
         <div class="bd">
@@ -523,23 +525,23 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
     </section>
 
     <section class="dep oth" id="more">
-      <div class="hd"><span class="tag">其他差异</span><h2>更多对比，<br>供选择时参考。</h2></div>
+      <div class="hd"><h2>其他差异</h2></div>
       <div class="ct"><table role="table">
         <thead role="rowgroup"><tr role="row"><td></td><th role="columnheader" scope="col" class="p1">在线表格</th><th role="columnheader" scope="col" class="p2">成品软件</th><th role="columnheader" scope="col" class="p3">定制&nbsp;CRM</th></tr></thead>
         <tbody role="rowgroup">
-          <tr role="row"><th role="rowheader" scope="row">开通时间</th><td role="cell" class="p1" data-p="在线表格">当天可用</td><td role="cell" class="p2" data-p="成品软件">开通即可使用</td><td role="cell" class="p3" data-p="定制 CRM">需要梳理、开发和验收</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">上线时间</th><td role="cell" class="p1" data-p="在线表格">当天可用</td><td role="cell" class="p2" data-p="成品软件">开通即可使用</td><td role="cell" class="p3" data-p="定制 CRM">签约前提供时间安排</td></tr>
           <tr role="row"><th role="rowheader" scope="row">企业配合</th><td role="cell" class="p1" data-p="在线表格">自行搭建和维护</td><td role="cell" class="p2" data-p="成品软件">整理并导入数据</td><td role="cell" class="p3" data-p="定制 CRM">参与梳理流程，确认方案</td></tr>
           <tr role="row"><th role="rowheader" scope="row">使用权限</th><td role="cell" class="p1" data-p="在线表格">可按人员设置行、列权限</td><td role="cell" class="p2" data-p="成品软件">按角色设置，范围取决于版本</td><td role="cell" class="p3" data-p="定制 CRM">按岗位、部门、门店设置</td></tr>
-          <tr role="row"><th role="rowheader" scope="row">数据存放</th><td role="cell" class="p1" data-p="在线表格">通常为服务商的云端</td><td role="cell" class="p2" data-p="成品软件">通常为软件公司的云端</td><td role="cell" class="p3" data-p="定制 CRM">企业名下的云服务器</td></tr>
-          <tr role="row"><th role="rowheader" scope="row">手机使用</th><td role="cell" class="p1" data-p="在线表格">使用配套的&nbsp;APP</td><td role="cell" class="p2" data-p="成品软件">使用软件自带的&nbsp;APP</td><td role="cell" class="p3" data-p="定制 CRM">含手机网页，可增加小程序和&nbsp;APP</td></tr>
-          <tr role="row"><th role="rowheader" scope="row">停止续费</th><td role="cell" class="p1" data-p="在线表格">通常恢复为免费版</td><td role="cell" class="p2" data-p="成品软件">账号到期后通常停用</td><td role="cell" class="p3" data-p="定制 CRM">系统可继续使用</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">数据存放</th><td role="cell" class="p1" data-p="在线表格">通常为服务商的云端</td><td role="cell" class="p2" data-p="成品软件">通常为软件公司的云端</td><td role="cell" class="p3" data-p="定制 CRM">贵公司名下的云服务器</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">手机使用</th><td role="cell" class="p1" data-p="在线表格">使用配套的&nbsp;APP</td><td role="cell" class="p2" data-p="成品软件">使用软件自带的&nbsp;APP</td><td role="cell" class="p3" data-p="定制 CRM">含手机网页；小程序、APP&nbsp;另行报价</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">停止续费</th><td role="cell" class="p1" data-p="在线表格">通常恢复为免费版</td><td role="cell" class="p2" data-p="成品软件">账号到期后通常停用</td><td role="cell" class="p3" data-p="定制 CRM">系统可继续使用，但不再维护和升级</td></tr>
         </tbody>
       </table></div>
     </section>
   </div>
 
   <section class="dep" id="faq">
-    <div class="hd"><span class="tag">常见问题</span><h2>关于方案选择，<br>常见问题解答。</h2></div>
+    <div class="hd"><h2>常见问题</h2></div>
     <div class="faq">
       <details open><summary>已使用&nbsp;Excel&nbsp;或其他软件，数据可以导入吗？</summary><p>可以。能够导出的数据，核对后可以导入新系统。传媒企业案例的数据，即由飞书多维表格迁移。</p></details>
       <details><summary>与&nbsp;ERP&nbsp;有何区别？</summary><p>ERP&nbsp;即企业资源管理软件，管理范围相近，多为成品软件，按标准流程使用；定制&nbsp;CRM&nbsp;按企业流程开发。已有&nbsp;ERP&nbsp;的，通常可以保留，并与新系统同步数据。</p></details>
@@ -548,18 +550,19 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
       <details><summary>成品软件可以二次开发，与定制有何区别？</summary><p>二次开发，即在原软件上修改或增加功能，通常仍需支付账号费；定制按企业流程开发，不按人数收费。</p></details>
       <details><summary>定制后，还能继续使用飞书、企业微信或钉钉吗？</summary><p>可以，日常沟通仍在原软件中进行。需要在这些软件中接收提醒，或用原有账号直接登录新系统的，可以按需开发。</p></details>
       <details><summary>可以使用&nbsp;AI&nbsp;自行开发吗？</summary><p>可以制作简单的工具。涉及多人权限、资金数据时，还需要测试、备份和长期维护。</p></details>
-      <details><summary>更换开发公司后，系统还能使用吗？</summary><p>可以继续使用，数据归企业所有。由其他公司接手开发时，需要源码，可单独报价。</p></details>
+      <details><summary>更换开发公司后，系统还能使用吗？</summary><p>可以继续使用，数据归贵公司所有。由其他公司接手开发时，需要源代码，可单独报价。</p></details>
     </div>
   </section>
 
   <section class="end">
     <div>
-      <h2>列出现有问题，<br>获取选型建议。</h2>
+      <h2>咨询适合的方案</h2>
       <p>初步沟通后，告知是否需要定制，并提供参考价格。</p>
       <div class="go"><a class="btn" href="index.html#talk">微信咨询</a><a href="pricing.html">报价说明</a><a href="cases.html">客户案例</a></div>
     </div>
     <div class="plan">
-      <div class="top"><b>咨询内容</b><span>发到微信后填写</span></div><ul><li style="--c:#8FB4FF">所属行业</li><li style="--c:#8CDCA4">使用人数</li><li style="--c:#FFD23D">现有管理方式</li><li style="--c:#FF8A2B">主要问题</li></ul><button type="button" class="cp" data-t="你好，我想咨询定制 CRM。" aria-live="polite">复制咨询内容</button>
+      <p>咨询时，请说明<wbr><span class="nb">所属行业、使用人数、</span><wbr><span class="nb">现有管理方式和主要问题。</span></p>
+      <button type="button" class="cp" data-t="你好，我想咨询定制 CRM。&#10;所属行业：&#10;使用人数：&#10;现有管理方式：&#10;主要问题：" aria-live="polite">复制咨询内容</button>
     </div>
   </section>
 </main>
@@ -660,7 +663,7 @@ calc.addEventListener('input', draw); draw();
 /* 结尾：点一下，复制要说明的几项，发到微信后填写 */
 const cp = document.querySelector('.cp');
 cp.addEventListener('click', async () => {
-  const t = [cp.dataset.t, ...$$('.plan li').map(e => e.textContent + '：')].join('\n'); let ok = false;
+  const t = cp.dataset.t; let ok = false;
   try { await navigator.clipboard.writeText(t); ok = true } catch { const i = document.createElement('textarea'); i.value = t; i.style.cssText = 'position:fixed;opacity:0'; document.body.append(i); i.select(); try { ok = document.execCommand('copy') } catch {} i.remove() }
   cp.textContent = ok ? '已复制，发到微信后填写' : '未能复制，请在微信中说明以上内容'; setTimeout(() => cp.textContent = '复制咨询内容', 4000);
 });

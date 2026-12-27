@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>系统功能｜【公司名称】</title>
-<meta name="description" content="定制 CRM 的常见功能：销售管理、业务执行、客户服务、财务管理、人事管理、经营分析。全公司共用一套数据，就是企业数据中台，具体功能按企业流程定制。">
+<meta name="description" content="定制 CRM 的常见功能：客户、采购、库存、生产、项目、客户服务、财务、人事和经营分析。全公司共用一套数据，就是企业数据中台，具体功能按企业流程定制。">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F2F4F7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111318'/%3E%3Cpath d='M5 5h13v10H5z' fill='%232A55F0'/%3E%3Cpath d='M18 5h9v10h-9z' fill='%23B9D2FF'/%3E%3Cpath d='M5 15h8v12H5z' fill='%23FFD23D'/%3E%3Cpath d='M13 15h14v12H13z' fill='%23FF5B2E'/%3E%3C/svg%3E">
@@ -39,6 +39,7 @@ a{color:inherit;-webkit-tap-highlight-color:transparent}
 #money,[href="#money"]{--c:#FFD23D;--t:#111318}
 #staff,[href="#staff"]{--c:#FF5B2E;--t:#111318}
 #boss,[href="#boss"]{--c:#fff;--t:#111318}
+#common{--c:#B9D2FF;--t:#111318}
 .kh{--k:#1D3FE0;--kt:#fff}.bj{--k:#86AEFF}.ht{--k:#B9D2FF}.dd{--k:#9FE0F0}.xm{--k:#A9E8CD}.kc{--k:#C6EE9B}
 .sh{--k:#D3E58F}.yy{--k:#8CDCA4}.hk{--k:#FFD23D}.fp{--k:#FFB52E}.fk{--k:#FF8A2B}.gz{--k:#FF5B2E}.bx{--k:#FFEB9C}
 
@@ -233,17 +234,27 @@ fieldset{min-width:0;margin:0;border:0}
 
 /* ---------- 结尾 ---------- */
 .end{padding:var(--sec) var(--m);background:#FFD23D}
-.end p{margin-top:14px;color:#3B3524}
-.plan{margin-top:calc(var(--gap) + 8px);padding:0 8px 8px;border-radius:18px;background:#111318;color:#fff;font-weight:600;font-size:15px}
-.plan ul{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.plan li{min-height:76px;padding:10px 12px;border:2px dashed var(--c);border-radius:10px}
-.cp{display:grid;place-items:center;width:100%;min-height:48px;margin:8px 0 0;padding:0 12px;border:0;border-radius:10px;background:#fff;color:#111318;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.end h2+p{margin-top:14px;color:#3B3524}
+.plan{margin-top:calc(var(--gap) + 8px);padding:16px 18px 18px;border-radius:18px;background:#111318;color:#fff}
+.plan p{line-height:1.7}
+.cp{display:grid;place-items:center;width:100%;min-height:48px;margin:14px 0 0;padding:0 12px;border:0;border-radius:10px;background:#fff;color:#111318;font:inherit;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
 html:not(.js) .cp{display:none}
 .go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:20px}
 .go a:not(.btn){display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px}
 footer{display:flex;flex-wrap:wrap;gap:4px 20px;padding:20px var(--m) calc(20px + env(safe-area-inset-bottom));font-size:14px;line-height:24px;color:var(--fg2)}
 footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
 .sprite{position:absolute;width:0;height:0}
+/* 采购单、生产单、项目任务：名称在左，状态在右 */
+.buy p{display:flex;justify-content:space-between;align-items:center;gap:.5em;min-height:1.9em;white-space:nowrap}
+.buy .v{font-weight:400}
+
+/* ---------- 一栏时图和文字不重复：only-text 只留文字，only-pic 只留图，only-pc 是电脑上才显示的条目；编号离图太远，一起去掉 ---------- */
+@media (max-width:639px),(max-width:959px) and (min-height:521px){
+  .only-text .pic,.rows .only-pc,.rows .n,[data-r]>.n{display:none}
+  .only-pic .rows{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .rows li{grid-template-columns:auto 1fr;gap:0 14px}
+  .rows .only-pc:first-child+li::before{display:none}
+}
 
 /* 手机上看图里的步骤，电脑上左边另有一列可以点 */
 @media (max-width:959px){.js .steps{display:none}}
@@ -260,7 +271,7 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
   :root{--m:max(40px,calc((100vw - 760px)/2));--sec:68px;--gap:32px}
   .hero{padding-top:36px}
   .tag{margin-bottom:14px}
-  .hero p,.end p{margin-top:16px}
+  .hero p,.end h2+p{margin-top:16px}
   .map{grid-template-columns:repeat(3,1fr)}
 }
 /* ---------- 电脑：左边文字，右边界面 ---------- */
@@ -286,6 +297,9 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
   .dep{display:grid;grid-template-rows:1fr auto auto 1fr}
   .hd{grid-area:2/1}
   .rows{grid-area:3/1;margin:26px 0 -14px}
+  #common{min-height:0;padding-top:clamp(56px,6vw,96px);padding-bottom:clamp(56px,6vw,96px)}
+  #common .hd{grid-area:1/1/5/2;align-self:center}
+  #common .rows{grid-area:1/2/5/3;margin:0}
   .pic{grid-area:1/2/5/3;margin:0;align-self:center}
   #whole{grid-template-rows:0 auto auto 1fr}
   #whole .pic{align-self:start}
@@ -300,10 +314,9 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
   .n{width:28px;height:28px;font-size:14px}
   .rows li{grid-template-columns:28px auto 1fr}
   .end{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,55fr);column-gap:4vw;align-items:center;min-height:calc(100vh - 860px)}
-  .plan{margin:0;padding:0 10px 10px;border-radius:22px;font-size:clamp(17px,1.3vw,22px)}
-  .plan ul{gap:10px}
-  .plan li{min-height:clamp(110px,17vh,170px);padding:16px 20px}
-  .end p{margin-top:20px;font-size:clamp(17px,1.45vw,23px)}
+  .plan{margin:0;padding:28px 30px 30px;border-radius:22px;font-size:clamp(17px,1.3vw,22px)}
+  .cp{margin-top:22px}
+  .end h2+p{margin-top:20px;font-size:clamp(17px,1.45vw,23px)}
   .go{margin-top:30px}
 }
 @media (min-width:960px){.nav{gap:28px}.links{display:flex;gap:2px;font-size:15px}.menu{display:none}}
@@ -329,7 +342,6 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
   .tabs a{font-size:15px}
   .rows{margin:12px 0 -9px}
   .rows li{padding:9px 12px;margin:0 -12px;gap:0 10px}
-  .plan li{min-height:84px;padding:10px 14px}
 }
 @media (hover:hover){.btn:hover{transform:translateY(-1px)}.map a:hover svg{transform:translateY(4px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.js .pic:not(.seen) [data-r],.js .pic:not(.seen) .lanes em,.js .pic:not(.seen) .lanes svg{opacity:1}}
@@ -354,22 +366,22 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
 <main>
   <section class="hero">
     <div>
-      <h1>一套系统，<br>管理全公司。</h1>
-      <p>企业数据中台，即全公司共用的定制&nbsp;CRM。以下为常见功能，按管理内容分类；界面均为示意，按企业实际情况定制。</p>
+      <h1>一套系统<br>管理全公司业务</h1>
+      <p><span class="nb">以下为常见功能，</span><wbr><span class="nb">按管理内容分类；</span><wbr><span class="nb">界面均为示意，</span><wbr><span class="nb">按企业实际情况定制。</span></p>
     </div>
     <div class="map">
       <a href="#sales"><b>销售管理<svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg></b><span>客户统一管理</span></a>
-      <a href="#ops"><b>业务执行<svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg></b><span>进度实时掌握</span></a>
+      <a href="#ops"><b>采购与库存<svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg></b><span>项目、生产进度</span></a>
       <a href="#care"><b>客户服务<svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg></b><span>记录随时可查</span></a>
       <a href="#money"><b>财务管理<svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg></b><span>收支有据可查</span></a>
-      <a href="#staff"><b>人事管理<svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg></b><span>薪资自动核算</span></a>
+      <a href="#staff"><b>人事管理<svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg></b><span>工资<wbr><span class="nb">按规则计算</span></span></a>
       <a href="#boss"><b>经营分析<svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg></b><span>数据实时汇总</span></a>
     </div>
   </section>
 
   <!-- 一笔业务从头到尾：选业务类型，逐步看谁操作、哪些岗位自动更新。步骤写在脚本的 FLOW 里；关掉脚本时，只显示下面这份贸易型的步骤 -->
   <section class="dep band" id="whole">
-    <div class="hd"><span class="tag">整体流程</span><h2>一处录入，<br>各部门同步更新。</h2></div>
+    <div class="hd"><span class="tag">整体流程</span><h2>一处录入，<br>各部门同步更新</h2></div>
     <div class="pic"><div class="scr flow">
       <div class="top"><b>业务流程示意</b><span>选择业务类型</span></div>
       <div class="bd">
@@ -390,133 +402,135 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
 
   <div class="deps">
     <nav class="tabs" aria-label="按管理内容查看"><ul>
-      <li><a href="#sales"><span>销售</span></a></li><li><a href="#ops"><span>执行</span></a></li><li><a href="#care"><span>客服</span></a></li><li><a href="#money"><span>财务</span></a></li><li><a href="#staff"><span>人事</span></a></li><li><a href="#boss"><span>经营</span></a></li>
+      <li><a href="#sales"><span>销售</span></a></li><li><a href="#ops"><span>采购</span></a></li><li><a href="#care"><span>客服</span></a></li><li><a href="#money"><span>财务</span></a></li><li><a href="#staff"><span>人事</span></a></li><li><a href="#boss"><span>经营</span></a></li>
     </ul></nav>
 
     <!-- 图里带 data-r 的是一块，数字对应左边第几条；一块可以对应几条 -->
     <section class="dep" id="sales">
-      <div class="hd"><span class="tag">销售管理</span><h2>员工离职，<br>客户不流失。</h2></div>
+      <div class="hd"><span class="tag">销售管理</span><h2>员工离职，<br>客户资料留在公司</h2></div>
       <div class="pic" aria-hidden="true"><div class="scr">
-        <div class="top"><b>企业数据中台</b><span>客户</span></div>
+        <div class="top"><b>客户资料</b></div>
         <div class="bd">
           <div class="cell kh" data-r="1 2"><em class="n">1</em><b>客户</b><div class="g2"><p class="ln">名称<span class="v">客户 A</span></p><p class="ln">负责人<span class="v">销售专员</span></p><p class="ln">来源<span class="v">老客户介绍</span></p><p class="ln">等级<span class="au">自动计算</span></p></div></div>
           <div class="row" data-r="1 2"><em class="n">2</em><div class="bk bj">报价<span class="v">已确认</span></div><svg class="ic a1"><use href="#i-go"/></svg><div class="bk ht">合同<span class="v a2">已签订</span></div><svg class="ic a3"><use href="#i-go"/></svg><div class="bk hk">收款<span class="v a4">待到账</span></div></div>
-          <div class="cell h3" data-r="1 3"><em class="n">3</em><b>跟进</b><p class="ln o"><span class="v">已发送报价</span></p><p class="ln o"><span class="v">等待客户确认</span></p><p class="bell"><svg class="ic"><use href="#i-bell"/></svg>待跟进</p></div>
-          <div class="cell h3" data-r="1 4"><em class="n">4</em><b>联系人</b><p class="ln">姓名<span class="v">联系人 A</span></p><p class="ln">职务<span class="v">采购经理</span></p><p class="ln">电话<span class="hid">••••••</span><svg class="ic"><use href="#i-lock"/></svg></p></div>
+          <div class="cell h3"><b>跟进</b><p class="ln o"><span class="v">已发送报价</span></p><p class="ln o"><span class="v">等待客户确认</span></p><p class="bell"><svg class="ic"><use href="#i-bell"/></svg>待跟进</p></div>
+          <div class="cell h3"><b>联系人</b><p class="ln">姓名<span class="v">联系人 A</span></p><p class="ln">职务<span class="v">采购经理</span></p><p class="ln">电话<span class="hid">••••••</span><svg class="ic"><use href="#i-lock"/></svg></p></div>
         </div>
       </div></div>
       <ol class="rows">
-        <li><em class="n">1</em><b>数据</b><p>客户、联系人、跟进记录、报价、合同和订单，集中归档在客户名下；员工离职后，转交他人跟进。</p></li>
-        <li><em class="n">2</em><b>流程</b><p>报价确认后，直接转为合同或订单；客户等级按成交额计算。</p></li>
-        <li><em class="n">3</em><b>提醒</b><p>待跟进客户、即将到期的合同，在系统内提醒；<wbr>需要手机通知的，<wbr>可增加小程序或&nbsp;APP。</p></li>
-        <li><em class="n">4</em><b>权限</b><p>员工仅查看自己的客户，主管可查看全组；客户电话仅跟进人员、上级可见。</p></li>
+        <li><em class="n">1</em><b>资料</b><p>客户、联系人、跟进记录、报价、合同和订单，<wbr><span class="nb">集中归档在客户名下；</span><wbr><span class="nb">员工离职后，</span><wbr><span class="nb">转交他人跟进。</span></p></li>
+        <li><em class="n">2</em><b>流程</b><p><span class="nb">报价确认后，</span><wbr><span class="nb">直接转为合同或订单；</span><wbr>客户等级按设定的规则计算，<wbr><span class="nb">例如按成交额。</span></p></li>
       </ol>
     </section>
 
     <section class="dep band" id="ops">
-      <div class="hd"><span class="tag">业务执行</span><h2>业务进度，<br>实时掌握。</h2></div>
+      <div class="hd"><span class="tag">采购、库存与项目</span><h2>采购、库存、<wbr>生产和项目进度</h2></div>
       <div class="pic" aria-hidden="true"><div class="scr">
-        <div class="top"><b>企业数据中台</b><span>任务</span></div>
+        <div class="top"><b>采购、库存与项目</b></div>
         <div class="bd">
-          <div class="cell xm kan" data-r="1 3"><em class="n">1</em>
-            <div><b>未开始</b><p class="cd">客户验收<span class="v">员工 A</span></p></div>
-            <div><b>进行中</b><p class="cd">采购物料<span class="v">员工 B</span></p><p class="cd">现场安装<span class="warn">已延期</span></p></div>
-            <div><b>已完成</b><p class="cd">确认方案<span class="v">员工 A</span></p><p class="cd">安排人员<span class="v">员工 C</span></p></div></div>
-          <div class="cell h3" data-r="2"><em class="n">2</em><b>管理规则</b><p class="bell"><svg class="ic a1"><use href="#i-bell"/></svg>超出预算</p><p class="bell a3"><svg class="ic" style="color:inherit"><use href="#i-go"/></svg>上级审批</p><p class="bell"><svg class="ic ok"><use href="#i-ok"/></svg>上一步完成</p><p class="bell a4"><svg style="color:inherit" class="ic"><use href="#i-go"/></svg>通知下一人</p></div>
-          <div class="cell h3" data-r="3"><em class="n">3</em><b>库存</b><div class="lv"><span class="v">商品 A</span><i class="b2" style="--w:88%"></i><span class="v">商品 B</span><i class="lo" style="--w:24%"></i><span class="v">商品 C</span><i class="b2" style="--w:66%"></i></div><p class="bell"><svg class="ic"><use href="#i-bell"/></svg>库存不足</p></div>
-          <div class="cell" data-r="4"><em class="n">4</em><div class="who"><p><svg class="ic ok"><use href="#i-ok"/></svg>本人任务</p><p><svg class="ic"><use href="#i-lock"/></svg>成本和利润</p></div></div>
+          <div class="cell h3 buy" data-r="1"><em class="n">1</em><b>采购单</b><p>商品 B<span class="warn">超出预算</span></p><p>商品 C<span class="v">已下单</span></p><p>商品 D<span class="v">部分到货</span></p></div>
+          <div class="cell h3" data-r="2"><em class="n">2</em><b>库存</b><div class="lv"><span class="v">商品 A</span><i class="b2" style="--w:88%"></i><span class="v">商品 B</span><i class="lo" style="--w:24%"></i><span class="v">商品 C</span><i class="b2" style="--w:66%"></i></div><p class="bell"><svg class="ic"><use href="#i-bell"/></svg>低于安全库存</p></div>
+          <div class="cell h3 buy" data-r="3"><em class="n">3</em><b>生产单</b><p>物料<span class="v">已领用</span></p><p>完工<span class="v">进行中</span></p><p>质检<span class="v">待检验</span></p></div>
+          <div class="cell h3 buy" data-r="4"><em class="n">4</em><b>项目任务</b><p>确认方案<span class="v">已完成</span></p><p>现场安装<span class="warn">已延期</span></p><p>客户验收<span class="v">未开始</span></p></div>
         </div>
       </div></div>
       <ol class="rows">
-        <li><em class="n">1</em><b>数据</b><p>每项任务的负责人、时间安排、进度和完成凭证；采购、生产、库存同步更新。</p></li>
-        <li><em class="n">2</em><b>流程</b><p>管理规则由系统自动执行，例如超出预算，须经上级审批。</p></li>
-        <li><em class="n">3</em><b>提醒</b><p>进度延期、库存不足时，在系统内提醒负责人。</p></li>
-        <li><em class="n">4</em><b>权限</b><p>执行人员、外部协作单位，仅查看本方任务；成本和利润，仅指定人员可见。</p></li>
+        <li><em class="n">1</em><b>采购</b><p>按订单或生产计划生成采购单；<wbr><span class="nb">超出预算的，</span><wbr><span class="nb">由上级审批。</span></p></li>
+        <li><em class="n">2</em><b>库存</b><p>入库、发货、调拨、盘点逐笔记录；<wbr><span class="nb">低于安全库存的，</span><wbr><span class="nb">自动列出。</span></p></li>
+        <li><em class="n">3</em><b>生产</b><p>按产品用料表计算所需物料；<wbr><span class="nb">登记完工和质检。</span></p></li>
+        <li><em class="n">4</em><b>项目</b><p>记录每项任务的负责人、时间、进度和完成凭证。</p></li>
       </ol>
     </section>
 
     <section class="dep" id="care">
-      <div class="hd"><span class="tag">客户服务</span><h2>客户历史记录，<br>集中查询。</h2></div>
+      <div class="hd"><span class="tag">客户服务</span><h2>会员、订单和<wbr>售后记录集中查询</h2></div>
       <div class="pic" aria-hidden="true"><div class="scr">
-        <div class="top"><b>企业数据中台</b><span>客服</span></div>
+        <div class="top"><b>客户服务</b></div>
         <div class="bd">
           <div class="cell h4" data-r="1"><em class="n">1</em><b>客户记录</b><p class="ln">会员资料<span class="v">等级、余额</span></p><p class="ln">购买记录<span class="v">商品、时间</span></p><p class="ln">服务记录<span class="v">内容、人员</span></p><p class="ln">售后进度<span class="v">处理中</span></p></div>
           <div class="tel h2" data-r="2"><em class="n">2</em><b>小程序</b><p class="tap">下单</p><p>预约</p><p>报修</p></div>
-          <div class="cell h4" data-r="2 3"><em class="n">3</em><b>待处理</b><p class="it new"><span class="sm dd">订单</span><span class="v nm">客户 A</span><span class="warn">即将超时</span></p><p class="it"><span class="sm sh">售后</span><span class="v">客户 B</span></p><p class="it"><span class="sm yy">预约</span><span class="v">客户 C</span></p></div>
-          <div class="cell" data-r="4"><em class="n">4</em><div class="who"><p>分公司<span class="sm bx">本单位</span></p><p>总部<span class="sm hk">全部</span></p></div></div>
+          <div class="cell h4"><b>待处理</b><p class="it new"><span class="sm dd">订单</span><span class="v nm">客户 A</span><span class="warn">即将超时</span></p><p class="it"><span class="sm sh">售后</span><span class="v">客户 B</span></p><p class="it"><span class="sm yy">预约</span><span class="v">客户 C</span></p></div>
+          <div class="cell"><div class="who"><p>分公司<span class="sm bx">本单位</span></p><p>总部<span class="sm hk">全部</span></p></div></div>
         </div>
       </div></div>
       <ol class="rows">
-        <li><em class="n">1</em><b>数据</b><p>会员资料、购买和服务记录、售后进度集中查看。</p></li>
-        <li><em class="n">2</em><b>流程</b><p>增加小程序后，客户可自行下单、预约、报修；也可由员工录入。</p></li>
-        <li><em class="n">3</em><b>提醒</b><p>待处理的售后、即将超时的订单，优先显示。</p></li>
-        <li><em class="n">4</em><b>权限</b><p>门店、分公司仅查看本单位数据，总部可查看全部并汇总。</p></li>
+        <li><em class="n">1</em><b>资料</b><p>会员资料、购买和服务记录、售后进度集中查看。</p></li>
+        <li><em class="n">2</em><b>流程</b><p>增加小程序（另行报价）后，<wbr>客户可自行下单、预约、报修；<wbr><span class="nb">也可由员工录入。</span></p></li>
       </ol>
     </section>
 
     <section class="dep band" id="money">
-      <div class="hd"><span class="tag">财务管理</span><h2>每一笔收支，<br>都有据可查。</h2></div>
+      <div class="hd"><span class="tag">财务管理</span><h2>收付款、发票<wbr>和利润核算</h2></div>
       <div class="pic" aria-hidden="true"><div class="scr">
-        <div class="top"><b>企业数据中台</b><span>财务</span></div>
+        <div class="top"><b>财务</b></div>
         <div class="bd">
           <div class="row" data-r="1"><em class="n">1</em><div class="bk hk">收款<span class="v">已到账</span></div><div class="bk fk">付款<span class="v">审批中</span></div><div class="bk bx">报销<span class="v">已付款</span></div><div class="bk fp">发票<span class="v">未收到</span></div></div>
           <div class="cell" data-r="2" style="padding:0"><em class="n">2</em><div class="tb wrap due" style="--n:5"><span>客户</span><span>应收</span><span data-s="−">已收</span><span class="y" data-s="=">未收</span><span>状态</span><u><span class="v">客户 A</span></u><u><i class="b1" style="--w:100%"></i></u><u><i class="b2" style="--w:58%"></i></u><u class="y"><i class="b4 a1" style="--w:42%"></i></u><u><span class="v a1">已到期</span></u><u><span class="v">客户 B</span></u><u><i class="b1" style="--w:82%"></i></u><u><i class="b2" style="--w:36%"></i></u><u class="y"><i class="b4 a2" style="--w:46%"></i></u><u><span class="v a2">未到期</span></u><u><span class="v">客户 C</span></u><u><i class="b1" style="--w:60%"></i></u><u><i class="b2" style="--w:60%"></i></u><u class="y"><span class="v">—</span></u><u><span class="v a3">已结清</span></u></div></div>
-          <div class="cell h3" data-r="3"><em class="n">3</em><p class="bell"><svg class="ic"><use href="#i-bell"/></svg>应收款到期</p><p class="bell"><svg class="ic"><use href="#i-bell"/></svg>发票未收到</p><p class="bell"><svg class="ic"><use href="#i-bell"/></svg>大额付款</p></div>
-          <div class="cell h3" data-r="4"><em class="n">4</em><p class="bell"><svg class="ic ok"><use href="#i-ok"/></svg>提交申请</p><p class="bell"><svg class="ic ok"><use href="#i-ok"/></svg>逐级审批</p><p class="bell"><svg class="ic" style="color:inherit"><use href="#i-go"/></svg>确认付款</p></div>
+          <div class="cell h3"><p class="bell"><svg class="ic"><use href="#i-bell"/></svg>应收款到期</p><p class="bell"><svg class="ic"><use href="#i-bell"/></svg>发票未收到</p><p class="bell"><svg class="ic"><use href="#i-bell"/></svg>大额付款</p></div>
+          <div class="cell h3" data-r="3"><em class="n">3</em><p class="bell"><svg class="ic ok"><use href="#i-ok"/></svg>提交申请</p><p class="bell"><svg class="ic ok"><use href="#i-ok"/></svg>逐级审批</p><p class="bell"><svg class="ic" style="color:inherit"><use href="#i-go"/></svg>确认付款</p></div>
         </div>
       </div></div>
       <ol class="rows">
-        <li><em class="n">1</em><b>数据</b><p>收款、付款、退款、报销和发票，每一笔都可关联合同、订单、项目或部门。</p></li>
-        <li><em class="n">2</em><b>核算</b><p>应收、应付、预收自动核算，定期生成对账单；利润可按订单、项目或门店查看。</p></li>
-        <li><em class="n">3</em><b>提醒</b><p>应收款、应付款到期，发票未收到，大额付款，在系统内提醒。</p></li>
-        <li><em class="n">4</em><b>审批</b><p>申请、审批、付款分步进行，由不同岗位确认；已付款项不能修改。</p></li>
+        <li><em class="n">1</em><b>单据</b><p>收款、付款、退款、报销和发票，<wbr>每一笔都可关联合同、订单、项目或部门。</p></li>
+        <li><em class="n">2</em><b>核算</b><p>应收、应付、预收自动核算，<wbr><span class="nb">定期生成对账单；</span><wbr>利润可按订单、项目或门店查看。<wbr><span class="nb">记账、报税，</span><wbr><span class="nb">仍使用财务软件。</span></p></li>
+        <li><em class="n">3</em><b>付款</b><p>申请、审批、付款由不同岗位确认；<wbr>已付款的单据不能直接修改，<wbr><span class="nb">需要更正的，</span><wbr><span class="nb">另做退款或冲销，</span><wbr><span class="nb">并保留记录。</span></p></li>
       </ol>
     </section>
 
     <section class="dep" id="staff">
-      <div class="hd"><span class="tag">人事管理</span><h2>工资、社保、个税，<br>每月自动核算。</h2></div>
+      <div class="hd"><span class="tag">人事管理</span><h2>工资按规则计算，<br>发放前人工核对</h2></div>
       <div class="pic" aria-hidden="true"><div class="scr">
-        <div class="top"><b>企业数据中台</b><span>工资表</span></div>
+        <div class="top"><b>工资表</b></div>
         <div class="bd">
           <div class="cell" data-r="1"><em class="n">1</em><b>员工档案</b><p class="g4"><span class="sm ht">合同</span><span class="sm dd">考勤</span><span class="sm bx">请假</span><span class="sm yy">调薪</span></p></div>
-          <div class="cell" data-r="2" style="padding:0"><em class="n">2</em><div class="tb wrap" style="--n:6"><span>底薪</span><span data-s="+">提成</span><span data-s="−">请假</span><span data-s="−">社保</span><span data-s="−">个税</span><span class="y" data-s="=">实发</span><u><i class="b1" style="--w:64%"></i></u><u><i class="b2" style="--w:48%"></i></u><u><span class="v">—</span></u><u><i class="b3" style="--w:14%"></i></u><u><i class="b3" style="--w:10%"></i></u><u class="y"><i class="b4 a1" style="--w:88%"></i></u><u><i class="b1" style="--w:76%"></i></u><u><i class="b2" style="--w:20%"></i></u><u><i class="b3" style="--w:12%"></i></u><u><i class="b3" style="--w:16%"></i></u><u><i class="b3" style="--w:8%"></i></u><u class="y"><i class="b4 a2" style="--w:60%"></i></u><u><i class="b1" style="--w:58%"></i></u><u><i class="b2" style="--w:62%"></i></u><u><span class="v">—</span></u><u><i class="b3" style="--w:14%"></i></u><u><i class="b3" style="--w:12%"></i></u><u class="y"><i class="b4 a3" style="--w:94%"></i></u></div></div>
-          <div class="cell h3" data-r="3"><em class="n">3</em><b>即将到期</b><p class="bell"><svg class="ic"><use href="#i-bell"/></svg>试用期</p><p class="bell"><svg class="ic"><use href="#i-bell"/></svg>劳动合同</p><p class="bell"><svg class="ic"><use href="#i-bell"/></svg>社保办理</p></div>
-          <div class="cell h3 gz" data-r="4"><em class="n">4</em><b>查看工资</b><p class="bell"><svg class="ic"><use href="#i-ok"/></svg>指定人员</p><p class="bell"><svg class="ic"><use href="#i-ok"/></svg>员工本人</p><p class="bell"><svg class="ic"><use href="#i-lock"/></svg>其他人员</p></div>
+          <div class="cell" data-r="2" style="padding:0"><em class="n">2</em><div class="tb wrap" style="--n:6"><span>底薪</span><span data-s="+">提成</span><span data-s="+">加班</span><span data-s="−">扣款</span><span data-s="−">代扣</span><span class="y" data-s="=">实发</span><u><i class="b1" style="--w:56%"></i></u><u><i class="b2" style="--w:40%"></i></u><u><i class="b2" style="--w:16%"></i></u><u><span class="v">—</span></u><u><i class="b3" style="--w:24%"></i></u><u class="y"><i class="b4 a1" style="--w:88%"></i></u><u><i class="b1" style="--w:76%"></i></u><u><i class="b2" style="--w:20%"></i></u><u><span class="v">—</span></u><u><i class="b3" style="--w:12%"></i></u><u><i class="b3" style="--w:24%"></i></u><u class="y"><i class="b4 a2" style="--w:60%"></i></u><u><i class="b1" style="--w:58%"></i></u><u><i class="b2" style="--w:50%"></i></u><u><i class="b2" style="--w:12%"></i></u><u><span class="v">—</span></u><u><i class="b3" style="--w:26%"></i></u><u class="y"><i class="b4 a3" style="--w:94%"></i></u></div></div>
+          <div class="cell h3"><b>即将到期</b><p class="bell"><svg class="ic"><use href="#i-bell"/></svg>试用期</p><p class="bell"><svg class="ic"><use href="#i-bell"/></svg>劳动合同</p><p class="bell"><svg class="ic"><use href="#i-bell"/></svg>社保办理</p></div>
+          <div class="cell h3 gz" data-r="3"><em class="n">3</em><b>查看工资</b><p class="bell"><svg class="ic"><use href="#i-ok"/></svg>指定人员</p><p class="bell"><svg class="ic"><use href="#i-ok"/></svg>员工本人</p><p class="bell"><svg class="ic"><use href="#i-lock"/></svg>其他人员</p></div>
         </div>
       </div></div>
       <ol class="rows">
-        <li><em class="n">1</em><b>档案</b><p>一人一份档案，合同、考勤、请假、调薪集中管理。</p></li>
-        <li><em class="n">2</em><b>核算</b><p>计时、计件、提成均可核算；员工入职、调薪、请假后，工资自动重新计算。</p></li>
-        <li><em class="n">3</em><b>提醒</b><p>试用期、合同、证件即将到期，或社保需要办理时，在系统内提醒。</p></li>
-        <li><em class="n">4</em><b>权限</b><p>工资仅指定人员可查看，员工只能查看本人工资条。</p></li>
+        <li><em class="n">1</em><b>档案</b><p><span class="nb">一人一份档案，</span><wbr>合同、考勤、请假、调薪集中管理；<wbr><span class="nb">内容变动后，</span><wbr><span class="nb">工资自动重新计算。</span></p></li>
+        <li><em class="n">2</em><b>核算</b><p>计时、计件、提成均可核算；<wbr>社保、公积金、个税按设定的规则计算，<wbr>申报和缴纳仍在官方平台办理。</p></li>
+        <li><em class="n">3</em><b>权限</b><p><span class="nb">工资仅指定人员可查看，</span><wbr><span class="nb">员工只能查看本人工资条。</span></p></li>
       </ol>
     </section>
 
     <section class="dep band" id="boss">
-      <div class="hd"><span class="tag">经营分析</span><h2>经营数据，<br>实时汇总。</h2></div>
+      <div class="hd"><span class="tag">经营分析</span><h2>销售、收款和支出<wbr>实时汇总</h2></div>
       <div class="pic" aria-hidden="true"><div class="scr">
-        <div class="top"><b>企业数据中台</b><span>经营报表</span></div>
+        <div class="top"><b>经营报表</b></div>
         <div class="bd">
           <div class="row" data-r="1"><em class="n">1</em><div class="bk ht">销售<span class="mb"><s style="--h:45%"></s><s style="--h:60%"></s><s style="--h:52%"></s><s style="--h:78%"></s><s style="--h:100%"></s></span></div><div class="bk hk">收款<span class="mb"><s style="--h:50%"></s><s style="--h:44%"></s><s style="--h:70%"></s><s style="--h:62%"></s><s style="--h:92%"></s></span></div><div class="bk fk">支出<span class="mb"><s style="--h:66%"></s><s style="--h:58%"></s><s style="--h:74%"></s><s style="--h:60%"></s><s style="--h:70%"></s></span></div><div class="bk gz">欠款<span class="mb"><s style="--h:100%"></s><s style="--h:84%"></s><s style="--h:70%"></s><s style="--h:58%"></s><s style="--h:40%"></s></span></div></div>
           <div class="cell" data-r="1 2" style="padding:0"><em class="n">2</em><div class="wrap"><div class="tb" style="--n:4"><span>项目</span><span>收入</span><span data-s="−">成本</span><span class="y" data-s="=">利润</span><u><span class="v">项目 A</span></u><u><i class="b1" style="--w:100%"></i></u><u><i class="b3" style="--w:60%"></i></u><u class="y"><i class="b4" style="--w:40%"></i></u><u><span class="v">项目 B</span></u><u><i class="b1" style="--w:78%"></i></u><u><i class="b3" style="--w:54%"></i></u><u class="y tap"><i class="b4" style="--w:24%"></i></u></div><div class="pop"><span class="a1">对应单据：</span><span class="sm ht a2">合同</span><span class="sm fk a3">付款</span><span class="sm gz a4">工资</span></div></div></div>
-          <div class="cell h3" data-r="3"><em class="n">3</em><b>重要提醒</b><p class="bell"><svg class="ic"><use href="#i-bell"/></svg>大额付款</p><p class="bell"><svg class="ic"><use href="#i-bell"/></svg>逾期欠款</p><p class="bell"><svg class="ic"><use href="#i-bell"/></svg>延期项目</p></div>
-          <div class="cell h3" data-r="4"><em class="n">4</em><b>待审批</b><p class="it2">付款申请<span class="sm yy">同意</span></p><p class="it2">合同<span class="sm yy">同意</span></p><p class="it2">请假<span class="sm yy">同意</span></p></div>
+          <div class="cell h3"><b>重要提醒</b><p class="bell"><svg class="ic"><use href="#i-bell"/></svg>大额付款</p><p class="bell"><svg class="ic"><use href="#i-bell"/></svg>逾期欠款</p><p class="bell"><svg class="ic"><use href="#i-bell"/></svg>延期项目</p></div>
+          <div class="cell h3"><b>待审批</b><p class="it2">付款申请<span class="sm yy">同意</span></p><p class="it2">合同<span class="sm yy">同意</span></p><p class="it2">请假<span class="sm yy">同意</span></p></div>
         </div>
       </div></div>
       <ol class="rows">
-        <li><em class="n">1</em><b>报表</b><p>销售、收款、支出、欠款实时汇总，可按客户、项目、部门或门店查看。</p></li>
-        <li><em class="n">2</em><b>明细</b><p>每个数字都可点开，查看对应的合同、付款等原始单据。</p></li>
-        <li><em class="n">3</em><b>提醒</b><p>大额付款、逾期欠款、延期项目，在系统内提醒。</p></li>
-        <li><em class="n">4</em><b>审批</b><p>待审批事项集中处理，电脑和手机上均可审批。</p></li>
+        <li><em class="n">1</em><b>报表</b><p>销售、收款、支出、欠款实时汇总，<wbr>可按客户、项目、部门或门店查看。</p></li>
+        <li><em class="n">2</em><b>明细</b><p><span class="nb">每个数字都可点开，</span><wbr>查看对应的合同、付款等原始单据。</p></li>
       </ol>
     </section>
   </div>
 
+  <!-- 各部门都有的功能，只在这里写一次 -->
+  <section class="dep" id="common">
+    <div class="hd"><span class="tag">各部门通用</span><h2>提醒、权限和审批</h2></div>
+    <ol class="rows">
+      <li><em class="n">1</em><b>提醒</b><p><span class="nb">到期、逾期、缺货和待办，</span><wbr><span class="nb">在系统内提醒；</span><wbr><span class="nb">需要在手机或办公软件中</span><wbr><span class="nb">接收的，</span><wbr><span class="nb">另行报价。</span></p></li>
+      <li><em class="n">2</em><b>权限</b><p><span class="nb">按岗位、部门、门店设置；</span><wbr><span class="nb">成本、利润和客户电话，</span><wbr><span class="nb">仅指定人员可见；</span><wbr><span class="nb">外部协作单位，</span><wbr>只能查看分配给自己的任务。</p></li>
+      <li><em class="n">3</em><b>审批</b><p><span class="nb">审批级数和金额</span><wbr><span class="nb">按企业规则设置，</span><wbr><span class="nb">电脑和手机上均可审批。</span></p></li>
+    </ol>
+  </section>
+
   <section class="end">
-    <div><h2>以上功能，<br>均可按需定制。</h2>
-    <p>流程步骤、审批权限、数据范围，均按企业要求设置。</p>
+    <div><h2>功能与价位的<wbr>对应关系</h2>
+    <p>客户、合同、订单、项目、审批、收付款、报销、工资和经营报表，<wbr><span class="nb">每个价位都包含。</span><wbr><span class="nb">有采购或库存的，</span><wbr><span class="nb">属于流程较多；</span><wbr><span class="nb">有生产的，</span><wbr><span class="nb">属于流程复杂。</span></p>
     <div class="go"><a class="btn" href="index.html#talk">微信咨询</a><a href="process.html">服务流程</a><a href="pricing.html">报价说明</a></div></div>
-    <div class="plan"><div class="top"><b>咨询内容</b><span>发到微信后填写</span></div><ul><li style="--c:#86AEFF">所属行业</li><li style="--c:#62CE93">使用人数</li><li style="--c:#FFD23D">现有管理方式</li><li style="--c:#FF8A2B">主要问题</li></ul><button type="button" class="cp" data-t="你好，我想咨询定制 CRM。" aria-live="polite">复制咨询内容</button></div>
+    <div class="plan">
+      <p>咨询时，请说明<wbr><span class="nb">所属行业、使用人数、</span><wbr><span class="nb">现有管理方式和主要问题。</span></p>
+      <button type="button" class="cp" data-t="你好，我想咨询定制 CRM。&#10;所属行业：&#10;使用人数：&#10;现有管理方式：&#10;主要问题：" aria-live="polite">复制咨询内容</button>
+    </div>
   </section>
 </main>
 <footer><span>【公司名称】</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">【备案号待填】</a></footer>
@@ -615,7 +629,7 @@ const HUE = {销售: '#2F62F6;#fff', 顾客: '#2F62F6;#fff', 客户: '#2F62F6;#f
 {
   const box = document.querySelector('.flow'), of = s => box.querySelector(s), seg = of('.seg'), lanes = of('.lanes'), now = of('.now'), [back, next] = $$('.stp button', box), list = document.querySelector('.steps');
   const hue = w => { const [k, t] = (HUE[w] || '#FFD23D').split(';'); return `--k:${k}` + (t ? `;--kt:${t}` : '') };
-  let type = '贸易型', i = 0;
+  let type = /[?&]type=production\b/.test(location.search) ? '生产型' : '贸易型', i = 0; // 客户案例页的“生产型”链接到这里
   seg.innerHTML = Object.keys(FLOW).map(t => `<label><input type="radio" name="biz" value="${t}"${t === type ? ' checked' : ''}><span>${t}</span></label>`).join('');
   const draw = () => {
     const {who, step} = FLOW[type], [op, act, note, set] = step[i], all = {};
@@ -645,7 +659,7 @@ const HUE = {销售: '#2F62F6;#fff', 顾客: '#2F62F6;#fff', 客户: '#2F62F6;#f
 /* 结尾：点一下，复制要说明的几项，发到微信后填写 */
 const cp = document.querySelector('.cp');
 cp.addEventListener('click', async () => {
-  const t = [cp.dataset.t, ...$$('.plan li').map(e => e.textContent + '：')].join('\n'); let ok = false;
+  const t = cp.dataset.t; let ok = false;
   try { await navigator.clipboard.writeText(t); ok = true } catch { const i = document.createElement('textarea'); i.value = t; i.style.cssText = 'position:fixed;opacity:0'; document.body.append(i); i.select(); try { ok = document.execCommand('copy') } catch {} i.remove() }
   cp.textContent = ok ? '已复制，发到微信后填写' : '未能复制，请在微信中说明以上内容'; setTimeout(() => cp.textContent = '复制咨询内容', 4000);
 });

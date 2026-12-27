@@ -105,7 +105,7 @@ main{padding-top:var(--nav)}
 .rows p,.oth .hd p{color:var(--fg2)}
 .oth .hd p{margin-top:12px}
 .rows p,.hero p,.hd p,.end p,.fx dd,.map span{word-break:keep-all;overflow-wrap:anywhere}
-.rows wbr,.fx wbr,.ask wbr{display:none}
+.ask wbr{display:none}
 .rows li.on{background:#fff}
 .rows li.on::before,.rows li.on+li::before{opacity:0}
 .n{display:grid;place-items:center;width:25px;height:25px;border:2px solid #111318;border-radius:50%;background:#fff;color:#111318;font:700 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:background-color .2s,color .2s}
@@ -224,11 +224,10 @@ main{padding-top:var(--nav)}
 
 /* ---------- 结尾 ---------- */
 .end{padding:var(--sec) var(--m);background:#FFD23D}
-.end p{margin-top:14px;color:#3B3524}
-.plan{margin-top:calc(var(--gap) + 8px);padding:0 8px 8px;border-radius:18px;background:#111318;color:#fff;font-weight:600;font-size:15px}
-.plan ul{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.plan li{min-height:76px;padding:10px 12px;border:2px dashed var(--c);border-radius:10px}
-.cp{display:grid;place-items:center;width:100%;min-height:48px;margin:8px 0 0;padding:0 12px;border:0;border-radius:10px;background:#fff;color:#111318;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.end h2+p{margin-top:14px;color:#3B3524}
+.plan{margin-top:calc(var(--gap) + 8px);padding:16px 18px 18px;border-radius:18px;background:#111318;color:#fff}
+.plan p{line-height:1.7}
+.cp{display:grid;place-items:center;width:100%;min-height:48px;margin:14px 0 0;padding:0 12px;border:0;border-radius:10px;background:#fff;color:#111318;font:inherit;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
 html:not(.js) .cp{display:none}
 .go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:20px}
 .go a:not(.btn){display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px}
@@ -236,12 +235,20 @@ footer{display:flex;flex-wrap:wrap;gap:4px 20px;padding:20px var(--m) calc(20px 
 footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
 .sprite{position:absolute;width:0;height:0}
 
-@media (max-width:350px){.rows wbr,.fx wbr,.ask wbr{display:inline}.map{grid-template-columns:1fr 0 1fr}.rows p,.fx{font-size:16px}.map b{font-size:21px}.tabs a{font-size:14px}.tabs span{padding:3px 5px}.like li>*{grid-template-columns:92px 1fr}.like span{padding:10px;font-size:14px}.like b{font-size:16px}}
+/* ---------- 一栏时图和文字不重复：only-text 只留文字，only-pic 只留图，only-pc 是电脑上才显示的条目；编号离图太远，一起去掉 ---------- */
+@media (max-width:639px),(max-width:959px) and (min-height:521px){
+  .only-text .pic,.rows .only-pc,.rows .n,[data-r]>.n{display:none}
+  .only-pic .rows{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .rows li{grid-template-columns:auto 1fr;gap:0 14px}
+  .rows .only-pc:first-child+li::before{display:none}
+}
+
+@media (max-width:350px){.ask wbr{display:inline}.deal{gap:.3em}.map{grid-template-columns:1fr 0 1fr}.rows p,.fx{font-size:16px}.map b{font-size:21px}.tabs a{font-size:14px}.tabs span{padding:3px 5px}.like li>*{grid-template-columns:92px 1fr}.like span{padding:10px;font-size:14px}.like b{font-size:16px}}
 @media (min-width:640px) and (max-width:959px) and (min-height:521px){
   :root{--m:max(40px,calc((100vw - 760px)/2));--sec:68px;--gap:32px}
   .hero{padding-top:36px}
   .tag{margin-bottom:14px}
-  .hero p,.oth .hd p,.end p{margin-top:16px}
+  .hero p,.oth .hd p,.end h2+p{margin-top:16px}
   .fx{margin-top:20px}
 }
 /* ---------- 电脑：左边文字，右边界面 ---------- */
@@ -287,10 +294,9 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
   .like span{padding:14px 26px;font-size:clamp(16px,1.25vw,21px)}
   .like b{font-size:clamp(20px,1.65vw,29px)}
   .end{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,55fr);column-gap:4vw;align-items:center}
-  .plan{margin:0;padding:0 10px 10px;border-radius:22px;font-size:clamp(17px,1.3vw,22px)}
-  .plan ul{gap:10px}
-  .plan li{min-height:clamp(110px,17vh,170px);padding:16px 20px}
-  .end p{margin-top:20px;font-size:clamp(17px,1.45vw,23px)}
+  .plan{margin:0;padding:28px 30px 30px;border-radius:22px;font-size:clamp(17px,1.3vw,22px)}
+  .cp{margin-top:22px}
+  .end h2+p{margin-top:20px;font-size:clamp(17px,1.45vw,23px)}
   .go{margin-top:30px}
 }
 @media (min-width:960px){.nav{gap:28px}.links{display:flex;gap:2px;font-size:15px}.menu{display:none}}
@@ -315,9 +321,8 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
   .tabs a{font-size:15px}
   .fx{margin-top:12px}
   .rows li{padding:9px 12px;margin:0 -12px;gap:0 10px}
-  .plan li{min-height:84px;padding:10px 14px}
 }
-@media (hover:hover){.btn:hover{transform:translateY(-1px)}.play:hover .ic{transform:translateX(4px)}.map a:hover svg{transform:translateY(4px)}.like a:hover svg{transform:translateY(-4px)}}
+@media (hover:hover){.btn:hover{transform:translateY(-1px)}.play:hover .ic{transform:translateX(4px)}.map a:hover svg{transform:translateY(4px)}.like a:hover svg{transform:translateY(-4px)}.like a[href*=type]:hover svg{transform:translateX(4px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.js .pic:not(.seen) [data-r]{opacity:1}}
 </style>
 </head>
@@ -343,8 +348,8 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
 <main>
   <section class="hero">
     <div>
-      <h1>行业不同，<br>系统也不同。</h1>
-      <p>企业数据中台，即全公司共用的定制&nbsp;CRM。以下案例均为我们定制开发；为保护客户信息，企业名称不公开，界面均为示意。</p>
+      <h1>四个行业的<br>定制案例</h1>
+      <p>以下案例均为我们定制开发；<wbr><span class="nb">为保护客户信息，</span><wbr><span class="nb">企业名称不公开，</span><wbr><span class="nb">界面均为示意。</span></p>
     </div>
     <div class="map">
       <a href="#media"><b>传媒企业</b><span>200&nbsp;人<wbr>全员使用</span><svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg></a>
@@ -361,7 +366,7 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
 
     <!-- 图里带 data-r 的是一块，数字对应左边第几条 -->
     <section class="dep band" id="media">
-      <div class="hd"><span class="tag">传媒企业</span><h2>部门、项目，<br>分别核算利润。</h2>
+      <div class="hd"><span class="tag">传媒企业</span><h2>按部门和项目<br>核算利润</h2>
         <dl class="fx">
           <div><dt>使用人员</dt><dd>全公司&nbsp;200&nbsp;人</dd></div>
           <div><dt>管理需求</dt><dd>需要分清各部门、各项目的收入和成本</dd></div>
@@ -371,7 +376,7 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
       <div class="pic"><div class="scr">
         <div class="top" aria-hidden="true"><b>传媒企业管理系统</b><span>利润核算</span></div>
         <div class="bd" aria-hidden="true">
-          <div class="cell deal ht" data-r="1"><em class="n">1</em><p class="unit">委托部门<span class="sm fk a2">计入成本</span></p><p class="to">内部价格<svg class="ic a1"><use href="#i-go"/></svg></p><p class="unit">承接部门<span class="sm yy a3">计入收入</span></p></div>
+          <div class="cell deal ht" data-r="1"><em class="n">1</em><p class="unit">委托部门<span class="sm fk a2">计入成本</span></p><p class="to">内部结算价<svg class="ic a1"><use href="#i-go"/></svg></p><p class="unit">承接部门<span class="sm yy a3">计入收入</span></p></div>
           <div class="cell flat" data-r="2"><em class="n">2</em><div class="tb wrap" style="--n:5"><span>部门</span><span>收入</span><span data-s="−">成本</span><span data-s="−">分摊</span><span class="y" data-s="=">利润</span><u><span class="v">部门 A</span></u><u><i class="b1" style="--w:100%"></i></u><u><i class="b3" style="--w:56%"></i></u><u><i class="b3" style="--w:12%"></i></u><u class="y"><i class="b4 g1" style="--w:32%"></i></u><u><span class="v">部门 B</span></u><u><i class="b1" style="--w:82%"></i></u><u><i class="b3" style="--w:30%"></i></u><u><i class="b3" style="--w:12%"></i></u><u class="y"><i class="b4 g2" style="--w:40%"></i></u><u><span class="v">部门 C</span></u><u><i class="b1" style="--w:64%"></i></u><u><i class="b3" style="--w:36%"></i></u><u><i class="b3" style="--w:12%"></i></u><u class="y"><i class="b4 g3" style="--w:16%"></i></u></div><p class="per">每个项目<span class="sm ht">预计毛利</span><span class="sm yy">实际毛利</span></p></div>
           <div class="cell h3" data-r="3"><em class="n">3</em><b>付款申请</b><p class="it2">审批<svg class="ic ok a1"><use href="#i-ok"/></svg></p><p class="it2">审核<svg class="ic ok a2"><use href="#i-ok"/></svg></p><p class="it2">发票<span class="warn a3">未收到</span></p></div>
           <div class="cell h3" data-r="4"><em class="n">4</em><b>工资表</b><p class="it2">请假<span class="au a1">自动计入</span></p><p class="it2">调薪<span class="au a2">自动计入</span></p><p class="it2">个税<span class="au a3">自动计算</span></p></div>
@@ -379,19 +384,19 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
         <a class="play" href="try.html#media">在线体验该案例<svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a>
       </div></div>
       <ol class="rows">
-        <li><em class="n">1</em><b>协作</b><p>部门间委托<wbr>按内部价格结算，双方分别记账。</p></li>
-        <li><em class="n">2</em><b>核算</b><p>每个项目列出预计毛利、实际毛利；公共费用分摊到各部门，每月生成部门利润表。</p></li>
-        <li><em class="n">3</em><b>付款</b><p>审批、审核、付款由不同人员完成，未收到的发票自动列出。</p></li>
-        <li><em class="n">4</em><b>薪资</b><p>请假、调薪自动计入工资，个税和社保由系统计算。</p></li>
+        <li><em class="n">1</em><b>协作</b><p><span class="nb">部门之间的委托，</span><wbr><span class="nb">按内部结算价分别记账。</span></p></li>
+        <li><em class="n">2</em><b>核算</b><p>每个项目列出预计毛利、实际毛利；<wbr><span class="nb">公共费用分摊到各部门，</span><wbr><span class="nb">每月生成部门利润表。</span></p></li>
+        <li><em class="n">3</em><b>付款</b><p>审批、审核、付款由不同人员完成，<wbr><span class="nb">未收到的发票自动列出。</span></p></li>
+        <li><em class="n">4</em><b>工资</b><p><span class="nb">请假、调薪自动计入工资，</span><wbr><span class="nb">个税和社保</span><wbr><span class="nb">按设定的规则计算。</span></p></li>
       </ol>
     </section>
 
     <section class="dep" id="retail">
-      <div class="hd"><span class="tag">连锁零售</span><h2>线上与门店，<br>共用一份库存。</h2>
+      <div class="hd"><span class="tag">连锁零售</span><h2>线上与门店<br>共用一份库存</h2>
         <dl class="fx">
           <div><dt>使用人员</dt><dd>顾客、门店、总部、供应商</dd></div>
           <div><dt>管理需求</dt><dd>线上与门店同时销售，需要统一会员和库存</dd></div>
-          <div><dt>原有数据</dt><dd>沿用原收银软件<wbr>的会员和余额</dd></div>
+          <div><dt>原有数据</dt><dd><span class="nb">会员和余额，</span><wbr><span class="nb">与原收银软件同步</span></dd></div>
         </dl>
       </div>
       <div class="pic"><div class="scr">
@@ -405,15 +410,15 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
         <a class="play" href="try.html#retail">在线体验该案例<svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a>
       </div></div>
       <ol class="rows">
-        <li><em class="n">1</em><b>销售</b><p>小程序与门店收银<wbr>共用库存，会员价、余额通用。</p></li>
-        <li><em class="n">2</em><b>补货</b><p>库存低于下限自动列出，按门店和供应商<wbr>生成采购单。</p></li>
-        <li><em class="n">3</em><b>盘点</b><p>盘点差异、调拨短缺由总部复核，确认后调整库存。</p></li>
-        <li><em class="n">4</em><b>供货</b><p>供应商登录专用平台，确认发货和退货，维护自有库存。</p></li>
+        <li><em class="n">1</em><b>销售</b><p>小程序与门店收银共用库存，<wbr><span class="nb">会员价、余额通用。</span></p></li>
+        <li><em class="n">2</em><b>补货</b><p><span class="nb">库存低于下限自动列出，</span><wbr><span class="nb">按门店和供应商</span><wbr><span class="nb">生成采购单。</span></p></li>
+        <li><em class="n">3</em><b>盘点</b><p>盘点差异、调拨短缺由总部复核，<wbr><span class="nb">确认后调整库存。</span></p></li>
+        <li><em class="n">4</em><b>供货</b><p><span class="nb">供应商登录专用平台，</span><wbr><span class="nb">确认发货和退货，</span><wbr><span class="nb">维护自有库存。</span></p></li>
       </ol>
     </section>
 
     <section class="dep band" id="sports">
-      <div class="hd"><span class="tag">体育场馆</span><h2>会员到场，<br>自动扣除次数。</h2>
+      <div class="hd"><span class="tag">体育场馆</span><h2>预约、到场和次数<br>自动记录</h2>
         <dl class="fx">
           <div><dt>使用人员</dt><dd>会员、教练、门店、总部</dd></div>
           <div><dt>管理需求</dt><dd>次卡、课程种类多，需要准确记录次数和收入</dd></div>
@@ -431,15 +436,15 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
         <a class="play" href="try.html#sports">在线体验该案例<svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a>
       </div></div>
       <ol class="rows">
-        <li><em class="n">1</em><b>预约</b><p>预约时先占用次数，到场后扣除，按时取消则退回。</p></li>
-        <li><em class="n">2</em><b>入场</b><p>会员出示入场码入场；家长可为孩子预约课程、授权入场。</p></li>
-        <li><em class="n">3</em><b>收入</b><p>课程使用后计入收入，未使用的部分<wbr>单独列为预收。</p></li>
-        <li><em class="n">4</em><b>提成</b><p>教练课时费、销售提成自动计算，每月生成对账单。</p></li>
+        <li><em class="n">1</em><b>预约</b><p><span class="nb">预约时先占用次数，</span><wbr><span class="nb">到场后扣除，</span><wbr><span class="nb">按时取消则退回。</span></p></li>
+        <li><em class="n">2</em><b>入场</b><p><span class="nb">会员出示入场码入场；</span><wbr><span class="nb">家长可为孩子预约课程、</span><wbr><span class="nb">授权入场。</span></p></li>
+        <li><em class="n">3</em><b>收入</b><p><span class="nb">课程使用后计入收入，</span><wbr>未使用的部分单独列为预收。</p></li>
+        <li><em class="n">4</em><b>提成</b><p>教练课时费、销售提成自动计算，<wbr><span class="nb">每月生成对账单。</span></p></li>
       </ol>
     </section>
 
     <section class="dep" id="service">
-      <div class="hd"><span class="tag">企业服务</span><h2>收到客户款项，<br>再向人员结算。</h2>
+      <div class="hd"><span class="tag">企业服务</span><h2>客户付款后，<br>再结算项目报酬</h2>
         <dl class="fx">
           <div><dt>使用人员</dt><dd>业务、财务、管理人员</dd></div>
           <div><dt>管理需求</dt><dd>合同多、周期长，需要逐笔对应任务、收款和结算</dd></div>
@@ -457,30 +462,33 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
         <a class="play" href="try.html#service">在线体验该案例<svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a>
       </div></div>
       <ol class="rows">
-        <li><em class="n">1</em><b>合同</b><p>AI&nbsp;读取合同文件<wbr>并填写信息，人工确认后保存。</p></li>
-        <li><em class="n">2</em><b>任务</b><p>周期性合同<wbr>每月自动生成任务；逾期未完成，逐级提醒。</p></li>
-        <li><em class="n">3</em><b>结算</b><p>任务全部完成、收款充足，才能向参与人员结算。</p></li>
-        <li><em class="n">4</em><b>查询</b><p>用一句话查询合同、收款和任务，常用查询可定期生成简报。</p></li>
+        <li><em class="n">1</em><b>合同</b><p>AI&nbsp;读取合同文件并填写信息，<wbr><span class="nb">人工确认后保存。</span></p></li>
+        <li><em class="n">2</em><b>任务</b><p>周期性合同每月自动生成任务；<wbr><span class="nb">逾期未完成，</span><wbr><span class="nb">逐级提醒。</span></p></li>
+        <li><em class="n">3</em><b>结算</b><p>任务全部完成、客户款项到账后，<wbr>才能结算参与人员的项目报酬。</p></li>
+        <li><em class="n">4</em><b>查询</b><p>用一句话查询合同、收款和任务，<wbr><span class="nb">常用查询可定期生成简报。</span></p></li>
       </ol>
     </section>
   </div>
 
   <section class="dep oth" id="others">
-    <div class="hd"><span class="tag">其他行业</span><h2>没有对应行业，<br>同样可以定制。</h2><p>业务类型不同，管理重点不同。<br>带箭头的，可查看相近案例。</p></div>
+    <div class="hd"><span class="tag">其他行业</span><h2>其他行业<wbr>也可以定制</h2><p>业务类型不同，管理重点不同。</p></div>
     <ul class="like">
       <li><a href="#media"><em>项目型<svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></em><span><b>进度、成本、收款</b>工程、设计、广告、咨询</span></a></li>
       <li><a href="#retail"><em>贸易型<svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></em><span><b>采购、库存、对账</b>贸易、批发、零售、电商</span></a></li>
-      <li><div style="--c:#62CE93;--t:#111318"><em>生产型</em><span><b>物料、生产、交付</b>机械、电子、食品、家具</span></div></li>
+      <li><a href="departments.html?type=production#whole" style="--c:#62CE93;--t:#111318"><em>生产型<svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></em><span><b>物料、生产、交付</b>机械、电子、食品、家具</span></a></li>
       <li><a href="#sports"><em>门店型<svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></em><span><b>门店、会员、预约</b>餐饮、培训、美容、健身</span></a></li>
       <li><a href="#service"><em>服务型<svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></em><span><b>派单、记录、续约</b>物业、维保、物流、租赁</span></a></li>
     </ul>
   </section>
 
   <section class="end">
-    <div><h2>说明行业和需求，<br>获取初步建议。</h2>
+    <div><h2>咨询同类系统</h2>
     <p>初步沟通后，告知是否适合定制，并提供参考价格。</p>
     <div class="go"><a class="btn" href="index.html#talk">微信咨询</a><a href="departments.html">系统功能</a><a href="pricing.html">报价说明</a></div></div>
-    <div class="plan"><div class="top"><b>咨询内容</b><span>发到微信后填写</span></div><ul><li style="--c:#86AEFF">所属行业</li><li style="--c:#B9D2FF">使用人数</li><li style="--c:#FFD23D">现有管理方式</li><li style="--c:#FF8A2B">主要问题</li></ul><button type="button" class="cp" data-t="你好，我想咨询定制 CRM。" aria-live="polite">复制咨询内容</button></div>
+    <div class="plan">
+      <p>咨询时，请说明<wbr><span class="nb">所属行业、使用人数、</span><wbr><span class="nb">现有管理方式和主要问题。</span></p>
+      <button type="button" class="cp" data-t="你好，我想咨询定制 CRM。&#10;所属行业：&#10;使用人数：&#10;现有管理方式：&#10;主要问题：" aria-live="polite">复制咨询内容</button>
+    </div>
   </section>
 </main>
 <footer><span>【公司名称】</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">【备案号待填】</a></footer>
@@ -534,7 +542,7 @@ $$('.deps .dep').forEach(dep => {
 /* 结尾：点一下，复制要说明的几项，发到微信后填写 */
 const cp = document.querySelector('.cp');
 cp.addEventListener('click', async () => {
-  const t = [cp.dataset.t, ...$$('.plan li').map(e => e.textContent + '：')].join('\n'); let ok = false;
+  const t = cp.dataset.t; let ok = false;
   try { await navigator.clipboard.writeText(t); ok = true } catch { const i = document.createElement('textarea'); i.value = t; i.style.cssText = 'position:fixed;opacity:0'; document.body.append(i); i.select(); try { ok = document.execCommand('copy') } catch {} i.remove() }
   cp.textContent = ok ? '已复制，发到微信后填写' : '未能复制，请在微信中说明以上内容'; setTimeout(() => cp.textContent = '复制咨询内容', 4000);
 });

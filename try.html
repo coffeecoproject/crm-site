@@ -50,7 +50,7 @@ a{color:inherit;-webkit-tap-highlight-color:transparent}
 /* ---------- 开头：标题、选行业 ---------- */
 main{padding-top:var(--nav)}
 .hero{padding:16px var(--m) var(--sec)}
-h1{font-size:min(34px,8.6vw);line-height:1.3;white-space:nowrap}
+h1{font-size:min(34px,8.15vw);line-height:1.3;white-space:nowrap}
 .say p{margin-top:6px;font-size:16px;color:var(--fg2)}
 .say p,.more p,.end p,.sys p{word-break:keep-all;overflow-wrap:anywhere}
 [data-k="retail"]{--c:#B9D2FF;--t:#111318;--l:#EAF1FF}
@@ -104,7 +104,13 @@ html:not(.js) .pick,html:not(.js) .sys,html:not(.js) .more{display:none}
 .to{flex:none;display:grid;align-content:center;justify-items:center;min-width:88px;min-height:54px;padding:4px 12px;border:0;border-radius:10px;background:#FFD23D;font-weight:600;line-height:1.3;white-space:nowrap}
 .sys .to{color:#111318;font-weight:600}
 .sys .to small{color:#111318}
-.to[hidden]{display:none}
+.to[hidden],.nx[hidden]{display:none}
+/* 做完以后有两个按钮，窄的时候放在下面一行，高度不变 */
+.nx{min-height:44px;padding:0 14px;border:2px solid #fff;border-radius:10px;background:none;white-space:nowrap}
+.sys .nx{font-weight:600}
+.tip.done{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;padding:6px 10px 8px}
+.tip.done p{grid-column:span 2;display:flex}
+.tip.done .to{min-height:44px}
 /* 流程走到哪里：手机上是一排小格，宽的时候写出每一步的名称 */
 .flow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:0 12px 10px;background:#111318}
 .flow li{position:relative;height:5px;border-radius:3px;background:#444B58}
@@ -280,7 +286,7 @@ html:not(.js) .pick,html:not(.js) .sys,html:not(.js) .more{display:none}
 .form dt{color:var(--t2);white-space:nowrap}
 .form dd{font-weight:600}
 .form .ask{grid-template-columns:72px minmax(0,1fr);min-height:78px;background:#FFF7DB}
-.form .ask small{grid-column:2;color:#5E4300}
+.form .ask small{grid-column:2;color:#5E4300;word-break:keep-all}
 .doc.run mark{background:linear-gradient(#CFE0FF,#CFE0FF) no-repeat 0/100% 100%}
 .form div:nth-child(2),.paper p:nth-of-type(2){--d:1}
 .form div:nth-child(3),.paper mark+mark{--d:2}
@@ -297,9 +303,10 @@ html:not(.js) .pick,html:not(.js) .sys,html:not(.js) .more{display:none}
 .tick .ic{width:14px;height:14px;stroke-width:3.6}
 .tick [aria-pressed="true"]{background:var(--g)}
 .tick [aria-pressed="true"] i{border-color:#1F8A52;background:#1F8A52;color:#fff}
-/* 预算：竖线是预算 */
+/* 预算：竖线是预算，上面那行金额贴着竖线 */
 .bud{display:grid;gap:6px;padding:10px 12px;border-radius:10px;background:var(--g)}
 .bud p{display:flex;justify-content:space-between}
+.bud p:first-child{justify-content:flex-end;gap:8px;width:calc(var(--x) + 2.5px);margin-bottom:-6px;padding:0 8px 6px 0;border-right:2.5px solid #111318}
 .bud div{position:relative;display:flex;gap:2px;height:28px;border-radius:6px;background:#DDE4EC}
 .bud i{display:grid;place-items:center;width:var(--w);border-radius:5px;background:#FFB27A;font-size:13px;white-space:nowrap}
 .bud i+i{background:#9DBBFF}
@@ -346,11 +353,10 @@ html:not(.js) .pick,html:not(.js) .sys,html:not(.js) .more{display:none}
 
 /* ---------- 结尾 ---------- */
 .end{padding:var(--sec) var(--m);background:#FFD23D}
-.end p{margin-top:14px;color:#3B3524}
-.plan{margin-top:calc(var(--gap) + 8px);padding:0 8px 8px;border-radius:18px;background:#111318;color:#fff;font-weight:600;font-size:15px}
-.plan ul{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.plan li{min-height:76px;padding:10px 12px;border:2px dashed var(--c);border-radius:10px}
-.cp{display:grid;place-items:center;width:100%;min-height:48px;margin:8px 0 0;padding:0 12px;border:0;border-radius:10px;background:#fff;color:#111318;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.end h2+p{margin-top:14px;color:#3B3524}
+.plan{margin-top:calc(var(--gap) + 8px);padding:16px 18px 18px;border-radius:18px;background:#111318;color:#fff}
+.plan p{line-height:1.7}
+.cp{display:grid;place-items:center;width:100%;min-height:48px;margin:14px 0 0;padding:0 12px;border:0;border-radius:10px;background:#fff;color:#111318;font:inherit;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
 html:not(.js) .cp{display:none}
 .go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:20px}
 .go a:not(.btn){display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px}
@@ -389,6 +395,9 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
   .tip{min-height:62px;padding:8px 12px 8px 14px}
   .tip p{display:flex;align-items:center;gap:12px}
   .tip i{display:none}
+  .tip.done{display:flex;gap:10px;padding:8px 12px 8px 14px}
+  .tip.done p{margin-right:auto}
+  .nx,.tip.done .to{min-height:46px}
   .to{display:flex;align-items:center;gap:6px;min-height:46px;padding:0 16px}
   .sys .to small{font-size:15px;font-weight:600}
   .flow{gap:0;padding:0 12px;background:var(--g);border-bottom:1px solid var(--ln);grid-auto-columns:auto;justify-content:space-between}
@@ -462,13 +471,13 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
   .kpi b{font-size:24px}
   .duo{grid-template-columns:350px minmax(0,1fr);gap:12px 48px}
 }
-@media (max-width:350px){.say p{font-size:15px}.pick b{font-size:15px}.who b{font-size:13px}.view{padding:12px 8px}.act,.alt{padding:0 14px}.top i{display:none}.to{min-width:76px;padding:4px 8px}.sub button{padding:0 7px}.sys{font-size:14px}.sys h2{font-size:17px}.seg button{padding:0 8px}.lk .ic{display:none}.sys th,.sys td{padding-left:3px;padding-right:3px}.facts{grid-template-columns:1fr}.facts div{display:flex;justify-content:space-between;align-items:center;min-height:38px}}
+@media (max-width:350px){.say p,.more{font-size:15px}.pick b{font-size:15px}.who b{font-size:13px}.view{padding:12px 8px}.act,.alt{padding:0 14px}.top i{display:none}.to{min-width:76px;padding:4px 8px}.sub button{padding:0 7px}.sys{font-size:14px}.sys h2{font-size:17px}.seg button{padding:0 8px}.lk .ic{display:none}.sys th,.sys td{padding-left:3px;padding-right:3px}.facts{grid-template-columns:1fr}.facts div{display:flex;justify-content:space-between;align-items:center;min-height:38px}}
 @media (min-width:640px) and (max-width:959px){h1{font-size:44px}.say p{font-size:18px}}
 @media (min-width:640px) and (max-width:959px) and (min-height:521px){
   :root{--m:max(40px,calc((100vw - 760px)/2));--sec:68px;--gap:28px}
   .hero{padding-top:24px}
   .stage{margin-top:22px}
-  .end p{margin-top:16px}
+  .end h2+p{margin-top:16px}
 }
 /* ---------- 电脑 ---------- */
 @media (min-width:960px),(min-width:640px) and (max-height:520px){
@@ -490,10 +499,9 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
   .more{grid-template-columns:auto auto minmax(0,1fr);gap:0 24px}
   .more small{grid-column:auto;text-align:right}
   .end{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,55fr);column-gap:4vw;align-items:center}
-  .plan{margin:0;padding:0 10px 10px;border-radius:22px;font-size:clamp(17px,1.3vw,22px)}
-  .plan ul{gap:10px}
-  .plan li{min-height:clamp(110px,17vh,170px);padding:16px 20px}
-  .end p{margin-top:20px;font-size:clamp(17px,1.45vw,23px)}
+  .plan{margin:0;padding:28px 30px 30px;border-radius:22px;font-size:clamp(17px,1.3vw,22px)}
+  .cp{margin-top:22px}
+  .end h2+p{margin-top:20px;font-size:clamp(17px,1.45vw,23px)}
   .go{margin-top:30px}
 }
 @media (min-width:960px){.nav{gap:28px}.links{display:flex;gap:2px;font-size:15px}.menu{display:none}}
@@ -506,7 +514,6 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
   .hero{padding-top:0}
   .say p{font-size:16px}
   .stage{margin-top:12px}
-  .plan li{min-height:84px;padding:10px 14px}
 }
 @media (hover:hover){.btn:hover{transform:translateY(-1px)}.pick label:hover input:not(:checked)+span,.num button:hover,.seg button:not([aria-pressed="true"]):hover,.alt:hover,.ls button:not([aria-disabled]):hover,.tick button:hover{background:#E7EBF1}.who button:not([aria-pressed="true"]):hover{background:#EEF1F5}.sub button:hover{color:#111318}.kpi button:not([aria-pressed="true"]):hover{border-color:#111318}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
@@ -531,16 +538,16 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
 <main>
   <section class="hero">
     <div class="say">
-      <h1>选择行业，体验系统。</h1>
-      <p>一个岗位操作，其他岗位同步更新，就是企业数据中台。</p>
+      <h1>在线体验四个行业的系统</h1>
+      <p>一个岗位操作，其他岗位同步更新。</p>
     </div>
     <div class="stage">
       <p class="nojs">操作演示需要开启浏览器脚本。<br><a href="cases.html">查看客户案例</a></p>
-      <div class="pick" role="radiogroup" aria-label="选择行业"><label data-k="retail"><input type="radio" name="k" value="retail" checked><span><b>连锁零售</b><small>库存</small></span></label><label data-k="sports"><input type="radio" name="k" value="sports"><span><b>体育场馆</b><small>次数</small></span></label><label data-k="service"><input type="radio" name="k" value="service"><span><b>企业服务</b><small>结算</small></span></label><label data-k="media"><input type="radio" name="k" value="media"><span><b>传媒企业</b><small>利润</small></span></label></div>
+      <div class="pick" role="radiogroup" aria-label="选择行业"><label data-k="retail"><input type="radio" name="k" value="retail" checked><span><b>连锁零售</b><small>库存采购</small></span></label><label data-k="sports"><input type="radio" name="k" value="sports"><span><b>体育场馆</b><small>预约次卡</small></span></label><label data-k="service"><input type="radio" name="k" value="service"><span><b>企业服务</b><small>合同结算</small></span></label><label data-k="media"><input type="radio" name="k" value="media"><span><b>传媒企业</b><small>项目利润</small></span></label></div>
       <!-- 系统界面由脚本生成，四个行业的内容都在脚本开头的 K 里 -->
       <div class="sys" role="region">
         <div class="top"><b></b><i>示例数据</i><button type="button" class="re">重新开始</button></div>
-        <div class="tip"><p><em></em><i></i><span aria-live="polite"></span></p><button type="button" class="to"></button></div>
+        <div class="tip"><p><em></em><i></i><span aria-live="polite"></span></p><button type="button" class="nx" hidden>查看下一个行业</button><button type="button" class="to"></button></div>
         <ol class="flow" aria-label="业务流程"></ol>
         <div class="body">
           <div class="who" role="group" aria-label="切换岗位"></div>
@@ -549,7 +556,7 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
             <div class="page"></div>
           </div>
           <div class="data">
-            <div class="cap"><b>企业数据中台</b><span></span></div>
+            <div class="cap"><b>共用数据</b><span></span></div>
             <dl class="facts"></dl>
             <p class="key2"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>当前岗位无权查看，此处仅供演示</p>
             <div class="cap"><b>操作记录</b></div>
@@ -563,10 +570,13 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
   </section>
 
   <section class="end">
-    <div><h2>规则不同，<br>同样可以定制。</h2>
-    <p>演示仅包含部分功能。正式系统，按企业自己的流程和规则开发。</p>
+    <div><h2>流程和规则，<br>按实际情况定制</h2>
+    <p><span class="nb">演示仅包含部分功能；</span><wbr>其中的小程序和&nbsp;AI&nbsp;读取合同，<wbr><span class="nb">另行报价。</span></p>
     <div class="go"><a class="btn" href="index.html#talk">微信咨询</a><a href="cases.html">客户案例</a><a href="pricing.html">报价说明</a></div></div>
-    <div class="plan"><div class="top"><b>咨询内容</b><span>发到微信后填写</span></div><ul><li style="--c:#86AEFF">所属行业</li><li style="--c:#B9D2FF">使用人数</li><li style="--c:#FFD23D">现有管理方式</li><li style="--c:#FF8A2B">主要问题</li></ul><button type="button" class="cp" data-t="你好，我想咨询定制 CRM。" aria-live="polite">复制咨询内容</button></div>
+    <div class="plan">
+      <p>咨询时，请说明<wbr><span class="nb">所属行业、使用人数、</span><wbr><span class="nb">现有管理方式和主要问题。</span></p>
+      <button type="button" class="cp" data-t="你好，我想咨询定制 CRM。&#10;所属行业：&#10;使用人数：&#10;现有管理方式：&#10;主要问题：" aria-live="polite">复制咨询内容</button>
+    </div>
   </section>
 </main>
 <footer><span>【公司名称】</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">【备案号待填】</a></footer>
@@ -636,10 +646,10 @@ const owe = s => bought(s).reduce((t, p) => t + p.got * 30, 0);
 const poFlow = (s, p) => ch([
   ['开单', '采购', 'f'], ...(p.ask ? [['审批', '总经理', p.st > 1 ? 'f' : 'o']] : []),
   ['发货', '供应商', p.st > 2 ? 'f' : p.st === 2 ? 'o' : ''], ['收货', '店员', p.st > 3 ? 'f' : p.st === 3 ? 'o' : '']]);
-const poInfo = p => [['商品', `商品${_}A，500${_}克`], ['收货门店', `门店${_}A`], ['订购数量', jian(p.q)], ['进货价', yuan(30)]];
+const poInfo = (p, price = '进货价') => [['商品', `商品${_}A，500${_}克`], ['收货门店', `门店${_}A`], ['订购数量', jian(p.q)], [price, yuan(30)]];
 
 const retail = {
-  sys: '连锁零售管理系统', say: '线上与门店，共用一份库存。',
+  sys: '连锁零售管理系统', say: '线上与门店共用一份库存',
   rule: ['采购单审批', [[0, '不需要', '采购单生成后，直接通知供应商。'], [1, '需要', '总经理批准后，再通知供应商。']]],
   who: [
     ['顾客', '小程序', 'xcx', ['mall'], '仅可查看本人的订单和余额', [1, 2, 4, 5]],
@@ -696,7 +706,7 @@ const retail = {
     ship: ['采购订单', s => {
       const p = s.po;
       return !p || p.st < 2 ? none('暂无订单', p && p.st === 1 ? '采购单审批通过后收到' : '总部生成采购单后收到') :
-        hd('采购单', poTag(p), p.no) + kv(p.st === 2 ? poInfo(p) : [...poInfo(p), ['发货数量', jian(p.sent)], ['送货方式', s.by ? '送货上门' : '物流']]) + (p.st === 2 ? fd('发货数量', num(s, 'sent', 1, p.q, '发货数量')) + fd('送货方式', seg(s, 'by', [[0, '物流'], [1, '送货上门']], '送货方式')) + ft(`货款<b>${yuan(s.sent * 30)}</b>`, go('ship', '确认发货')) :
+        hd('采购单', poTag(p), p.no) + kv(p.st === 2 ? poInfo(p, '供货价') : [...poInfo(p, '供货价'), ['发货数量', jian(p.sent)], ['送货方式', s.by ? '送货上门' : '物流']]) + (p.st === 2 ? fd('发货数量', num(s, 'sent', 1, p.q, '发货数量')) + fd('送货方式', seg(s, 'by', [[0, '物流'], [1, '送货上门']], '送货方式')) + ft(`货款<b>${yuan(s.sent * 30)}</b>`, go('ship', '确认发货')) :
           poFlow(s, p));
     }],
     recv: ['收货入库', s => {
@@ -771,7 +781,7 @@ const card = s => `<div class="vc"><p><span>次卡</span><b>可用${_}${ci(10 - 
 const feeRows = s => [[nm('课时费', '', s.fee ? s.std : '暂无课时'), s.fee ? s.std : '暂无课时', yuan(s.fee)], [nm('销售提成', '', `次卡${_}1,000 × 5%`), `次卡${_}1,000${_}元 × 5%`, yuan(50)]];
 
 const sports = {
-  sys: '体育场馆管理系统', say: '会员到场，自动扣除次数。',
+  sys: '体育场馆管理系统', say: '预约、到场和次数自动记录',
   rule: ['教练课时费', [[0, '按节计算', `每节课${_}200${_}元。`], [1, '按人数计算', `到场人数 × 40${_}元。`]]],
   who: [
     ['会员', '小程序', 'yy', ['book', 'mine'], '仅可查看本人的预约和次卡', [3, 4, 5]],
@@ -817,7 +827,7 @@ const sports = {
     }],
     fee: ['课时提成', s => hd(`教练${_}A`, s.bill ? tag('已对账', 'g') : tag('未对账', 'y'), '本月') + tb([['项目'], ['计算方式', 'w'], ['金额', 'r']], feeRows(s), ['合计', '', yuan(coach(s))]) + nt('确认上课后，课时费自动计入。')],
     bill: ['教练对账', s => hd('对账单', s.bill ? tag('已生成', 'g') : s.fee ? tag('待生成', 'y') : '', 'DZ-0001') + kv([['教练', `教练${_}A`], ['上课节数', s.n + _ + '节']]) + tb([['项目'], ['计算方式', 'w'], ['金额', 'r']], feeRows(s), ['合计', '', yuan(coach(s))]) +
-      nt('课时费、提成由系统计算，不需要手工汇总。') + ft(`应发<b>${yuan(coach(s))}</b>`, s.bill ? '' : go('bill', '生成对账单', !s.fee))],
+      nt(`课时费 = ${s.r ? '到场人数 × 40' : '上课节数 × 200'}${_}元；提成 = 次卡销售额 × 5%`) + ft(`应发<b>${yuan(coach(s))}</b>`, s.bill ? '' : go('bill', '生成对账单', !s.fee))],
     income: ['收入报表', s => hd(`会员${_}A${_}次卡`, '', `实收${_}1,000${_}元`) + kpi(s, [['pre', '预收余额', yuan((10 - s.used) * 100)], ['got', '确认收入', yuan(s.used * 100)], ['fee', '教练费用', yuan(coach(s))]]) + src(s, {
       pre: [`预收余额 = 未使用次数 × 每次单价`, tb([['项目'], ['次数', 'r'], ['金额', 'r']], [[nm('次卡实收', `1,000${_}元 ÷ 10${_}次`), ci(10), yuan(1000)], [nm('已使用', `每次${_}100${_}元`), '−' + ci(s.used), '−' + yuan(s.used * 100)]], ['预收余额', ci(10 - s.used), yuan((10 - s.used) * 100)])],
       got: [`确认收入 = 已使用次数 × 每次单价`, tb([['入场记录'], ['次数', 'r'], ['收入', 'r']], [[nm('历次入场'), ci(3), yuan(300)], ...s.in.map(x => [dn(x.no, CLS[x.c][1]), ci(1), yuan(100)])], ['合计', ci(s.used), yuan(s.used * 100)])],
@@ -835,7 +845,7 @@ const sports = {
   }
 };
 
-/* ---------- 企业服务：AI 读取合同，人工确认；任务完成、款项到账，才能向人员结算 ---------- */
+/* ---------- 企业服务：AI 读取合同，人工确认；任务完成、款项到账，才能结算项目报酬 ---------- */
 const DUE = s => s.term * 10000, HAVE = s => s.paid - (s.t ? 2000 : 0) - (s.z ? 6000 : 0);
 const JOB = ['收集客户资料', '完成本期服务', '上传服务成果'];
 const LEFT = s => s.r ? '合同结余' : '可结算余额';
@@ -845,22 +855,22 @@ const people = [[nm(`员工${_}A`, '执行人'), '完成服务', yuan(4000)], [n
 const field = (t, v, from, st) => `<div class="${st || ''}"><dt>${t}</dt><dd>${v}</dd><small>${from}</small></div>`;
 
 const service = {
-  sys: '企业服务管理系统', say: '合同、收款、结算，逐笔对应。',
+  sys: '企业服务管理系统', say: '客户付款后，再结算项目报酬',
   rule: ['结算条件', [[0, '收款后结算', '任务完成、款项到账，才能结算。'], [1, '完成任务即结算', '任务完成即可结算，不等待收款。']]],
   who: [
-    ['业务', '业务部', 'ht', ['draft', 'list'], '不能查看人员结算金额', [4, 5]],
-    ['经办', '服务部', 'dd', ['job', 'list'], '不能查看合同金额和收款', [2, 3, 4, 5]],
+    ['业务', '业务部', 'ht', ['draft', 'list'], '不能查看项目报酬', [4, 5]],
+    ['执行人员', '服务部', 'dd', ['job', 'list'], '不能查看合同金额和收款', [2, 3, 4, 5]],
     ['财务', '财务部', 'hk', ['due', 'list'], '可以查看全部收款和结算', []],
     ['主管', '管理层', 'fk', ['pay', 'cash', 'list'], '可以查看全部数据', []]
   ],
   init: r => ({r, c: 0, term: 0, k1: 0, k2: 0, k3: 0, t: 0, half: 0, paid: 0, z: 0, see: 0}),
   steps: s => [
     ['read', 0, 'draft', '读取合同', `由${_}AI${_}读取合同，自动填写信息。`],
-    ['save', 0, 'draft', '人工确认', '选择付款周期，核对后保存。'],
+    ['save', 0, 'draft', '人工确认', '填写已确认的付款周期，核对后保存。'],
     ['job', 1, 'job', '完成任务', '逐项勾选，提交本期任务。'],
-    ...(s.r ? [['done', 3, 'pay', '人员结算', '任务已完成，办理结算。']] : [['try', 3, 'pay', '申请结算', '办理第' + _ + '1' + _ + '期人员结算。']]),
+    ...(s.r ? [['done', 3, 'pay', '报酬结算', '任务已完成，办理结算。']] : [['try', 3, 'pay', '申请结算', '办理第' + _ + '1' + _ + '期项目报酬结算。']]),
     ['due', 2, 'due', '登记收款', s.paid ? '可结算余额不足，请登记剩余款项。' : '选择到账金额，登记收款。'],
-    ...(s.r ? [] : [['done', 3, 'pay', '人员结算', '条件已满足，确认结算。']]),
+    ...(s.r ? [] : [['done', 3, 'pay', '报酬结算', '条件已满足，确认结算。']]),
     ['see', 3, 'cash', '合同收支', '点击任一数字，查看来源单据。']
   ],
   wait: s => [s.c < 2, s.c > 1 && !s.t, s.c > 1 && s.paid < DUE(s), ready(s) && !s.z],
@@ -871,29 +881,29 @@ const service = {
   page: {
     draft: ['新建合同', s => hd('合同信息', [tag('待读取', 'y'), tag('待确认', 'y'), tag('已生效', 'g')][s.c], s.c > 1 ? 'HT-0001' : '') + `<div class="doc${s.c === 1 ? ' run' : ''}"><div class="paper"><b>服务合同</b><p><mark>甲方：客户${_}A</mark></p><p>第一条，<mark>服务期限${_}12${_}个月</mark>，<mark>每月提供一次服务</mark>。</p><p>第二条，<mark>合同金额${_}120,000${_}元</mark>。</p><p>第三条，<mark class="q">款项按期支付</mark>。</p></div><dl class="form">` +
       (s.c ? field('客户', `客户${_}A`, '来自甲方') + field('服务期限', `12${_}个月`, '来自第一条') + field('服务周期', '每月' + _ + '1' + _ + '期', '来自第一条') + field('合同金额', yuan(120000), '来自第二条') +
-        field('付款周期', s.c > 1 ? (s.term === 3 ? '每季度' : '每月') : seg(s, 'term', [[1, '每月'], [3, '每季度']], '付款周期'), s.c > 1 ? '人工确认' : '第三条未写明，请选择', s.c > 1 ? '' : 'ask') :
+        field('付款周期', s.c > 1 ? (s.term === 3 ? '每季度' : '每月') : seg(s, 'term', [[1, '每月'], [3, '每季度']], '付款周期'), s.c > 1 ? '人工确认' : '第三条未写明付款周期，与客户确认后填写', s.c > 1 ? '' : 'ask') :
         ['客户', '服务期限', '服务周期', '合同金额', '付款周期'].map(t => field(t, '—', '待读取')).join('')) + '</dl></div>' +
       (s.c > 1 ? nt(`已生成${_}12${_}期任务，${12 / s.term}${_}笔应收款。`) : ft(s.c ? `AI${_}填写，人工核对后保存` : '合同文件已上传', s.c ? go('save', '确认保存', !s.term) : go('read', `AI${_}读取合同`)))],
     list: ['合同台账', (s, who, sum1 = n => who === 1 ? LOCK : yuan(n)) => hd('全部合同', tag(`共${_}${s.c > 1 ? 3 : 2}${_}份`)) + tb([['合同'], ['合同金额', 'r w'], ['任务', 'r'], ['已收款', 'r'], ['状态', 'r']], [
       ...(s.c > 1 ? [[nm('HT-0001', `客户${_}A`), sum1(120000), `${s.t ? 1 : 0}/12`, sum1(s.paid), who === 1 ? tag(s.t ? '本期完成' : '进行中', s.t ? 'g' : 'b') : s.paid ? tag('部分收款', 'b') : tag('未收款', 'y')]] : []),
       [nm('HT-0002', `客户${_}B`), sum1(90000), '6/12', sum1(45000), who === 1 ? tag('进行中', 'b') : tag('部分收款', 'b')], [nm('HT-0003', `客户${_}C`), sum1(60000), '12/12', sum1(60000), tag('已完成', 'g')]]) +
-      nt(['业务、经办、财务、主管，使用同一份合同台账。', '任务完成后，合同进度自动更新。', '登记收款后，合同状态自动更新。', '合同、任务、收款和结算，逐笔对应。'][who])],
+      nt(['业务、执行人员、财务和主管，使用同一份合同台账。', '任务完成后，合同进度自动更新。', '登记收款后，合同状态自动更新。', '合同、任务、收款和结算，逐笔对应。'][who])],
     job: ['我的任务', s => s.c < 2 ? none('暂无任务', '合同保存后，自动生成') :
       hd(`第${_}1${_}期服务任务`, s.t ? tag('已完成', 'g') : tag('进行中', 'b'), 'HT-0001') + kv([['客户', `客户${_}A`], ['完成期限', '本月底'], ['执行人', `员工${_}A`], ['审核人', `员工${_}B`]]) +
       `<ul class="tick">${JOB.map((t, i) => { const k = 'k' + (i + 1), v = s[k]; return `<li><button type="button" ${s.t ? 'data-no="任务已经提交。" aria-disabled="true"' : `data-set="${k},${v ? 0 : 1}"`} aria-pressed="${!!v}"><i>${ic('ok')}</i><span>${t}</span></button></li>` }).join('')}</ul>` +
-      nt('逾期未完成，系统逐级提醒经办人、审核人和主管。') + ft(`已完成${_}${s.k1 + s.k2 + s.k3}/3${_}项`, s.t ? '' : go('job', '提交任务', s.k1 + s.k2 + s.k3 < 3))],
+      nt('逾期未完成，系统逐级提醒执行人、审核人和主管。') + ft(`已完成${_}${s.k1 + s.k2 + s.k3}/3${_}项`, s.t ? '' : go('job', '提交任务', s.k1 + s.k2 + s.k3 < 3))],
     due: ['应收款', s => {
       if (s.c < 2) return none('暂无应收款', '合同保存后，自动生成');
       const d = DUE(s), rest = d - s.paid, now = s.half && !s.paid ? d / 2 : rest;
       return hd('收款计划', tag(`共${_}${12 / s.term}${_}笔`), 'HT-0001') + tb([['期次'], ['应收', 'r'], ['已收', 'r'], ['状态', 'r']], [1, 2, 3].map(i => [nm(nth(s, i), i > 1 ? '未到期' : '已到期'), yuan(d), i > 1 ? yuan(0) : yuan(s.paid), i > 1 ? tag('未到期') : rest <= 0 ? tag('已收款', 'g') : s.paid ? tag('部分收款', 'b') : tag('待收款', 'y')])) +
         (rest > 0 ? (s.paid ? '' : fd('到账金额', seg(s, 'half', [[0, '全部到账'], [1, '部分到账']], '到账金额'))) + ft(`本次到账<b>${yuan(now)}</b>`, go('due', '登记收款')) : nt('款项到账后，可结算余额同步增加。'));
     }],
-    pay: ['人员结算', s => {
+    pay: ['报酬结算', s => {
       if (s.c < 2) return none('暂无结算事项', '合同保存后显示');
       const h = HAVE(s);
       return hd(`第${_}1${_}期结算单`, s.z ? tag('已结算', 'g') : ready(s) ? tag('可以结算', 'g') : tag('条件未满足', 'r'), 'JS-0001') +
         ck([[s.t ? 'f' : 'x', '本期任务已完成', s.t ? '已提交' : '未完成'], ...(s.r ? [['o', '款项到账', '当前规则不要求']] : [[s.paid ? 'f' : 'x', '客户款项已到账', '已收' + _ + yuan(s.paid)], [s.z || h >= 6000 ? 'f' : 'x', '余额不少于结算金额', `可结算${_}${yuan(s.z ? h + 6000 : h)}`]])]) +
-        tb([['人员'], ['工作', 'w'], ['结算金额', 'r']], people) + nt(s.r ? '任务完成即可结算，由主管确认。' : `可结算余额 = 已收款 − 直接成本 − 已结算`) + ft(`合计<b>${yuan(6000)}</b>`, s.z ? '' : go('pay', '确认结算', s.ok.try && !ready(s)));
+        tb([['人员'], ['工作', 'w'], ['项目报酬', 'r']], people) + nt(s.r ? '任务完成即可结算，由主管确认。' : `可结算余额 = 已收款 − 直接成本 − 已结算`) + ft(`合计<b>${yuan(6000)}</b>`, s.z ? '' : go('pay', '确认结算', s.ok.try && !ready(s)));
     }],
     cash: ['合同收支', s => hd(`客户${_}A`, '', 'HT-0001') + kpi(s, [['in', '已收款', yuan(s.paid)], ['cost', '直接成本', yuan(s.t ? 2000 : 0)], ['out', '已结算', yuan(s.z ? 6000 : 0)], ['left', LEFT(s), yuan(HAVE(s))]]) + src(s, {
       in: [`已收款 = 财务登记的到账金额合计`, s.paid ? tb([['收款单'], ['期次'], ['金额', 'r']], s.log1.map(([m], i) => [dn('SK-000' + (i + 1)), nth(s, 1), yuan(m)]), ['合计', '', yuan(s.paid)]) : none('暂无收款', '财务登记收款后显示')],
@@ -904,14 +914,14 @@ const service = {
   },
   doc: (s, no) => {
     const of = [['合同', 'HT-0001'], ['客户', `客户${_}A`]];
-    if (no === 'FY-0001') return ['费用单', [...of, ['费用内容', '服务材料'], ['对应任务', `第${_}1${_}期`], ['费用金额', yuan(2000)], ['登记岗位', '经办']]];
+    if (no === 'FY-0001') return ['费用单', [...of, ['费用内容', '服务材料'], ['对应任务', `第${_}1${_}期`], ['费用金额', yuan(2000)], ['登记岗位', '执行人员']]];
     if (no === 'JS-0001') return ['结算单', [...of, ['确认岗位', '主管'], ['确认时间', s.zt]], tb([['人员'], ['工作', 'w'], ['金额', 'r']], people)];
     const [m, t] = s.log1[+no.slice(-1) - 1]; return ['收款单', [...of, ['对应期次', nth(s, 1)], ['到账金额', yuan(m)], ['登记岗位', '财务'], ['登记时间', t]]];
   },
   act: {
     read(s) { s.c = 1; return [`AI${_}已填写${_}4${_}项，1${_}项需人工确认。`, [['AI', '读取合同，填写' + _ + '4' + _ + '项信息']]] },
-    save(s) { if (!s.term) return '付款周期未写明，请选择后再保存。'; s.c = 2; return ['合同已保存，任务和应收款自动生成。', [['业务', `确认保存合同${_}HT-0001`], ['系统', `生成${_}12${_}期任务，${12 / s.term}${_}笔应收款`]]] },
-    job(s) { const n = 3 - s.k1 - s.k2 - s.k3; if (n) return `还有${_}${n}${_}项未完成，请先逐项勾选。`; s.t = 1; return ['本期任务已完成，合同进度同步更新。', [['经办', `提交第${_}1${_}期任务`], ['系统', `计入直接成本${_}${yuan(2000)}`]]] },
+    save(s) { if (!s.term) return '付款周期未填写，请与客户确认后填写。'; s.c = 2; return ['合同已保存，任务和应收款自动生成。', [['业务', `确认保存合同${_}HT-0001`], ['系统', `生成${_}12${_}期任务，${12 / s.term}${_}笔应收款`]]] },
+    job(s) { const n = 3 - s.k1 - s.k2 - s.k3; if (n) return `还有${_}${n}${_}项未完成，请先逐项勾选。`; s.t = 1; return ['本期任务已完成，合同进度同步更新。', [['执行人员', `提交第${_}1${_}期任务`], ['系统', `计入直接成本${_}${yuan(2000)}`]]] },
     due(s) { const d = DUE(s), m = s.half && !s.paid ? d / 2 : d - s.paid; (s.log1 = s.log1 || []).push([m, clock()]); s.paid += m; s.half = 0; if (!s.r && HAVE(s) < 6000 && !s.z) { s.ok.due = 0} else s.ok.due = 1; return [`已登记收款${_}${yuan(m)}。`, [['财务', `登记收款${_}${yuan(m)}`], ...(s.ok.due ? [] : [['系统', '可结算余额不足，暂不能结算']])]] },
     pay(s) {
       s.ok.try = 1;
@@ -923,41 +933,43 @@ const service = {
   }
 };
 
-/* ---------- 传媒企业：部门间按内部价格委托，付款先审批再审核，部门和项目分别核算 ---------- */
+/* ---------- 传媒企业：部门间按内部结算价委托，付款先审批、再审核，由出纳付款；部门和项目分别核算 ---------- */
 const PLAN = 35000, inner = s => s.w > 1 ? s.price : 0, outer = s => s.p > 3 ? s.amt : 0;
 const room = s => PLAN - inner(s) - s.amt;
 const WT = [['待委托', ''], ['待承接', 'y'], ['已承接', 'g']], FK = [['', ''], ['待审批', 'y'], ['待审核', 'y'], ['待付款', 'b'], ['已付款', 'g']];
-const payFlow = s => ch([['申请', '项目经理', 'f'], ...(s.ask ? [['审批', '总经理', s.p > 1 ? 'f' : 'o']] : []), ['审核', '财务', s.p > 2 ? 'f' : s.p === 2 ? 'o' : ''], ['付款', '出纳', s.p > 3 ? 'f' : '']]);
+const payFlow = s => ch([['申请', '项目经理', 'f'], ...(s.ask ? [['审批', '总经理', s.p > 1 ? 'f' : 'o']] : []), ['审核', '财务', s.p > 2 ? 'f' : s.p === 2 ? 'o' : ''], ['付款', '出纳', s.p > 3 ? 'f' : s.p === 3 ? 'o' : '']]);
 const payInfo = s => [['项目', `项目${_}A`], ['收款方', `供应商${_}A`], ['费用类型', '场地费用'], ['付款金额', yuan(s.amt)]];
 const asked = s => s.r ? room(s) < 0 : true;
 
 const media = {
-  sys: '传媒企业管理系统', say: '部门、项目，分别核算利润。',
+  sys: '传媒企业管理系统', say: '按部门和项目核算利润',
   rule: ['付款审批', [[0, '全部审批', '所有付款，均须总经理批准。'], [1, '超出预算才审批', '预算以内的付款，直接由财务审核。']]],
   who: [
     ['项目经理', '业务部', 'xm', ['proj', 'pay'], '不能查看其他部门的收入', [4]],
     ['制作部', '部门负责人', 'dd', ['job'], '不能查看项目收入和毛利', [0, 2, 3, 5]],
-    ['财务', '财务部', 'fk', ['audit', 'inv'], '可以查看全部收支', []],
+    ['财务', '财务部', 'hk', ['audit', 'inv'], '可以查看全部收支', []],
+    ['出纳', '财务部', 'fk', ['cash'], '不能审核付款，不能查看项目利润', [0, 1, 3, 4]],
     ['总经理', '管理层', 'bb', ['gain', 'dept', 'appr'], '可以查看全部数据', []]
   ],
   init: r => ({r, w: 0, price: 18000, amt: 12000, inv: 0, p: 0, ask: 0, see: 0}),
   steps: s => [
-    ['proj', 0, 'proj', '内部委托', '选择内部价格，发起委托。'],
+    ['proj', 0, 'proj', '内部委托', '选择内部结算价，发起委托。'],
     ['job', 1, 'job', '部门承接', '核对委托内容，确认承接。'],
     ['pay', 0, 'pay', '付款申请', '选择付款金额，提交申请。'],
-    ...(s.p ? s.ask : asked(s)) ? [['appr', 3, 'appr', '付款审批', '核对项目预算，批准付款。']] : [],
+    ...(s.p ? s.ask : asked(s)) ? [['appr', 4, 'appr', '付款审批', '核对项目预算，批准付款。']] : [],
     ['audit', 2, 'audit', '付款审核', '查看核对结果，审核付款。'],
-    ['see', 3, 'gain', '项目利润', '点击任一数字，查看来源单据。']
+    ['cash', 3, 'cash', '出纳付款', '核对收款方和金额，确认付款。'],
+    ['see', 4, 'gain', '项目利润', '点击任一数字，查看来源单据。']
   ],
-  wait: s => [0, s.w === 1, s.p === 2, s.p === 1],
+  wait: s => [0, s.w === 1, s.p === 2, s.p === 3, s.p === 1],
   facts: s => [
     ['项目收入', yuan(100000)], ['内部成本', yuan(inner(s))], ['外部成本', yuan(outer(s))],
     ['项目毛利', yuan(100000 - inner(s) - outer(s))], ['制作部收入', yuan(inner(s))], ['待收发票', (s.p > 3 && !s.inv ? 1 : 0) + _ + '张']
   ],
   page: {
     proj: ['项目详情', s => hd(`项目${_}A`, tag('执行中', 'b'), `客户${_}A`) + kv([['项目收入', yuan(100000)], ['预算成本', yuan(PLAN)]]) +
-      tb([['工作内容'], ['负责部门', 'w'], ['内部价格', 'r'], ['状态', 'r']], [[nm('策划', '', '业务部'), '业务部', '—', tag('已完成', 'g')], [nm('拍摄', '', s.w ? '制作部' : '待委托'), s.w ? '制作部' : '待委托', s.w ? yuan(s.price) : '—', tag(...WT[s.w])], [nm('剪辑', '', '业务部'), '业务部', '—', tag('未开始')]]) +
-      (s.w ? nt(s.w > 1 ? '业务部计入成本，制作部计入收入。' : '制作部承接后，双方分别记账。') : fd('承接部门', '<b>制作部</b>') + fd('内部价格', seg(s, 'price', [[15000, '15,000'], [18000, '18,000'], [20000, '20,000']], '内部价格')) + ft(`委托拍摄<b>${yuan(s.price)}</b>`, go('proj', '发起委托')))],
+      tb([['工作内容'], ['负责部门', 'w'], ['内部结算价', 'r'], ['状态', 'r']], [[nm('策划', '', '业务部'), '业务部', '—', tag('已完成', 'g')], [nm('拍摄', '', s.w ? '制作部' : '待委托'), s.w ? '制作部' : '待委托', s.w ? yuan(s.price) : '—', tag(...WT[s.w])], [nm('剪辑', '', '业务部'), '业务部', '—', tag('未开始')]]) +
+      (s.w ? nt(s.w > 1 ? '业务部计入成本，制作部计入收入。' : '制作部承接后，双方分别记账。') : fd('承接部门', '<b>制作部</b>') + fd('内部结算价', seg(s, 'price', [[15000, '15,000'], [18000, '18,000'], [20000, '20,000']], '内部结算价')) + ft(`委托拍摄<b>${yuan(s.price)}</b>`, go('proj', '发起委托')))],
     pay: ['付款申请', s => {
       const x = room(s);
       return s.p ? hd('付款单', tag(...FK[s.p]), 'FK-0001') + kv([...payInfo(s), ['发票', s.inv ? '已收到' : '后补'], ['项目预算', x < 0 ? '超出' + _ + yuan(-x) : '预算以内']]) + payFlow(s) + nt('审批、审核、付款，由不同人员完成。') :
@@ -965,20 +977,23 @@ const media = {
         nt(`预算${_}${PLAN.toLocaleString('en-US')} − 已用${_}${inner(s).toLocaleString('en-US')} − 本次${_}${s.amt.toLocaleString('en-US')} = ${yuan(x)}`) + ft(x < 0 ? '<span class="bad">超出预算，须经总经理批准</span>' : '预算以内', go('pay', '提交申请', s.w < 2));
     }],
     job: ['内部委托', s => !s.w ? none('暂无委托', '业务部发起委托后收到') :
-      hd('委托单', tag(...WT[s.w]), 'WT-0001') + kv([['委托部门', '业务部'], ['所属项目', `项目${_}A`], ['工作内容', '拍摄'], ['内部价格', yuan(s.price)]]) + ch([['委托', '业务部', 'f'], ['承接', '制作部', s.w > 1 ? 'f' : 'o'], ['记账', '系统', s.w > 1 ? 'f' : '']]) +
+      hd('委托单', tag(...WT[s.w]), 'WT-0001') + kv([['委托部门', '业务部'], ['所属项目', `项目${_}A`], ['工作内容', '拍摄'], ['内部结算价', yuan(s.price)]]) + ch([['委托', '业务部', 'f'], ['承接', '制作部', s.w > 1 ? 'f' : 'o'], ['记账', '系统', s.w > 1 ? 'f' : '']]) +
       nt('承接后，业务部计入成本，制作部计入收入。') + (s.w === 1 ? ft('', alt('back', '退回') + go('job', '确认承接')) : '')],
     audit: ['付款审核', s => s.p < 2 ? none('暂无待审核的付款', s.p ? '总经理批准后显示' : '项目经理提交申请后显示') :
       hd('付款单', tag(...FK[s.p]), 'FK-0001') + kv(payInfo(s)) + ck([['f', '项目预算', s.ask ? (room(s) < 0 ? '超出预算，已批准' : '预算以内，已批准') : '预算以内'], ['f', '收款账户', '与合同一致'], ['f', '重复付款', '没有重复'], [s.inv ? 'f' : 'o', '发票', s.inv ? '已收到' : '未收到，付款后提醒']]) + payFlow(s) +
       (s.p === 2 ? ft('系统已自动核对', alt('deny', '退回') + go('audit', '审核通过')) : '')],
+    cash: ['付款办理', s => s.p < 3 ? none('暂无待付款的单据', '财务审核通过后显示') :
+      hd('付款单', tag(...FK[s.p]), 'FK-0001') + kv([...payInfo(s), ['收款账户', '与合同一致'], ['付款方式', '银行转账']]) + payFlow(s) + nt('付款金额以审核通过的单据为准，不能修改。') +
+      (s.p === 3 ? ft(`本次付款<b>${yuan(s.amt)}</b>`, go('cash', '确认付款')) : '')],
     inv: ['待收发票', s => (s.p > 3 ? hd('已付款的费用', tag(s.inv ? '发票已收齐' : `待收${_}1${_}张`, s.inv ? 'g' : 'y')) + tb([['付款单'], ['收款方', 'w'], ['金额', 'r'], ['发票', 'r']], [[nm('FK-0001', '', `供应商${_}A`), `供应商${_}A`, yuan(s.amt), s.inv ? tag('已收到', 'g') : tag('未收到', 'y')]]) + nt('已付款、未收到发票的，自动列出。') + (s.inv ? '' : ft('', go('inv', '登记发票'))) : none('暂无待收发票', '付款后未收到发票的，自动列出'))],
     appr: ['付款审批', s => !s.p ? none('暂无待审批的付款', '项目经理提交申请后显示') : !s.ask ? none('该付款在预算以内', '当前规则不需要总经理审批') :
-      hd('付款单', tag(...FK[s.p]), 'FK-0001') + kv(payInfo(s)) + `<div class="bud${room(s) < 0 ? ' over' : ''}"><p><span>预算成本</span><b>${yuan(PLAN)}</b></p><div><i style="--w:${inner(s) / 400}%">内部</i><i style="--w:${s.amt / 400}%">本次</i><s style="--x:${PLAN / 400}%"></s></div><p><span>批准后剩余</span><b>${yuan(room(s))}</b></p></div>` + payFlow(s) + (s.p === 1 ? ft('', alt('deny', '退回') + go('appr', '批准付款')) : '')],
+      hd('付款单', tag(...FK[s.p]), 'FK-0001') + kv(payInfo(s)) + `<div class="bud${room(s) < 0 ? ' over' : ''}" style="--x:${PLAN / 400}%"><p><span>预算</span><b>${yuan(PLAN)}</b></p><div><i style="--w:${inner(s) / 400}%">内部</i><i style="--w:${s.amt / 400}%">本次</i><s></s></div><p><span>批准后剩余</span><b>${yuan(room(s))}</b></p></div>` + payFlow(s) + (s.p === 1 ? ft('', alt('deny', '退回') + go('appr', '批准付款')) : '')],
     gain: ['项目利润', s => {
       const a = inner(s), b = outer(s), g = 100000 - a - b;
       return hd(`项目${_}A`, tag('执行中', 'b'), `客户${_}A`) + kpi(s, [['in', '项目收入', yuan(100000)], ['a', '内部成本', yuan(a)], ['b', '外部成本', yuan(b)], ['g', '项目毛利', yuan(g)]]) + src(s, {
         in: [`项目收入 = 合同约定的收入`, tb([['合同'], ['客户'], ['金额', 'r']], [[dn('HT-0001'), `客户${_}A`, yuan(100000)]], ['合计', '', yuan(100000)])],
         a: [`内部成本 = 已承接的内部委托合计`, a ? tb([['委托单'], ['承接部门'], ['金额', 'r']], [[dn('WT-0001', '拍摄'), '制作部', yuan(a)]], ['合计', '', yuan(a)]) : none('暂无内部成本', '其他部门承接委托后计入')],
-        b: [`外部成本 = 已付款的外部费用合计`, b ? tb([['付款单'], ['收款方'], ['金额', 'r']], [[dn('FK-0001', '场地费用'), `供应商${_}A`, yuan(b)]], ['合计', '', yuan(b)]) : none('暂无外部成本', '财务审核付款后计入')],
+        b: [`外部成本 = 已付款的外部费用合计`, b ? tb([['付款单'], ['收款方'], ['金额', 'r']], [[dn('FK-0001', '场地费用'), `供应商${_}A`, yuan(b)]], ['合计', '', yuan(b)]) : none('暂无外部成本', '出纳确认付款后计入')],
         g: [`项目毛利 = 项目收入 − 内部成本 − 外部成本`, tb([['项目'], ['预计', 'r'], ['实际', 'r']], [[nm('项目收入'), yuan(100000), yuan(100000)], [nm('项目成本'), '−' + yuan(PLAN), '−' + yuan(a + b)]], ['项目毛利', yuan(100000 - PLAN), yuan(g)])]
       }, media.doc);
     }],
@@ -986,7 +1001,7 @@ const media = {
       [nm('业务部', '', `成本${_}${(a + b).toLocaleString('en-US')}，分摊${_}10,000`), yuan(100000), yuan(a + b), yuan(10000), `<b>${yuan(90000 - a - b)}</b>`], [nm('制作部', '', a ? `成本${_}6,000，分摊${_}4,000` : '暂无收入'), yuan(a), yuan(a ? 6000 : 0), yuan(a ? 4000 : 0), `<b>${yuan(a ? a - 10000 : 0)}</b>`]]) + nt('公共费用分摊到各部门，每月生成部门利润表。') }]
   },
   doc: (s, no) => no === 'HT-0001' ? ['合同', [['客户', `客户${_}A`], ['对应项目', `项目${_}A`], ['合同金额', yuan(100000)], ['负责部门', '业务部']]] :
-    no === 'WT-0001' ? ['委托单', [['工作内容', '拍摄'], ['内部价格', yuan(s.price)], ['委托部门', '业务部，计入成本'], ['承接部门', '制作部，计入收入']], ch([['委托', '业务部', 'f'], ['承接', '制作部', 'f'], ['记账', '系统', 'f']])] :
+    no === 'WT-0001' ? ['委托单', [['工作内容', '拍摄'], ['内部结算价', yuan(s.price)], ['委托部门', '业务部，计入成本'], ['承接部门', '制作部，计入收入']], ch([['委托', '业务部', 'f'], ['承接', '制作部', 'f'], ['记账', '系统', 'f']])] :
     ['付款单', [...payInfo(s), ['发票', s.inv ? '已收到' : '未收到'], ['项目预算', s.ask && room(s) < 0 ? '超出预算，已批准' : '预算以内']], payFlow(s)],
   act: {
     proj(s) { s.w = 1; return ['委托已发起，等待制作部承接。', [['项目经理', `发起委托${_}WT-0001，${yuan(s.price)}`]]] },
@@ -995,7 +1010,8 @@ const media = {
     pay(s) { if (s.w < 2) return '请先完成内部委托，再申请外部付款。'; s.ask = asked(s) ? 1 : 0; s.p = s.ask ? 1 : 2; return [`申请已提交，等待${s.ask ? '总经理审批' : '财务审核'}。`, [['项目经理', `提交付款申请${_}FK-0001`], ['系统', s.ask ? '提交总经理审批' : '预算以内，直接提交财务']]] },
     deny(s) { const by = s.p === 1 ? '总经理' : '财务'; s.p = 0; s.ok.pay = s.ok.appr = 0; return ['申请已退回，由项目经理修改。', [[by, `退回付款申请${_}FK-0001`]]] },
     appr(s) { s.p = 2; return ['已批准，提交财务审核。', [['总经理', `批准付款${_}FK-0001`]]] },
-    audit(s) { s.p = 4; return ['审核通过，出纳已付款。', [['财务', `审核通过${_}FK-0001`], ['出纳', `付款${_}${yuan(s.amt)}`], ...(s.inv ? [] : [['系统', '列入待收发票']])]] },
+    audit(s) { s.p = 3; return ['审核通过，等待出纳付款。', [['财务', `审核通过${_}FK-0001`], ['系统', '提交出纳付款']]] },
+    cash(s) { s.p = 4; return [`已付款${_}${yuan(s.amt)}，项目成本同步更新。`, [['出纳', `确认付款${_}FK-0001，${yuan(s.amt)}`], ['系统', `计入项目${_}A${_}外部成本${s.inv ? '' : '，列入待收发票'}`]]] },
     inv(s) { s.inv = 1; return ['发票已登记。', [['财务', `登记发票，对应${_}FK-0001`]]] }
   }
 };
@@ -1016,7 +1032,7 @@ const K = {retail, sports, service, media}, TILE = {
   xm: ['#A9E8CD', '<rect x="5" y="8" width="12" height="40" rx="2"/><rect x="22" y="8" width="12" height="25" rx="2"/><rect x="39" y="8" width="12" height="33" rx="2"/>']
 };
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const sys = $('.sys'), who = $('.who'), sub = $('.sub'), page = $('.page'), facts = $('.facts'), log = $('.log'), tip = $('.tip'), to = $('.to'), flow = $('.flow'), ruleBox = $('.rule');
+const sys = $('.sys'), who = $('.who'), sub = $('.sub'), page = $('.page'), facts = $('.facts'), log = $('.log'), tip = $('.tip'), to = $('.to'), nx = $('.nx'), flow = $('.flow'), ruleBox = $('.rule');
 /* k 行业，s 单据数据，me 当前岗位，at 当前页面，was 操作前的共用数据 */
 let k, s, me, at, was, list, rule = {}, said, later;
 const next = () => K[k].steps(s).find(x => !s.ok[x[0]]);
@@ -1027,13 +1043,13 @@ const guide = why => {
   clearTimeout(later);
   const all = K[k].steps(s), x = all.find(y => !s.ok[y[0]]), i = all.indexOf(x), [em, text] = [tip.querySelector('em'), tip.querySelector('span')];
   flow.innerHTML = all.map((y, n) => `<li class="${s.ok[y[0]] ? 'f' : y === x ? 'o' : ''}"${y === x ? ' aria-current="step"' : ''}><i>${s.ok[y[0]] ? ic('ok') : n + 1}</i><span>${y[3]}</span></li>`).join('');
-  tip.className = 'tip' + (why ? ' why' : x ? '' : ' done');
+  tip.className = 'tip' + (x ? '' : ' done') + (why ? ' why' : '');
   if (why) play(tip, 'why');
   em.textContent = why ? '提示' : x ? `第${_}${i + 1}/${all.length}${_}步` : '已完成';
   tip.querySelector('i').textContent = !why && x ? x[3] : '';
-  text.textContent = why || (x ? x[4] : '可切换企业规则，再次体验。');
+  text.textContent = why || (x ? x[4] : '换一条规则，流程随之改变。');
   const there = x && me === x[1] && at === x[2];
-  to.hidden = there; to.innerHTML = x ? me === x[1] ? `<small>打开</small>${K[k].page[x[2]][0]}` : `<small>切换到</small>${K[k].who[x[1]][0]}` : `<small>查看</small>下一个行业`;
+  to.hidden = there; nx.hidden = !!x; to.innerHTML = x ? me === x[1] ? `<small>打开</small>${K[k].page[x[2]][0]}` : `<small>切换到</small>${K[k].who[x[1]][0]}` : '切换规则';
   page.classList.toggle('hot', !!there);
 };
 const people2 = () => {
@@ -1082,6 +1098,10 @@ const law = () => {
   const [t, o] = K[k].rule, v = rule[k] || 0;
   ruleBox.innerHTML = `<p><b>企业规则</b><span>${t}</span></p><span class="seg" role="group" aria-label="${t}">${o.map(x => `<button type="button" data-rule="${x[0]}" aria-pressed="${x[0] === v}">${x[1]}</button>`).join('')}</span><p class="why2">${o[v][2]}</p>`;
 };
+const swap = v => {
+  rule[k] = v; start();
+  const [t, o] = K[k].rule; guide(`${t}改为“${o[v][1]}”，流程重新开始。`); later = setTimeout(guide, 3600);
+};
 const open = n => {
   k = n; sys.dataset.k = n; $('.top b').textContent = K[n].sys; sys.setAttribute('aria-label', K[n].sys + '，可以操作');
   $('.more p').textContent = K[n].say; $('.more a').href = $('.more a').dataset.to + '#' + n;
@@ -1092,9 +1112,10 @@ const turn = n => { open(n); play(page, 'in'); history.replaceState(null, '', '#
 sys.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const g = n => b.getAttribute('data-' + n);
-  if (b === to) { const x = next(); if (!x) { const l = Object.keys(K); turn(l[(l.indexOf(k) + 1) % l.length]); const y = $('.pick').getBoundingClientRect().top - parseFloat(getComputedStyle(tip).top) - 10; if (y < 0) scrollBy(0, y); return } goTo(x[1], x[2]); sub.querySelector('[aria-pressed="true"]').focus({preventScroll: true}); upper(); return }
+  if (b === nx) { const l = Object.keys(K); turn(l[(l.indexOf(k) + 1) % l.length]); const y = $('.pick').getBoundingClientRect().top - parseFloat(getComputedStyle(tip).top) - 10; if (y < 0) scrollBy(0, y); return }
+  if (b === to) { const x = next(); x ? goTo(x[1], x[2]) : swap(rule[k] ? 0 : 1); sub.querySelector('[aria-pressed="true"]').focus({preventScroll: true}); upper(); return }
   if (b.className === 're') return start();
-  if (g('rule')) { rule[k] = +g('rule'); const y = ruleBox.getBoundingClientRect().top; start(); guide('规则已切换，流程重新开始。'); later = setTimeout(guide, 2800); ruleBox.querySelector('[aria-pressed="true"]').focus({preventScroll: true}); scrollBy(0, ruleBox.getBoundingClientRect().top - y); return }
+  if (g('rule')) { const y = ruleBox.getBoundingClientRect().top; swap(+g('rule')); ruleBox.querySelector('[aria-pressed="true"]').focus({preventScroll: true}); scrollBy(0, ruleBox.getBoundingClientRect().top - y); return }
   if (g('who')) { goTo(+g('who')); who.children[me].focus({preventScroll: true}); return }
   if (g('at')) { goTo(me, g('at')); [...sub.children].find(x => x.getAttribute('data-at') === at).focus({preventScroll: true}); return }
   if (g('no')) return guide(g('no'));
@@ -1118,7 +1139,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') menu.open = 
 /* 结尾：点一下，复制要说明的几项，发到微信后填写 */
 const cp = document.querySelector('.cp');
 cp.addEventListener('click', async () => {
-  const t = [cp.dataset.t, ...$$('.plan li').map(e => e.textContent + '：')].join('\n'); let ok = false;
+  const t = cp.dataset.t; let ok = false;
   try { await navigator.clipboard.writeText(t); ok = true } catch { const i = document.createElement('textarea'); i.value = t; i.style.cssText = 'position:fixed;opacity:0'; document.body.append(i); i.select(); try { ok = document.execCommand('copy') } catch {} i.remove() }
   cp.textContent = ok ? '已复制，发到微信后填写' : '未能复制，请在微信中说明以上内容'; setTimeout(() => cp.textContent = '复制咨询内容', 4000);
 });

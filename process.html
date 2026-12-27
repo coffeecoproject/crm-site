@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>服务流程｜【公司名称】</title>
-<meta name="description" content="定制 CRM 和企业数据中台的服务流程：沟通需求、梳理流程、方案签约、设计开发、试用上线、长期服务，共六个阶段。每个阶段由企业确认后，再进入下一阶段。">
+<meta name="description" content="定制 CRM 和企业数据中台的服务流程：沟通需求、梳理流程、方案签约、设计开发、试运行上线、年度服务，共六个阶段。每个阶段由客户确认后，再进入下一阶段。">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F2F4F7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111318'/%3E%3Cpath d='M5 5h13v10H5z' fill='%232A55F0'/%3E%3Cpath d='M18 5h9v10h-9z' fill='%23B9D2FF'/%3E%3Cpath d='M5 15h8v12H5z' fill='%23FFD23D'/%3E%3Cpath d='M13 15h14v12H13z' fill='%23FF5B2E'/%3E%3C/svg%3E">
@@ -120,7 +120,7 @@ main{padding-top:var(--nav)}
 /* ---------- 阶段之间：这一阶段的成果，确认后带到下一阶段 ---------- */
 .then{position:relative;display:flex;align-items:center;gap:22px;margin:0 var(--m);padding:16px 0;font-weight:600}
 .then::before{content:"";position:absolute;left:33px;top:-14px;bottom:-14px;border-left:3px dotted #111318}
-.then>span{position:relative;display:grid;align-content:center;width:68px;height:68px;flex:none;padding:0 11px;border:3px solid #111318;border-radius:14px;background:var(--c);color:var(--t,#111318);font-size:16px;line-height:1.35}
+.then>span{position:relative;display:grid;place-content:center;width:68px;height:68px;flex:none;text-align:center;border:3px solid #111318;border-radius:14px;background:var(--c);color:var(--t,#111318);font-size:15px;line-height:1.35}
 .then .gt{position:absolute;right:-13px;bottom:-9px}
 
 /* ---------- 示意图：只用通用的名称和状态 ---------- */
@@ -170,7 +170,7 @@ main{padding-top:var(--nav)}
 .pay span{padding:.28em 0;border-radius:6px;background:var(--k)}
 /* 方案：时间一段接一段 */
 .gan{display:grid;gap:.35em}
-.gan p{display:grid;grid-template-columns:2em 1fr;align-items:center;gap:.8em;white-space:nowrap}
+.gan p{display:grid;grid-template-columns:3em 1fr;align-items:center;gap:.8em;white-space:nowrap}
 .gan p>span{position:relative;height:1.75em;border-radius:6px;background:#EEF1F5}
 .gan s{position:absolute;left:var(--x,0);width:var(--w);top:0;bottom:0;border-radius:6px;background:var(--k)}
 .gan small{position:absolute;right:31%;top:0;font-size:1em;line-height:1.75em}
@@ -214,7 +214,7 @@ main{padding-top:var(--nav)}
 .mr s{height:2em;border-radius:6px;background:#EEF1F5}
 .mr .u{border:2px solid #111318;background:var(--k)}
 .scr .mr .n{right:-18px;top:calc(50% - 12.5px)}
-.mr s:nth-of-type(1){--k:#B9D2FF}.mr s:nth-of-type(2){--k:#62CE93}.mr s:nth-of-type(3){--k:#FFD23D}.mr s:nth-of-type(4){--k:#2F62F6}.mr s:nth-of-type(5){--k:#FFA9C4}.mr s:nth-of-type(6){--k:#fff}
+.mr s:nth-of-type(1){--k:#B9D2FF}.mr s:nth-of-type(2){--k:#62CE93}.mr s:nth-of-type(3){--k:#FFD23D}.mr s:nth-of-type(4){--k:#2F62F6}.mr s:nth-of-type(5){--k:#FFA9C4}.mr s:nth-of-type(6){--k:#FF8A2B}
 
 /* ---------- 清单示例：三条常见流程，看写到多细。单选框压在切换条上，不靠脚本也能切换 ---------- */
 .doc .bd{position:relative}
@@ -281,23 +281,36 @@ main{padding-top:var(--nav)}
 
 /* ---------- 结尾 ---------- */
 .end{padding:var(--sec) var(--m);background:#FFD23D}
-.end p{margin-top:14px;color:#3B3524}
-.plan{margin-top:calc(var(--gap) + 8px);padding:0 8px 8px;border-radius:18px;background:#111318;color:#fff;font-weight:600;font-size:15px}
-.plan ul{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.plan li{min-height:70px;padding:9px 11px;border:2px dashed var(--c);border-radius:10px;white-space:nowrap}
-.plan li:first-child{border-style:solid;background:var(--c);color:#111318}
+.end h2+p{margin-top:14px;color:#3B3524}
+.plan{margin-top:calc(var(--gap) + 8px);padding:16px 18px 18px;border-radius:18px;background:#111318;color:#fff}
+.plan p{line-height:1.7}
+.cp{display:grid;place-items:center;width:100%;min-height:48px;margin:14px 0 0;padding:0 12px;border:0;border-radius:10px;background:#fff;color:#111318;font:inherit;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html:not(.js) .cp{display:none}
 .go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:20px}
 .go a:not(.btn){display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px}
 footer{display:flex;flex-wrap:wrap;gap:4px 20px;padding:20px var(--m) calc(20px + env(safe-area-inset-bottom));font-size:14px;line-height:24px;color:var(--fg2)}
 footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
+.w3 b{min-width:3em}
 .sprite{position:absolute;width:0;height:0}
 
-@media (max-width:350px){.rows p{font-size:16px}.way a>svg{display:none}.way a{gap:0 7px;padding-right:11px}.way b{font-size:19px}.way span{font-size:14px}.lg{left:9px}.faq summary{font-size:16px}.faq p{padding-right:0}}
+/* ---------- 一栏时图和文字不重复：only-text 只留文字，only-pic 只留图，only-pc 是电脑上才显示的条目；编号离图太远，一起去掉 ---------- */
+@media (max-width:639px),(max-width:959px) and (min-height:521px){
+  .only-text .pic,.rows .only-pc,.rows .n,[data-r]>.n{display:none}
+  .only-pic .rows{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .rows li{grid-template-columns:auto 1fr;gap:0 14px}
+  .rows .only-pc:first-child+li::before{display:none}
+  #team .rows li{grid-template-columns:auto 1fr}
+  #team .rows b{min-width:5em}
+  #team .rows p{grid-column:auto}
+}
+
+@media (max-width:374px){.way{--st:16px}.way a{gap:0 8px;padding-left:15px;padding-right:12px}}
+@media (max-width:350px){.way{--st:15px}.rows p{font-size:16px}.way a>svg{display:none}.way a{gap:0 7px;padding-right:11px}.way b{font-size:19px}.way span{font-size:14px}.lg{left:9px}.faq summary{font-size:16px}.faq p{padding-right:0}}
 @media (min-width:640px) and (max-width:959px) and (min-height:521px){
   :root{--m:max(40px,calc((100vw - 760px)/2));--sec:68px;--near:52px;--gap:32px}
   .hero{padding-top:36px}
   .tag{margin-bottom:14px}
-  .hero p,.hd p,.end p{margin-top:16px}
+  .hero p,.hd p,.end h2+p{margin-top:16px}
 }
 /* ---------- 电脑：左边文字，右边图 ---------- */
 @media (min-width:960px),(min-width:640px) and (max-height:520px){
@@ -340,7 +353,7 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
   .then{display:grid;grid-template-columns:1fr auto 1fr;gap:30px;margin:0;padding:22px 0;font-size:clamp(18px,1.6vw,25px)}
   .then::before{left:50%;top:-34px;bottom:auto;height:44px}
   .then::after{content:"";position:absolute;left:50%;bottom:-34px;height:44px;border-left:3px dotted #111318}
-  .then>span{grid-column:2;width:84px;height:84px;padding:0 14px;font-size:20px;border-radius:18px}
+  .then>span{grid-column:2;width:84px;height:84px;font-size:18px;border-radius:18px}
   .then .gt{right:-19px;bottom:-12px}
   .scr{border-radius:22px;padding:7px}
   .scr .top{margin-bottom:7px;border-radius:15px 15px 8px 8px}
@@ -363,10 +376,9 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
   #faq .hd,.faq{grid-area:auto;margin:0}
   .faq summary{min-height:66px;font-size:clamp(18px,1.4vw,23px)}
   .end{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,55fr);column-gap:4vw;align-items:center}
-  .plan{margin:0;padding:0 10px 10px;border-radius:22px;font-size:clamp(17px,1.3vw,22px)}
-  .plan ul{gap:10px}
-  .plan li{min-height:clamp(100px,15vh,150px);padding:14px 18px}
-  .end p{margin-top:20px;font-size:clamp(17px,1.45vw,23px)}
+  .plan{margin:0;padding:28px 30px 30px;border-radius:22px;font-size:clamp(17px,1.3vw,22px)}
+  .cp{margin-top:22px}
+  .end h2+p{margin-top:20px;font-size:clamp(17px,1.45vw,23px)}
   .go{margin-top:30px}
 }
 @media (min-width:960px){.nav{gap:28px}.links{display:flex;gap:2px;font-size:15px}.menu{display:none}}
@@ -398,9 +410,8 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
   .rows li,#team .rows li{padding:9px 12px;margin:0 -12px;gap:0 10px}
   .then::before{top:-16px;height:26px}
   .then::after{bottom:-16px;height:26px}
-  .then>span{width:68px;height:68px;padding:0 11px;font-size:16px}
+  .then>span{width:68px;height:68px;font-size:15px}
   .then .gt{right:-13px;bottom:-9px}
-  .plan li{min-height:72px;padding:9px 12px}
 }
 @media (hover:hover){.btn:hover{transform:translateY(-1px)}.way a:hover>svg{transform:translateY(4px)}.faq summary:hover{text-decoration:underline;text-underline-offset:6px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.js .pic:not(.seen) [data-r],.js .then:not(.seen)>span{opacity:1}}
@@ -424,18 +435,18 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
 <main>
   <section class="hero">
     <div>
-      <h1>每个阶段，<br>由企业确认。</h1>
-      <p>企业数据中台，即全公司共用的定制&nbsp;CRM。从沟通到长期服务，共分六个阶段；每个阶段都有明确成果，确认后再进入下一阶段。</p>
+      <h1>六个阶段，<br>均由贵公司确认</h1>
+      <p>从沟通到上线后的持续升级，<wbr><span class="nb">每个阶段都有明确成果，</span><wbr><span class="nb">确认后再进入下一阶段。</span></p>
     </div>
-    <!-- 左边是阶段，右边是这个阶段的成果；两级之间的对勾是企业确认 -->
+    <!-- 左边是阶段，右边是这个阶段的成果；两级之间的对勾是贵公司确认 -->
     <div class="way">
       <a href="#need" style="--i:0"><em class="no">1</em><b>沟通需求</b><span>参考价格</span><svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg></a>
       <a href="#list" style="--i:1"><em class="gt" aria-hidden="true"><svg class="ic"><use href="#i-ok"/></svg></em><em class="no">2</em><b>梳理流程</b><span>流程清单</span><svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg></a>
       <a href="#deal" style="--i:2"><em class="gt" aria-hidden="true"><svg class="ic"><use href="#i-ok"/></svg></em><em class="no">3</em><b>方案签约</b><span>书面合同</span><svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg></a>
-      <a href="#make" style="--i:3"><em class="gt" aria-hidden="true"><svg class="ic"><use href="#i-ok"/></svg></em><em class="no">4</em><b>设计开发</b><span>试用版本</span><svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg></a>
-      <a href="#live" style="--i:4"><em class="gt" aria-hidden="true"><svg class="ic"><use href="#i-ok"/></svg></em><em class="no">5</em><b>试用上线</b><span>正式系统</span><svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg></a>
-      <a href="#care" style="--i:5"><em class="gt" aria-hidden="true"><svg class="ic"><use href="#i-ok"/></svg></em><em class="no">6</em><b>长期服务</b><span>持续升级</span><svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg><u class="yr" aria-hidden="true"><s style="--k:#DCE8FF">第一年</s><s style="--k:#B9D2FF">第二年</s><s style="--k:#86AEFF">第三年</s><svg class="ic"><use href="#i-go"/></svg></u></a>
-      <div class="lg" aria-hidden="true"><em class="gt"><svg class="ic"><use href="#i-ok"/></svg></em>企业确认</div>
+      <a href="#make" style="--i:3"><em class="gt" aria-hidden="true"><svg class="ic"><use href="#i-ok"/></svg></em><em class="no">4</em><b>设计开发</b><span>试运行版本</span><svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg></a>
+      <a href="#live" style="--i:4"><em class="gt" aria-hidden="true"><svg class="ic"><use href="#i-ok"/></svg></em><em class="no">5</em><b>试运行上线</b><span>正式系统</span><svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg></a>
+      <a href="#care" style="--i:5"><em class="gt" aria-hidden="true"><svg class="ic"><use href="#i-ok"/></svg></em><em class="no">6</em><b>年度服务</b><span>持续升级</span><svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg><u class="yr" aria-hidden="true"><s style="--k:#DCE8FF">第一年</s><s style="--k:#B9D2FF">第二年</s><s style="--k:#86AEFF">第三年</s><svg class="ic"><use href="#i-go"/></svg></u></a>
+      <div class="lg" aria-hidden="true"><em class="gt"><svg class="ic"><use href="#i-ok"/></svg></em>贵公司确认</div>
     </div>
   </section>
 
@@ -445,8 +456,8 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
     </ul></nav>
 
     <!-- 图里带 data-r 的是一块，数字对应左边第几条 -->
-    <section class="dep band" id="need">
-      <div class="hd"><span class="tag">沟通需求</span><h2>是否需要定制，<br>先沟通再判断。</h2></div>
+    <section class="dep band only-text" id="need">
+      <div class="hd"><span class="tag">沟通需求</span><h2>先判断<wbr>是否需要定制</h2></div>
       <div class="pic" aria-hidden="true"><div class="scr">
         <div class="top"><b>沟通需求</b><span>第一阶段</span></div>
         <div class="bd">
@@ -464,8 +475,8 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
 
     <div class="then" style="--c:#B9D2FF"><span>参考<br>价格<em class="gt" aria-hidden="true"><svg class="ic"><use href="#i-ok"/></svg></em></span><p>签订梳理协议、支付梳理费后，开始梳理流程。</p></div>
 
-    <section class="dep" id="list">
-      <div class="hd"><span class="tag">梳理流程</span><h2>逐项梳理业务，<br>形成流程清单。</h2></div>
+    <section class="dep only-text" id="list">
+      <div class="hd"><span class="tag">梳理流程</span><h2>访谈各部门，<br>整理流程清单</h2></div>
       <div class="pic" aria-hidden="true"><div class="scr">
         <div class="top"><b>梳理流程</b><span>第二阶段</span></div>
         <div class="bd">
@@ -476,23 +487,23 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
         </div>
       </div></div>
       <ol class="rows">
-        <li><em class="n">1</em><b>访谈</b><p>与各项业务的负责人沟通，了解实际工作步骤。</p></li>
-        <li><em class="n">2</em><b>资料</b><p>收集正在使用的 Excel&nbsp;表格、纸质单据和报表。</p></li>
-        <li><em class="n">3</em><b>清单</b><p>即需求说明，逐条列出步骤、审批人、权限、报表和计算规则，作为开发和验收依据。</p></li>
-        <li><em class="n">4</em><b>费用</b><p><span class="nb">流程简单 3,000 元，</span><wbr><span class="nb">流程较多 6,000 元，</span><wbr><span class="nb">流程复杂 1 万元；</span><wbr>签约后抵扣开发费。</p></li>
+        <li><em class="n">1</em><b>访谈</b><p><span class="nb">与各项业务的负责人沟通，</span><wbr><span class="nb">了解实际工作步骤。</span></p></li>
+        <li><em class="n">2</em><b>资料</b><p>收集正在使用的&nbsp;Excel&nbsp;表格、纸质单据和报表；<wbr><span class="nb">使用&nbsp;AI&nbsp;工具整理前，</span><wbr><span class="nb">先删除个人信息。</span></p></li>
+        <li><em class="n">3</em><b>清单</b><p><span class="nb">即需求说明书，</span><wbr>逐条列出步骤、审批人、权限、报表和计算规则，<wbr><span class="nb">作为开发和验收依据。</span></p></li>
+        <li><em class="n">4</em><b>费用</b><p><span class="nb">流程简单&nbsp;3,000&nbsp;元，</span><wbr><span class="nb">流程较多&nbsp;6,000&nbsp;元，</span><wbr><span class="nb">流程复杂&nbsp;10,000&nbsp;元。</span><wbr><span class="nb">签约后抵扣开发费；</span><wbr><span class="nb">不签约的不退还，</span><wbr><span class="nb">流程清单归贵公司所有。</span></p></li>
       </ol>
     </section>
 
     <!-- 清单示例：三条流程都写在这里，切换只靠单选框和样式 -->
     <section class="dep band" id="sample" data-tab="list">
-      <div class="hd"><span class="tag">清单示例</span><h2>每条流程，<br>写到可以验收。</h2><p>以下为三条常见流程的示例，实际内容按企业情况整理。</p></div>
+      <div class="hd"><span class="tag">清单示例</span><h2>流程清单示例</h2><p><span class="nb">以下为三项示例，</span><wbr><span class="nb">实际内容按梳理结果填写。</span></p></div>
       <div class="pic"><div class="scr doc">
         <div class="top"><b>流程清单</b><span>示例</span></div>
         <div class="bd">
           <input type="radio" name="doc" id="d1" checked><input type="radio" name="doc" id="d2"><input type="radio" name="doc" id="d3">
           <div class="cell pickd"><div class="seg"><label for="d1">付款申请</label><label for="d2">订单交付</label><label for="d3">工资核算</label></div></div>
           <div class="paper w1">
-            <div class="cell" data-r="1"><em class="n">1</em><p class="ph"><b>付款申请</b><span class="v">共 5 步</span></p><ol class="ps"><li><b>1</b><b>提交申请</b><em>经办人</em><p>填写收款方、金额和用途，上传发票。</p></li><li><b>2</b><b>核对</b><em class="sys">系统自动</em><p>金额与合同、发票不一致的，不能提交。</p></li><li><b>3</b><b>审批</b><em>主管</em><p>超出预算的，由总经理审批。</p></li><li><b>4</b><b>付款</b><em>财务</em><p>付款后，上传付款凭证。</p></li><li><b>5</b><b>计入成本</b><em class="sys">系统自动</em><p>计入对应的项目或部门。</p></li></ol></div>
+            <div class="cell" data-r="1"><em class="n">1</em><p class="ph"><b>付款申请</b><span class="v">共 5 步</span></p><ol class="ps"><li><b>1</b><b>提交申请</b><em>经办人</em><p>填写收款方、金额和用途，上传发票。</p></li><li><b>2</b><b>核对</b><em class="sys">系统自动</em><p>超出合同未付金额的，退回经办人；发票未到或金额不一致的，注明原因。</p></li><li><b>3</b><b>审批</b><em>主管</em><p>超出预算的，由总经理审批。</p></li><li><b>4</b><b>付款</b><em>财务</em><p>付款后，上传付款凭证。</p></li><li><b>5</b><b>计入成本</b><em class="sys">系统自动</em><p>计入对应的项目或部门。</p></li></ol></div>
             <div class="cell" data-r="2"><em class="n">2</em><dl class="pr"><div><dt>查看权限</dt><dd>经办人查看本人申请，财务、总经理查看全部。</dd></div><div><dt>提醒</dt><dd>超过约定时间未审批，提醒审批人。</dd></div><div><dt>报表</dt><dd>每月付款汇总，按项目、部门查看。</dd></div><div><dt>计算规则</dt><dd>未付金额 = 合同金额 − 已付金额</dd></div></dl></div>
           </div>
           <div class="paper w2">
@@ -500,104 +511,104 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
             <div class="cell" data-r="2"><em class="n">2</em><dl class="pr"><div><dt>查看权限</dt><dd>销售查看本人订单，采购价仅指定人员可见。</dd></div><div><dt>提醒</dt><dd>临近交期未发货，提醒销售和仓库。</dd></div><div><dt>报表</dt><dd>订单、发货和欠款汇总，按客户查看。</dd></div><div><dt>计算规则</dt><dd>利润 = 收入 − 采购 − 运费 − 提成</dd></div></dl></div>
           </div>
           <div class="paper w3">
-            <div class="cell" data-r="1"><em class="n">1</em><p class="ph"><b>工资核算</b><span class="v">共 5 步</span></p><ol class="ps"><li><b>1</b><b>汇总考勤</b><em class="sys">系统自动</em><p>汇总出勤、请假和加班。</p></li><li><b>2</b><b>计算提成</b><em class="sys">系统自动</em><p>按已收款金额和约定比例计算。</p></li><li><b>3</b><b>核对</b><em>人事</em><p>核对入职、离职和调薪。</p></li><li><b>4</b><b>审批</b><em>总经理</em><p>审批通过后，不能修改。</p></li><li><b>5</b><b>发放</b><em>财务</em><p>发放后，员工可查看本人工资条。</p></li></ol></div>
-            <div class="cell" data-r="2"><em class="n">2</em><dl class="pr"><div><dt>查看权限</dt><dd>工资仅人事、财务、总经理可见。</dd></div><div><dt>提醒</dt><dd>每月发放日之前，提醒人事核对。</dd></div><div><dt>报表</dt><dd>每月工资汇总，按部门查看。</dd></div><div><dt>计算规则</dt><dd>实发 = 底薪 + 提成 − 请假 − 社保 − 个税</dd></div></dl></div>
+            <div class="cell" data-r="1"><em class="n">1</em><p class="ph"><b>工资核算</b><span class="v">共 5 步</span></p><ol class="ps"><li><b>1</b><b>汇总考勤</b><em class="sys">系统自动</em><p>汇总出勤、请假和加班。</p></li><li><b>2</b><b>计算提成</b><em class="sys">系统自动</em><p>按已收款金额和约定比例计算。</p></li><li><b>3</b><b>核对</b><em>人事</em><p>核对入职、离职和调薪。</p></li><li><b>4</b><b>审批</b><em>总经理</em><p>审批通过后，不能直接修改。</p></li><li><b>5</b><b>发放</b><em>财务</em><p>发放后，员工可查看本人工资条。</p></li></ol></div>
+            <div class="cell" data-r="2"><em class="n">2</em><dl class="pr"><div><dt>查看权限</dt><dd>工资仅人事、财务、总经理可见。</dd></div><div><dt>提醒</dt><dd>每月发放日之前，提醒人事核对。</dd></div><div><dt>报表</dt><dd>每月工资汇总，按部门查看。</dd></div><div><dt>计算规则</dt><dd>实发 = 底薪 + 提成 + 加班费 − 请假扣款 − 社保 − 公积金 − 个税</dd></div></dl></div>
           </div>
-          <div class="cell ht" data-r="3"><em class="n">3</em><p class="use"><span class="a1" style="--k:#fff">企业确认</span><svg class="ic" aria-hidden="true"><use href="#i-go"/></svg><span class="a2" style="--k:#fff">写入合同</span><svg class="ic" aria-hidden="true"><use href="#i-go"/></svg><span class="a3" style="--k:#8CDCA4">逐条验收</span></p></div>
+          <div class="cell ht" data-r="3"><em class="n">3</em><p class="use"><span class="a1" style="--k:#fff">贵公司确认</span><svg class="ic" aria-hidden="true"><use href="#i-go"/></svg><span class="a2" style="--k:#fff">写入合同</span><svg class="ic" aria-hidden="true"><use href="#i-go"/></svg><span class="a3" style="--k:#8CDCA4">逐条验收</span></p></div>
         </div>
       </div></div>
       <ol class="rows">
         <li><em class="n">1</em><b>步骤</b><p>写明先后顺序、负责人和需要填写的内容。</p></li>
-        <li><em class="n">2</em><b>规则</b><p>写明权限、提醒、报表和计算方式。</p></li>
-        <li><em class="n">3</em><b>用途</b><p>企业逐条确认后，写入开发合同；开发完成后，按清单逐条验收。</p></li>
+        <li><em class="n">2</em><b>规则</b><p>写明权限、提醒、报表和计算方式，<wbr>以及退货、退款等特殊情况。</p></li>
+        <li><em class="n">3</em><b>用途</b><p><span class="nb">贵公司逐条确认后，</span><wbr><span class="nb">写入开发合同；</span><wbr><span class="nb">开发完成后，</span><wbr><span class="nb">按清单逐条验收。</span></p></li>
       </ol>
     </section>
 
-    <div class="then" style="--c:#62CE93"><span>流程<br>清单<em class="gt" aria-hidden="true"><svg class="ic"><use href="#i-ok"/></svg></em></span><p>企业确认后，开始设计方案。</p></div>
+    <div class="then" style="--c:#62CE93"><span>流程<br>清单<em class="gt" aria-hidden="true"><svg class="ic"><use href="#i-ok"/></svg></em></span><p>贵公司确认后，开始设计方案。</p></div>
 
-    <section class="dep band" id="deal">
-      <div class="hd"><span class="tag">方案签约</span><h2>先确认方案，<br>再签订合同。</h2></div>
+    <section class="dep band only-text" id="deal">
+      <div class="hd"><span class="tag">方案签约</span><h2>确认方案和总价后<wbr>签订合同</h2></div>
       <div class="pic" aria-hidden="true"><div class="scr">
         <div class="top"><b>方案签约</b><span>第三阶段</span></div>
         <div class="bd">
           <div class="cell h3" data-r="1"><em class="n">1</em><b>系统方案</b><p class="it2">系统功能<svg class="ic ok a1"><use href="#i-ok"/></svg></p><p class="it2">使用权限<svg class="ic ok a2"><use href="#i-ok"/></svg></p><p class="it2">数据导入<svg class="ic ok a3"><use href="#i-ok"/></svg></p></div>
           <div class="cell h3 bx" data-r="2"><em class="n">2</em><b>总价</b><p class="it2">开发费<span class="v a1">已列明</span></p><p class="it2">付款方式<span class="v a2">分三次</span></p><p class="it2">不含费用<span class="v a3">已列明</span></p></div>
-          <div class="cell" data-r="3"><em class="n">3</em><b>时间安排</b><div class="gan"><p>开发<span><s class="g1" style="--w:50%;--k:#86AEFF"></s></span></p><p>试用<span><s class="g2" style="--x:50%;--w:21%;--k:#8CDCA4"></s></span></p><p>上线<span><small class="a4">预计上线时间</small><svg class="ic a4"><use href="#i-flag"/></svg></span></p></div></div>
+          <div class="cell" data-r="3"><em class="n">3</em><b>时间安排</b><div class="gan"><p>开发<span><s class="g1" style="--w:50%;--k:#86AEFF"></s></span></p><p>试运行<span><s class="g2" style="--x:50%;--w:21%;--k:#8CDCA4"></s></span></p><p>上线<span><small class="a4">预计上线时间</small><svg class="ic a4"><use href="#i-flag"/></svg></span></p></div></div>
         </div>
       </div></div>
       <ol class="rows">
         <li><em class="n">1</em><b>方案</b><p>说明系统功能、使用权限和数据导入方式。</p></li>
-        <li><em class="n">2</em><b>总价</b><p>列明开发费和不含的费用。梳理费抵扣开发费，其余在签约、试用、验收时，分三次支付。</p></li>
+        <li><em class="n">2</em><b>总价</b><p>列明开发费和不含的费用。梳理费抵扣开发费，其余在签约、试运行、验收时，分三次支付。</p></li>
         <li><em class="n">3</em><b>时间</b><p>列明各阶段安排、预计上线时间。</p></li>
       </ol>
     </section>
 
     <div class="then" style="--c:#FFD23D"><span>书面<br>合同<em class="gt" aria-hidden="true"><svg class="ic"><use href="#i-ok"/></svg></em></span><p>流程清单写入合同，签约后开始开发。</p></div>
 
-    <section class="dep" id="make">
-      <div class="hd"><span class="tag">设计开发</span><h2>开发期间，<br>定期演示进度。</h2></div>
+    <section class="dep only-text" id="make">
+      <div class="hd"><span class="tag">设计开发</span><h2>开发期间<wbr>定期演示</h2></div>
       <div class="pic" aria-hidden="true"><div class="scr">
         <div class="top"><b>设计开发</b><span>第四阶段</span></div>
         <div class="bd">
           <div class="cell duo" data-r="1"><em class="n">1</em><div><b>设计稿</b><div class="ui ds"><s></s><s></s><s></s><s></s><s></s></div></div><em class="gt a1"><svg class="ic"><use href="#i-ok"/></svg></em><div><b>系统页面</b><div class="ui a2"><s></s><s></s><s></s><s></s><s></s></div></div></div>
           <div class="cell" data-r="2"><em class="n">2</em><b>功能演示</b><div class="prg"><p class="yy a1">订单<small>已确认</small></p><p class="yy a2">合同<small>已确认</small></p><p class="hk a3">收款<small>演示中</small></p><p class="todo">报表<small>开发中</small></p></div></div>
           <div class="cell h3" data-r="3"><em class="n">3</em><b>逐项测试</b><p class="it2">金额<svg class="ic ok a1"><use href="#i-ok"/></svg></p><p class="it2">权限<svg class="ic ok a2"><use href="#i-ok"/></svg></p><p class="it2">审批<svg class="ic ok a3"><use href="#i-ok"/></svg></p></div>
-          <div class="cell h3 ht" data-r="4"><em class="n">4</em><b>新需求</b><p class="it2">提供报价<svg class="ic ok a1"><use href="#i-ok"/></svg></p><p class="it2">企业确认<svg class="ic ok a2"><use href="#i-ok"/></svg></p><p class="it2">加入开发<svg class="ic a3"><use href="#i-go"/></svg></p></div>
+          <div class="cell h3 ht" data-r="4"><em class="n">4</em><b>需求变更</b><p class="it2">提供报价<svg class="ic ok a1"><use href="#i-ok"/></svg></p><p class="it2">贵公司确认<svg class="ic ok a2"><use href="#i-ok"/></svg></p><p class="it2">加入开发<svg class="ic a3"><use href="#i-go"/></svg></p></div>
         </div>
       </div></div>
       <ol class="rows">
         <li><em class="n">1</em><b>界面</b><p>先提供主要页面的设计稿，确认后开发。</p></li>
         <li><em class="n">2</em><b>演示</b><p>已完成的功能定期演示，及时确认和调整。</p></li>
         <li><em class="n">3</em><b>测试</b><p>金额、权限和审批，逐项测试。</p></li>
-        <li><em class="n">4</em><b>变更</b><p>清单外的新需求，先报价，确认后开发。</p></li>
+        <li><em class="n">4</em><b>变更</b><p>清单以外的需求变更，先报价，确认后开发。</p></li>
       </ol>
     </section>
 
-    <div class="then" style="--c:#2F62F6;--t:#fff"><span>试用<br>版本<em class="gt" aria-hidden="true"><svg class="ic"><use href="#i-ok"/></svg></em></span><p>功能全部完成后，交付企业试用。</p></div>
+    <div class="then" style="--c:#2F62F6;--t:#fff"><span>试运行<br>版本<em class="gt" aria-hidden="true"><svg class="ic"><use href="#i-ok"/></svg></em></span><p>功能全部完成后，交付贵公司试运行。</p></div>
 
-    <section class="dep band" id="live">
-      <div class="hd"><span class="tag">试用上线</span><h2>验收通过，<br>正式上线。</h2></div>
+    <section class="dep band only-text" id="live">
+      <div class="hd"><span class="tag">试运行上线</span><h2>试运行并验收后<wbr>正式上线</h2></div>
       <div class="pic" aria-hidden="true"><div class="scr">
-        <div class="top"><b>试用上线</b><span>第五阶段</span></div>
+        <div class="top"><b>试运行上线</b><span>第五阶段</span></div>
         <div class="bd">
-          <div class="cell imp ht" data-r="1"><em class="n">1</em><div class="box"><b>原有表格</b><p class="rw"><span class="v">客户 A</span></p><p class="rw"><span class="v">客户 A</span><span class="warn a1">重复</span></p><p class="rw"><span class="v">客户 B</span></p></div><svg class="ic a2"><use href="#i-go"/></svg><div class="box"><b>企业数据中台</b><p class="it2">数量<span class="sm yy a3">一致</span></p><p class="it2">金额<span class="sm yy a4">一致</span></p></div></div>
+          <div class="cell imp ht" data-r="1"><em class="n">1</em><div class="box"><b>原有表格</b><p class="rw"><span class="v">客户 A</span></p><p class="rw"><span class="v">客户 A</span><span class="warn a1">重复</span></p><p class="rw"><span class="v">客户 B</span></p></div><svg class="ic a2"><use href="#i-go"/></svg><div class="box"><b>新系统</b><p class="it2">数量<span class="sm yy a3">一致</span></p><p class="it2">金额<span class="sm yy a4">一致</span></p></div></div>
           <div class="cell h3" data-r="2"><em class="n">2</em><b>岗位培训</b><p class="it2">业务<svg class="ic ok a1"><use href="#i-ok"/></svg></p><p class="it2">财务<svg class="ic ok a2"><use href="#i-ok"/></svg></p><p class="it2">管理<svg class="ic ok a3"><use href="#i-ok"/></svg></p></div>
-          <div class="cell h3" data-r="3"><em class="n">3</em><b>实际业务试用</b><p class="it2">新系统<span class="sm hk a1">试用</span></p><p class="it2">原有方式<span class="sm yy a2">保留</span></p><p class="it2">问题<span class="sm ht a3">已修改</span></p></div>
+          <div class="cell h3" data-r="3"><em class="n">3</em><b>实际业务试运行</b><p class="it2">新系统<span class="sm hk a1">试运行</span></p><p class="it2">原有方式<span class="sm yy a2">保留</span></p><p class="it2">问题<span class="sm ht a3">已修改</span></p></div>
           <div class="cell" data-r="4"><em class="n">4</em><b>按清单验收</b><p class="tks"><s><svg class="ic a1"><use href="#i-ok"/></svg></s><s><svg class="ic a2"><use href="#i-ok"/></svg></s><s><svg class="ic a3"><use href="#i-ok"/></svg></s><s><svg class="ic a4"><use href="#i-ok"/></svg></s><s><svg class="ic a5"><use href="#i-ok"/></svg></s><span class="blk a5">正式上线</span></p></div>
         </div>
       </div></div>
-      <ol class="rows">
-        <li><em class="n">1</em><b>导入</b><p>原有数据检查后，导入企业数据中台，核对数量和金额。</p></li>
-        <li><em class="n">2</em><b>培训</b><p>按岗位培训，并提供操作说明。</p></li>
-        <li><em class="n">3</em><b>试用</b><p>用实际业务试用，原有方式照常使用。</p></li>
-        <li><em class="n">4</em><b>验收</b><p>按流程清单逐项核对，合同内容全部完成后，正式上线。</p></li>
+      <ol class="rows w3">
+        <li><em class="n">1</em><b>导入</b><p><span class="nb">原有数据检查后，</span><wbr><span class="nb">导入新系统，</span><wbr><span class="nb">核对数量和金额。</span></p></li>
+        <li><em class="n">2</em><b>培训</b><p><span class="nb">按岗位培训，</span><wbr><span class="nb">并提供操作说明。</span></p></li>
+        <li><em class="n">3</em><b>试运行</b><p><span class="nb">使用实际业务试运行，</span><wbr><span class="nb">原有方式照常使用。</span></p></li>
+        <li><em class="n">4</em><b>验收</b><p><span class="nb">按流程清单逐项核对，</span><wbr><span class="nb">合同内容全部完成后，</span><wbr><span class="nb">正式上线。</span></p></li>
       </ol>
     </section>
 
     <div class="then" style="--c:#FFA9C4"><span>正式<br>系统<em class="gt" aria-hidden="true"><svg class="ic"><use href="#i-ok"/></svg></em></span><p>正式上线后，开始第一年服务。</p></div>
 
-    <section class="dep" id="care">
-      <div class="hd"><span class="tag">长期服务</span><h2>上线之后，<br>长期跟进优化。</h2></div>
+    <section class="dep only-text" id="care">
+      <div class="hd"><span class="tag">年度服务</span><h2>上线后的<wbr>维护和功能升级</h2></div>
       <div class="pic" aria-hidden="true"><div class="scr">
-        <div class="top"><b>长期服务</b><span>第六阶段</span></div>
+        <div class="top"><b>年度服务</b><span>第六阶段</span></div>
         <div class="bd">
           <div class="cell" data-r="1"><em class="n">1</em><b>问题和建议</b><div class="brd"><p>待处理<s class="a1"><span class="v">新增报表</span></s></p><p>处理中<s class="a2"><span class="v">调整流程</span></s></p><p>已更新<s class="dn a3"><svg class="ic"><use href="#i-ok"/></svg></s></p></div></div>
-          <div class="cell bx" data-r="2"><em class="n">2</em><div class="tri"><p>新增报表<span class="blk a1">计&nbsp;1&nbsp;项</span></p><p>调整流程<span class="blk a2">计&nbsp;1&nbsp;项</span></p><p>新增流程<span class="blk a3">另行报价</span></p></div></div>
+          <div class="cell bx" data-r="2"><em class="n">2</em><div class="tri"><p>新增报表<span class="blk a1">算&nbsp;1&nbsp;项</span></p><p>调整流程<span class="blk a2">算&nbsp;1&nbsp;项</span></p><p>新增流程<span class="blk a3">另行报价</span></p></div></div>
           <div class="cell h3" data-r="3"><em class="n">3</em><b>系统更新</b><p class="it2">备份<svg class="ic ok a1"><use href="#i-ok"/></svg></p><p class="it2">测试<svg class="ic ok a2"><use href="#i-ok"/></svg></p><p class="it2">更新<svg class="ic ok a3"><use href="#i-ok"/></svg></p></div>
           <div class="cell h3 ht" data-r="4"><em class="n">4</em><b>每季度回访</b><p class="sq" style="--k:#fff"><span class="a1">一季度</span><span class="a2">二季度</span><span class="a3">三季度</span><span class="a4">四季度</span></p></div>
         </div>
       </div></div>
       <ol class="rows">
-        <li><em class="n">1</em><b>反馈</b><p>问题和建议在系统内提交，处理进度可查询。</p></li>
-        <li><em class="n">2</em><b>评估</b><p>先确认内容和项数。<wbr>现有流程增加步骤，<wbr><span class="nb">计&nbsp;1&nbsp;项；</span><wbr>新增整条流程，<wbr><span class="nb">另行报价。</span></p></li>
-        <li><em class="n">3</em><b>更新</b><p>更新前先备份和测试，完成后说明调整内容。</p></li>
-        <li><em class="n">4</em><b>回访</b><p>每季度回访一次，确认需要优化的内容。</p></li>
+        <li><em class="n">1</em><b>反馈</b><p><span class="nb">问题和建议在系统内提交，</span><wbr><span class="nb">处理进度可查询。</span></p></li>
+        <li><em class="n">2</em><b>评估</b><p><span class="nb">年度服务每年含</span> <span class="nb">12～48&nbsp;项功能升级。</span><wbr><span class="nb">现有流程增加步骤，</span><wbr><span class="nb">算&nbsp;1&nbsp;项；</span><wbr><span class="nb">新增整条流程，</span><wbr><span class="nb">另行报价。</span></p></li>
+        <li><em class="n">3</em><b>更新</b><p><span class="nb">更新前先备份和测试，</span><wbr><span class="nb">完成后说明调整内容。</span></p></li>
+        <li><em class="n">4</em><b>回访</b><p><span class="nb">每季度回访一次，</span><wbr><span class="nb">确认需要优化的内容。</span></p></li>
       </ol>
     </section>
   </div>
 
   <section class="dep" id="team">
-    <div class="hd"><span class="tag">企业配合</span><h2>指定一名负责人，<br>统一对接。</h2><p>规模较小的企业，可由一人兼任多个角色。</p></div>
+    <div class="hd"><span class="tag">参与人员</span><h2>需要贵公司配合的工作</h2><p>规模较小的企业，可由一人兼任多个角色。</p></div>
     <div class="pic" aria-hidden="true"><div class="scr">
       <div class="top"><b>参与人员</b><span>参与阶段</span></div>
       <div class="bd">
@@ -610,32 +621,35 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
     </div></div>
     <ol class="rows">
       <li><em class="n">1</em><b>企业负责人</b><p>确认方案和合同，参加验收。</p></li>
-      <li><em class="n">2</em><b>项目负责人</b><p>由企业指定，全程参与，汇总各方意见。</p></li>
-      <li><em class="n">3</em><b>业务负责人</b><p>说明所负责的流程，核对清单，参加演示、试用和验收。</p></li>
-      <li><em class="n">4</em><b>使用人员</b><p>参加培训和试用，提交使用中的问题。</p></li>
+      <li><em class="n">2</em><b>项目负责人</b><p>由贵公司指定，全程参与，汇总各方意见。</p></li>
+      <li><em class="n">3</em><b>业务负责人</b><p>说明所负责的流程，核对清单，参加演示、试运行和验收。</p></li>
+      <li><em class="n">4</em><b>使用人员</b><p>参加培训和试运行，提交使用中的问题。</p></li>
     </ol>
   </section>
 
   <section class="dep" id="faq">
-    <div class="hd"><span class="tag">常见问题</span><h2>关于流程，<br>常见问题解答。</h2></div>
+    <div class="hd"><h2>常见问题</h2></div>
     <div class="faq">
-      <details open><summary>没有整理过业务流程，可以定制吗？</summary><p>可以。流程由我们协助梳理，企业说明实际工作方式即可。</p></details>
-      <details><summary>梳理完成后，可以不签订开发合同吗？</summary><p>可以。流程清单归企业所有，梳理费不予退还。</p></details>
-      <details><summary>多久可以上线？</summary><p>流程越多、规则越复杂，所需时间越长。流程清单确认后，在方案中写明预计上线时间。</p></details>
-      <details><summary>开发期间可以调整需求吗？</summary><p>可以。清单内的细节，在设计稿和演示阶段调整；清单外的新需求，先说明费用和对上线时间的影响，确认后开发。</p></details>
+      <details open><summary>多久可以上线？</summary><p><span class="nb">按流程多少确定。</span><wbr><span class="nb">流程清单确认后，</span><wbr>在方案中列明设计、开发、试运行和上线的时间，<wbr><span class="nb">签约前即可确认。</span></p></details>
+      <details><summary>企业资料如何保密？</summary><p><span class="nb">可以签订保密协议。</span><wbr><span class="nb">资料仅用于本项目；</span><wbr><span class="nb">未经贵公司同意，</span><wbr><span class="nb">不作为案例公开。</span><wbr><span class="nb">使用&nbsp;AI&nbsp;工具整理资料，</span><wbr><span class="nb">在梳理协议中写明，</span><wbr>并先删除姓名、电话等个人信息。</p></details>
+      <details><summary>没有整理过业务流程，可以定制吗？</summary><p>可以。流程由我们协助梳理，贵公司说明实际工作方式即可。</p></details>
+      <details><summary>梳理完成后，可以不签订开发合同吗？</summary><p>可以。流程清单归贵公司所有，梳理费不予退还。</p></details>
+      <details><summary>开发期间可以调整需求吗？</summary><p>可以。清单内的细节，在设计稿和演示阶段调整；清单以外的需求变更，先说明费用和对上线时间的影响，确认后开发。</p></details>
       <details><summary>功能是分批交付，还是一次交付？</summary><p>一次完整交付。合同约定的内容全部完成，验收通过后正式上线。</p></details>
-      <details><summary>更换系统会影响日常工作吗？</summary><p>试用期间，原有表格或软件照常使用。验收通过后，再切换到新系统。</p></details>
+      <details><summary>更换系统会影响日常工作吗？</summary><p>试运行期间，原有表格或软件照常使用。验收通过后，再切换到新系统。</p></details>
       <details><summary>不在同一城市，可以合作吗？</summary><p>可以。沟通、梳理、演示、培训和验收均可在线进行；需要到现场的，差旅费在协议或报价中列明。</p></details>
-      <details><summary>企业资料如何保密？</summary><p>可以签订保密协议。企业资料仅用于本项目；未经企业同意，不作为案例公开。<br>使用&nbsp;AI&nbsp;工具整理资料，<wbr>须经企业同意，<wbr><span class="nb">并先删除姓名、电话等个人信息。</span></p></details>
-      <details><summary>上线后的故障修复，需要另外付费吗？</summary><p>第一年和续费期间，不另外收费，也不计入升级项数。</p></details>
+      <details><summary>上线后的故障修复，需要另外付费吗？</summary><p>第一年和续费期间，不另外收费，也不计入功能升级。</p></details>
     </div>
   </section>
 
   <section class="end">
-    <div><h2>第一步，<br>从沟通开始。</h2>
+    <div><h2>从一次沟通开始</h2>
     <p>介绍现有管理方式即可，无需提前准备需求文档。</p>
     <div class="go"><a class="btn" href="index.html#talk">微信咨询</a><a href="pricing.html">报价说明</a><a href="cases.html">客户案例</a></div></div>
-    <div class="plan" aria-hidden="true"><div class="top"><b>定制流程</b><span>六个阶段</span></div><ul><li style="--c:#B9D2FF">沟通</li><li style="--c:#62CE93">梳理</li><li style="--c:#FFD23D">方案</li><li style="--c:#86AEFF">开发</li><li style="--c:#FFA9C4">上线</li><li style="--c:#fff">服务</li></ul></div>
+    <div class="plan">
+      <p>咨询时，请说明<wbr><span class="nb">所属行业、使用人数、</span><wbr><span class="nb">现有管理方式和主要问题。</span></p>
+      <button type="button" class="cp" data-t="你好，我想咨询定制 CRM。&#10;所属行业：&#10;使用人数：&#10;现有管理方式：&#10;主要问题：" aria-live="polite">复制咨询内容</button>
+    </div>
   </section>
 </main>
 <footer><span>【公司名称】</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">【备案号待填】</a></footer>
@@ -685,6 +699,14 @@ $$('.dep .scr').forEach(scr => {
   };
   rows.forEach((r, i) => bind(r, i + 1));
   $$('[data-r]', scr).forEach(b => bind(b, +b.dataset.r));
+});
+
+/* 结尾：点一下，复制要说明的几项，发到微信后填写 */
+const cp = document.querySelector('.cp');
+cp.addEventListener('click', async () => {
+  const t = cp.dataset.t; let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true } catch { const i = document.createElement('textarea'); i.value = t; i.style.cssText = 'position:fixed;opacity:0'; document.body.append(i); i.select(); try { ok = document.execCommand('copy') } catch {} i.remove() }
+  cp.textContent = ok ? '已复制，发到微信后填写' : '未能复制，请在微信中说明以上内容'; setTimeout(() => cp.textContent = '复制咨询内容', 4000);
 });
 })();
 </script>
