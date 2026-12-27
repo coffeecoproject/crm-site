@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>报价说明｜【公司名称】</title>
+<title>定制 CRM 多少钱：3 万起，三档价格｜【公司名称】</title>
 <meta name="description" content="定制 CRM 和企业数据中台的报价说明。开发费 3 万起，含上线后第一年服务；第二年起年度服务费每年 1 万起，系统持续优化升级。整套报价，不按人数收费。">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F2F4F7">
@@ -146,9 +146,12 @@ main{padding-top:var(--nav)}
 .cnt dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4em;white-space:nowrap}
 .cnt dt{font-weight:400}
 .cnt dd{font-size:1.28em}
-/* 开发费分次支付：第一段是梳理费，其余三段签约后支付 */
-.pay{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:3px;padding:3px;border-radius:9px;background:#111318;text-align:center;white-space:nowrap}
-.pay span{padding:.28em 0;border-radius:6px;background:var(--k)}
+/* 一年 12 项示例：手机上季度名在左；宽一些两季一行；电脑上四季并排。颜色和上面“算 1 项”相同 */
+.yr{margin-top:var(--gap);counter-reset:y}
+.yr .cell{--k:#FFE48A;display:grid;grid-template-columns:5em minmax(0,1fr);gap:.3em .6em;padding:.8em 1em .85em .9em}
+.yr .cell>b{margin:0;font-size:1.05em;line-height:1.6;white-space:nowrap}
+.yr li{position:relative;padding-left:1.75em;font-weight:400;font-size:1.05em;line-height:1.75;word-break:keep-all}
+.yr li::before{counter-increment:y;content:counter(y);position:absolute;left:0;font-weight:600;font-variant-numeric:tabular-nums}
 /* 指到哪一条，图上就亮哪一块 */
 .scr[data-on="1"] [data-r]:not([data-r~="1"]),.scr[data-on="2"] [data-r]:not([data-r~="2"]),
 .scr[data-on="3"] [data-r]:not([data-r~="3"]),.scr[data-on="4"] [data-r]:not([data-r~="4"]){opacity:.45}
@@ -197,6 +200,17 @@ legend i{font-style:normal;font-weight:400}
 .kn b{margin:0;font-size:1.15em;line-height:1.45}
 .kn p{grid-column:2;font-weight:400;color:#434A57;line-height:1.6}
 
+/* 付款安排：沿用这张清单的样子，时间和条件排成一行 */
+.kn.pay{padding-top:0;gap:0;color:#fff}
+.pay .top b{font-size:inherit}
+.kn.pay li{grid-template-columns:26px 4em minmax(0,1fr);align-items:center;padding:.75em 1em .8em .9em}
+.pay p{grid-column:auto}
+/* 下一步：签约前确认的 10 个问题 */
+.nxt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 14px;margin-top:var(--gap);padding:14px 18px 15px;border:4px solid #111318;border-radius:20px;background:#FFD23D;text-decoration:none}
+.nxt b{font-size:19px;line-height:1.45}
+.nxt span{grid-column:1;font-size:16px;line-height:1.55;color:#3B3524;word-break:keep-all;overflow-wrap:anywhere}
+.nxt .ic{grid-area:1/2/3/3;width:22px;height:22px;transition:transform .2s}
+
 /* ---------- 动效：图出现时一块块落好；指到哪一条，那一块再演一遍 ---------- */
 @keyframes land{from{opacity:0;transform:translateY(22px)}}
 @keyframes show{from{opacity:0}}
@@ -223,6 +237,31 @@ legend i{font-style:normal;font-weight:400}
 .faq summary::after{content:"";flex:none;width:11px;height:11px;margin:-6px 5px 0 0;border:solid #111318;border-width:0 2.6px 2.6px 0;transform:rotate(45deg);transition:transform .2s}
 .faq [open] summary::after{transform:translateY(5px) rotate(225deg)}
 .faq p{padding:0 34px 18px 0;color:var(--fg2)}
+
+/* ---------- 微信咨询：在当前页打开的小窗，各分页相同 ---------- */
+.talk{width:min(calc(100vw - 32px),860px);max-width:none;max-height:calc(100vh - 32px);max-height:calc(100svh - 32px);padding:0;border:4px solid #111318;border-radius:22px;background:#fff;color:#111318;font-size:17px;overflow:auto;overscroll-behavior:contain}
+.talk:not([open]){display:none}
+.talk::backdrop{background:rgba(17,19,24,.62)}
+@media (hover:none){.held{overflow:hidden}}
+.zx{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:18px 18px 20px}
+.zx-t{display:flex;align-items:center;justify-content:space-between}
+.talk h2{font-size:24px;letter-spacing:-.01em}
+.zx-x{display:grid;place-items:center;width:44px;height:44px;margin:-6px -8px -6px 0;padding:0;border:0;border-radius:10px;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.zx-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.zx-id{display:grid;grid-template-columns:142px minmax(0,1fr);gap:0 16px;align-items:center}
+.zx-qr{display:grid;place-content:center;aspect-ratio:1;border:3px solid #111318;border-radius:12px;background:#FFD23D;font-weight:600;font-size:15px;overflow:hidden}
+.zx-qr img{display:block;width:100%}
+.zx dl{margin:0}
+.zx dt{font-size:14px;line-height:1.5;color:var(--fg2)}
+.zx dd{margin:0 0 4px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+.zx-wx{display:grid;place-items:center;width:100%;min-height:44px;margin-top:4px;padding:0 8px;border:2px solid #111318;border-radius:10px;background:#fff;color:#111318;font:inherit;font-size:16px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.zx-say{padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;line-height:1.6;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.talk .cp{margin:12px 0 0;background:#111318;color:#fff}
+.zx-n{display:grid;gap:8px;align-content:start;counter-reset:z}
+.zx-n li{position:relative;padding-left:34px;font-size:16px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.zx-n li::before{counter-increment:z;content:counter(z);position:absolute;left:0;top:0;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#111318;color:#fff;font-weight:600;font-size:14px;line-height:1}
+@media (max-width:359px){.zx-id{grid-template-columns:112px minmax(0,1fr);gap:0 12px}.zx-wx{font-size:15px}}
+@media (min-width:640px){.zx{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-template-areas:"t t" "i s" "n s";gap:18px 28px;padding:22px 26px 28px}.zx-t{grid-area:t}.zx-id{grid-area:i}.zx-s{grid-area:s}.zx-n{grid-area:n}}
 
 /* ---------- 结尾 ---------- */
 .end{padding:var(--sec) var(--m);background:#FFD23D}
@@ -258,6 +297,7 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
   .tag{margin-bottom:14px}
   .ld,.hd .tip,.end h2+p{margin-top:16px}
   .cards{gap:20px;margin-top:20px}
+  .yr .cell{grid-column:span 3;display:block}
 }
 /* ---------- 电脑：左边文字，右边图 ---------- */
 @media (min-width:960px),(min-width:640px) and (max-height:520px){
@@ -288,6 +328,14 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
   .rows{grid-area:3/1;margin:26px 0 -14px}
   .pic{grid-area:1/2/5/3;margin:0;align-self:center}
   #ask{grid-template-rows:0 auto auto 1fr}
+  .yr{grid-column:1/-1;margin-top:clamp(28px,3vw,48px)}
+  .yr .scr{font-size:clamp(14px,1.28vw,18px)}
+  .yr .bd{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .yr .cell{grid-column:auto;display:block;padding:1em 1.1em 1.05em}
+  .kn.pay li{grid-template-columns:28px 4.5em minmax(0,1fr);padding:1.05em 1.2em 1.1em 1.1em}
+  .nxt{grid-area:3/1;margin-top:34px;padding:18px 22px 20px;border-width:5px;border-radius:22px}
+  .nxt b{font-size:clamp(19px,1.6vw,27px)}
+  .nxt span{font-size:clamp(16px,1.15vw,19px)}
   #ask .pic{align-self:start}
   .rows li{grid-template-columns:28px auto 1fr;padding:14px 16px;margin:0 -16px;gap:0 14px;cursor:default}
   .rows li+li::before{inset:0 16px auto}
@@ -361,7 +409,7 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
   .rows{margin:12px 0 -9px}
   .rows li{padding:9px 12px;margin:0 -12px;gap:0 10px}
 }
-@media (hover:hover){.btn:hover{transform:translateY(-1px)}.ask input:hover:not(:checked)+span{background:#E6EAF0}.faq summary:hover{text-decoration:underline;text-underline-offset:6px}}
+@media (hover:hover){.btn:hover{transform:translateY(-1px)}.nxt:hover .ic{transform:translateX(4px)}.ask input:hover:not(:checked)+span{background:#E6EAF0}.faq summary:hover{text-decoration:underline;text-underline-offset:6px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.js .pic:not(.seen) [data-r],.js .fee:not(.seen)>div{opacity:1}.js .card:not(.seen) .area span{background:var(--k);color:var(--kt,#111318)}.js .card:not(.seen) .area svg,.js .card:not(.seen) .area span::after{opacity:1}}
 </style>
 </head>
@@ -393,7 +441,7 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
     </div>
   </section>
 
-  <!-- 改价格时一起改：这三张卡（参考价位从卡片里读，会跟着变）、开头的起步价、“年度服务费”那张图、页面描述，还有首页的价格那一屏、方案对比页的费用测算。
+  <!-- 改价格时一起改：这三张卡（参考价位从卡片里读，会跟着变）、开头的起步价、“年度服务费”那两张图、网页标题和描述，还有首页的网页标题和价格那一屏、方案对比页的费用测算、“签约前确认的 10 个问题”第 5 题。
        改分档规则时一起改：这三张卡的说明、“参考价位”的选项和四条说明、脚本里选价位的那一行。
        改梳理费时一起改：这三张卡、“付款安排”、“签约须知”第 1 条，还有首页的流程那一屏、服务流程页的沟通、梳理、方案三段和常见问题 -->
   <section class="rng" id="range">
@@ -491,6 +539,16 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
         <li class="only-pc"><em class="n">3</em><b>新增</b><p>增加整条流程、小程序、APP&nbsp;或&nbsp;AI&nbsp;应用，<wbr><span class="nb">先报价，</span><wbr><span class="nb">确认后开发。</span></p></li>
         <li><em class="n">4</em><b>项数</b><p><span class="nb">开发前先确认项数，</span><wbr><span class="nb">超出部分另行报价；</span><wbr><span class="nb">未用完的当年有效，</span><wbr><span class="nb">不转入下一年。</span></p></li>
       </ol>
+    <!-- 示例只列上线后新增的内容；系统功能页已写明包含的，不放在这里 -->
+    <div class="yr"><div class="scr">
+      <div class="top"><b>一年功能升级示例</b><span>流程简单，12&nbsp;项</span></div>
+      <div class="bd">
+        <div class="cell"><b>第一季度</b><ol start="1"><li>付款审批增加一级</li><li>销售报表<wbr>增加客户来源</li><li>增加客户流失提醒</li></ol></div>
+        <div class="cell"><b>第二季度</b><ol start="4"><li>新增销售目标报表</li><li>调整提成计算规则</li><li>增加项目<wbr>超预算提醒</li></ol></div>
+        <div class="cell"><b>第三季度</b><ol start="7"><li>新增差旅费报表</li><li>报销审批增加一级</li><li>调整加班工资规则</li></ol></div>
+        <div class="cell"><b>第四季度</b><ol start="10"><li>经营报表<wbr>增加上年对比</li><li>调整客户等级规则</li><li>新增年度预算报表</li></ol></div>
+      </div>
+    </div></div>
   </section>
 
   <section class="dep only-text" id="extra">
@@ -513,15 +571,16 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
   </section>
 
   <section class="dep band" id="flow">
-    <div class="hd"><span class="tag">付款安排</span><h2>开发费分四次支付</h2></div>
-    <div class="pic" aria-hidden="true"><div class="scr">
-      <div class="top"><b>开发费</b><span>分次支付</span></div>
-      <div class="bd"><div class="cell" data-r="1 2"><p class="pay"><span class="a1" style="--k:#A9E8CD">梳理费</span><span class="a2" style="--k:#DCE8FF">签约</span><span class="a3" style="--k:#DCE8FF">试运行</span><span class="a4" style="--k:#DCE8FF">验收</span></p></div></div>
-    </div></div>
-    <ol class="rows w3">
-        <li><em class="n">1</em><b>梳理费</b><p><span class="nb">开始梳理前支付，</span><wbr><span class="nb">签约后抵扣开发费。</span></p></li>
-        <li><em class="n">2</em><b>其余</b><p><span class="nb">在签约、试运行、验收时，</span><wbr><span class="nb">分三次支付；</span><wbr><span class="nb">付款方式写入开发合同。</span></p></li>
+    <div class="hd"><span class="tag">付款安排</span><h2>开发费分四次支付</h2><p class="tip"><span class="nb">梳理费在开始梳理前支付，</span><wbr><span class="nb">签约后抵扣开发费；</span><wbr><span class="nb">其余分三次支付，</span><wbr><span class="nb">付款方式写入开发合同。</span></p></div>
+    <div class="pic"><div class="scr kn pay">
+      <div class="top"><b>付款时间</b><span>付款条件</span></div>
+      <ol class="bd">
+        <li class="cell"><em class="n">1</em><b>梳理费</b><p>梳理协议已签订</p></li>
+        <li class="cell"><em class="n">2</em><b>签约</b><p>流程清单、方案和总价已确认</p></li>
+        <li class="cell"><em class="n">3</em><b>试运行</b><p>功能全部完成</p></li>
+        <li class="cell"><em class="n">4</em><b>验收</b><p>已按流程清单逐项核对</p></li>
       </ol>
+    </div></div>
   </section>
 
   <section class="dep" id="know">
@@ -534,6 +593,7 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
       <li class="cell"><em class="n">5</em><b>使用&nbsp;AI&nbsp;应用，<wbr>内容会发送给<wbr>模型服务商</b><p>包括提问内容、<wbr>查询结果和上传的文件；<wbr>默认使用国内模型，<wbr>更换须经贵公司<wbr>书面同意。</p></li>
       <li class="cell"><em class="n">6</em><b>中途停止开发，<wbr>按已完成部分结算</b><p>多付的费用退还；<wbr>已完成的内容<wbr>交付贵公司。</p></li>
     </ol></div>
+    <a class="nxt" href="check.html"><b>签约前确认的&nbsp;10&nbsp;个问题</b><span>附合同核对清单，<wbr>咨询任何一家开发公司都可以使用。</span><svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a>
   </section>
 
   <section class="dep" id="faq">
@@ -554,11 +614,26 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
     <div class="go"><a class="btn" href="index.html#talk">微信咨询</a><a href="cases.html">客户案例</a><a href="departments.html">系统功能</a></div></div>
     <div class="plan">
       <p>咨询时，请说明<wbr><span class="nb">所属行业、使用人数、</span><wbr><span class="nb">现有管理方式和主要问题。</span></p>
-      <button type="button" class="cp" data-t="你好，我想咨询定制 CRM。&#10;所属行业：&#10;使用人数：&#10;现有管理方式：&#10;主要问题：" aria-live="polite">复制咨询内容</button>
+      <button type="button" class="cp" aria-live="polite">复制咨询内容</button>
     </div>
   </section>
 </main>
 <footer><span>【公司名称】</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">【备案号待填】</a></footer>
+
+<!-- 微信咨询：在当前页打开；浏览器不支持小窗时，按钮仍然跳到首页末尾。改微信号、电话和二维码时，首页和各分页的这一段一起改。
+     二维码：把“二维码空位”换成 <img src="data:…" alt="微信二维码"> -->
+<dialog class="talk" aria-labelledby="zx">
+  <div class="zx">
+    <div class="zx-t"><h2 id="zx">微信咨询</h2><button type="button" class="zx-x" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="zx-id"><div class="zx-qr">二维码空位</div><div><dl><dt>微信</dt><dd class="wxid">【微信号待填】</dd><dt>电话</dt><dd>【电话待填】</dd></dl><button type="button" class="zx-wx" aria-live="polite">复制微信号</button></div></div>
+    <div class="zx-s"><p class="zx-say">你好，我看了“报价说明”，<wbr>想咨询定制&nbsp;CRM。<span class="zx-add"></span>
+所属行业：
+使用人数：
+现有管理方式：
+主要问题：</p><button type="button" class="cp" aria-live="polite">复制咨询内容</button></div>
+    <ol class="zx-n"><li>添加微信，<wbr>发送咨询内容。</li><li>初步沟通，<wbr>判断是否需要定制；<wbr>成品软件可以满足的，<wbr>直接说明。</li><li>适合定制的，<wbr>提供参考价格和梳理费。</li></ol>
+  </div>
+</dialog>
 
 <script>
 (() => {
@@ -580,7 +655,7 @@ const seen = new IntersectionObserver(es => es.forEach(e => {
 $$('.fee,.card,.pic').forEach(e => seen.observe(e));
 
 /* 左边的条目和图上的块互相对应：电脑上指到就亮，手机上点一下亮、再点一下还原 */
-$$('.dep .scr:not(.ask)').forEach(scr => {
+$$('.dep .pic .scr:not(.ask)').forEach(scr => {
   const rows = $$('.rows li', scr.closest('.dep')); let now = 0;
   const light = n => {
     if (n === now) return; now = n;
@@ -597,13 +672,6 @@ $$('.dep .scr:not(.ask)').forEach(scr => {
   $$('[data-r]', scr).forEach(b => bind(b, parseInt(b.dataset.r)));
 });
 
-/* 复制：不支持新接口的浏览器，改用选中复制 */
-const copy = async t => {
-  try { await navigator.clipboard.writeText(t); return true } catch {}
-  const i = document.createElement('textarea'); i.value = t; i.style.cssText = 'position:fixed;opacity:0'; document.body.append(i); i.select();
-  let ok = false; try { ok = document.execCommand('copy') } catch {} i.remove(); return ok;
-};
-
 /* 参考价位：价格从上面三张卡里读，改价格只改卡片 */
 const ask = document.querySelector('.ask'), of = s => ask.querySelector(s), pick = n => { const i = of(`input[name=${n}]:checked`); return i ? +i.value : -1 };
 const num = s => s.replace(/,/g, '').match(/[\d.]+/g).map(Number), wan = v => v.map(n => String(+n.toFixed(1))).join('～') + '\u00a0万';
@@ -616,10 +684,10 @@ const SAY = {
   unit: ['只有一家', '多家门店或分公司，规则相同', '多家门店或分公司，规则不同'],
   appr: ['审批一两级', '审批三级以上', '审批按金额分级'],
 };
-let result = '';
+let result = ''; const extra = document.querySelector('.zx-add'); // 咨询内容里的测算结果
 const draw = () => {
   const f = pick('flow'), u = pick('unit'), a = pick('appr'), more = $$('input[name=more]:checked', ask).map(i => i.value).join('、');
-  if (f < 0) { ask.dataset.empty = ''; of('.tier b').textContent = '参考价位'; of('.because').textContent = '选择后显示开发费、付款时间和三年合计。'; return }
+  if (f < 0) { ask.dataset.empty = ''; of('.tier b').textContent = '参考价位'; of('.because').textContent = '选择后显示开发费、付款时间和三年合计。'; extra.textContent = ''; return }
   delete ask.dataset.empty;
   /* 业务决定价位；门店规则不同的，按流程复杂；审批只影响区间内的高低 */
   const t = TIER[u === 2 ? 2 : f], three = t.dev.map((v, i) => v + 2 * t.year[i]);
@@ -633,13 +701,14 @@ const draw = () => {
   ].map(([w, k, v]) => `<div><dt>${w}<small>${k}</small></dt><dd>${v}</dd></div>`).join('');
   of('.sum').innerHTML = `<span>三年合计</span><b>${wan(three)}</b>`;
   of('.else').textContent = (more && more + '，另行报价。\n') + '服务器等第三方费用另计。\n以上价格均含税，以书面报价为准。';
+  const head = [`参考价位：${t.name}，开发费 ${wan(t.dev)}（含税）`, '企业情况：' + [SAY.flow[f], SAY.unit[u], SAY.appr[a]].filter(Boolean).join('；')], add = more && `另行报价：${more}`;
+  extra.innerHTML = '\n' + [...head, add].filter(Boolean).join('\n').replace(/[\d.]+～.*?（含税）/, '<span class="nb">$&</span>');
   result = [
-    `参考价位：${t.name}，开发费 ${wan(t.dev)}（含税）`,
-    '企业情况：' + [SAY.flow[f], SAY.unit[u], SAY.appr[a]].filter(Boolean).join('；'),
+    ...head,
     `支付方式：签订梳理协议后，支付梳理费 ${t.list}；其余 ${wan(t.rest)}，在签约、试运行、验收时分三次支付`,
     `年度服务费：上线后第一年已包含，第二年起 ${wan(t.year)}/年`,
     `三年合计：${wan(three)}`,
-    more && `另行报价：${more}`,
+    add,
     '服务器等第三方费用另计；以书面报价为准',
   ].filter(Boolean).join('\n').replace(/\u00a0/g, ' ');
 };
@@ -649,12 +718,24 @@ of('.copy').addEventListener('click', async () => {
   b.textContent = ok ? '已复制，可发送给同事或微信咨询' : '未能复制，请截图保存'; setTimeout(() => b.textContent = '复制结果', 4000);
 });
 
-/* 结尾：点一下，复制要说明的几项，发到微信后填写 */
-const cp = document.querySelector('.cp');
-cp.addEventListener('click', async () => {
-  const ok = await copy(cp.dataset.t);
-  cp.textContent = ok ? '已复制，发到微信后填写' : '未能复制，请在微信中说明以上内容'; setTimeout(() => cp.textContent = '复制咨询内容', 4000);
-});
+/* 微信咨询：在当前页打开小窗。点关闭、点小窗外面都会收起；手机上小窗开着时，后面的页面不跟着滑 */
+const talk = document.querySelector('.talk'), held = on => document.documentElement.classList.toggle('held', on); let away = false;
+if (talk.showModal) {
+  document.querySelectorAll('a[href="index.html#talk"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); talk.showModal(); held(true) }));
+  talk.addEventListener('close', () => held(false));
+  talk.addEventListener('pointerdown', e => away = e.target === talk);
+  talk.addEventListener('click', e => { if (e.target.closest('.zx-x') || (away && e.target === talk)) talk.close() });
+}
+/* 复制：不支持新接口的浏览器，改用选中复制；小窗开着时，只能选中小窗里面的内容 */
+const copy = async t => {
+  try { await navigator.clipboard.writeText(t); return true } catch {}
+  const i = document.createElement('textarea'); i.value = t; i.style.cssText = 'position:fixed;opacity:0'; (talk.open ? talk : document.body).append(i); i.select();
+  let ok = false; try { ok = document.execCommand('copy') } catch {} i.remove(); return ok;
+};
+const tell = (b, text) => { const was = b.dataset.was || (b.dataset.was = b.textContent); b.textContent = text; clearTimeout(b.t); b.t = setTimeout(() => b.textContent = was, 4000) };
+/* 咨询内容写明从哪一页来，发到微信后填写；小窗里和页面结尾的按钮，复制的是同一段 */
+document.querySelectorAll('.talk .cp,.plan .cp').forEach(b => b.addEventListener('click', async () => tell(b, await copy(document.querySelector('.zx-say').textContent.replace(/\u00a0/g, ' ')) ? '已复制，发到微信后填写' : '未能复制，请在微信中说明以上内容')));
+document.querySelector('.zx-wx').addEventListener('click', async e => { const b = e.currentTarget; tell(b, await copy(document.querySelector('.wxid').textContent) ? '已复制' : '请长按微信号复制') });
 })();
 </script>
 </body>

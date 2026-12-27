@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>客户案例｜【公司名称】</title>
+<title>定制 CRM 案例：零售、场馆、企业服务、传媒｜【公司名称】</title>
 <meta name="description" content="定制 CRM 和企业数据中台的客户案例：传媒企业、连锁零售、体育场馆、企业服务。每套系统按企业自己的业务规则开发，原有数据可迁移。">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F2F4F7">
@@ -221,6 +221,31 @@ main{padding-top:var(--nav)}
 .run .a1{animation:show .25s var(--d0) both}.run .a2{animation:show .25s calc(var(--d0) + .22s) both}.run .a3{animation:show .25s calc(var(--d0) + .44s) both}.run .a4{animation:show .25s calc(var(--d0) + .66s) both}
 .run .g1,.run .g2,.run .g3{transform-origin:left;animation:grow .4s var(--d0) cubic-bezier(.3,0,.2,1) both}
 .run .g2{animation-delay:calc(var(--d0) + .15s)}.run .g3{animation-delay:calc(var(--d0) + .3s)}
+
+/* ---------- 微信咨询：在当前页打开的小窗，各分页相同 ---------- */
+.talk{width:min(calc(100vw - 32px),860px);max-width:none;max-height:calc(100vh - 32px);max-height:calc(100svh - 32px);padding:0;border:4px solid #111318;border-radius:22px;background:#fff;color:#111318;font-size:17px;overflow:auto;overscroll-behavior:contain}
+.talk:not([open]){display:none}
+.talk::backdrop{background:rgba(17,19,24,.62)}
+@media (hover:none){.held{overflow:hidden}}
+.zx{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:18px 18px 20px}
+.zx-t{display:flex;align-items:center;justify-content:space-between}
+.talk h2{font-size:24px;letter-spacing:-.01em}
+.zx-x{display:grid;place-items:center;width:44px;height:44px;margin:-6px -8px -6px 0;padding:0;border:0;border-radius:10px;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.zx-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.zx-id{display:grid;grid-template-columns:142px minmax(0,1fr);gap:0 16px;align-items:center}
+.zx-qr{display:grid;place-content:center;aspect-ratio:1;border:3px solid #111318;border-radius:12px;background:#FFD23D;font-weight:600;font-size:15px;overflow:hidden}
+.zx-qr img{display:block;width:100%}
+.zx dl{margin:0}
+.zx dt{font-size:14px;line-height:1.5;color:var(--fg2)}
+.zx dd{margin:0 0 4px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+.zx-wx{display:grid;place-items:center;width:100%;min-height:44px;margin-top:4px;padding:0 8px;border:2px solid #111318;border-radius:10px;background:#fff;color:#111318;font:inherit;font-size:16px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.zx-say{padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;line-height:1.6;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.talk .cp{margin:12px 0 0;background:#111318;color:#fff}
+.zx-n{display:grid;gap:8px;align-content:start;counter-reset:z}
+.zx-n li{position:relative;padding-left:34px;font-size:16px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.zx-n li::before{counter-increment:z;content:counter(z);position:absolute;left:0;top:0;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#111318;color:#fff;font-weight:600;font-size:14px;line-height:1}
+@media (max-width:359px){.zx-id{grid-template-columns:112px minmax(0,1fr);gap:0 12px}.zx-wx{font-size:15px}}
+@media (min-width:640px){.zx{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-template-areas:"t t" "i s" "n s";gap:18px 28px;padding:22px 26px 28px}.zx-t{grid-area:t}.zx-id{grid-area:i}.zx-s{grid-area:s}.zx-n{grid-area:n}}
 
 /* ---------- 结尾 ---------- */
 .end{padding:var(--sec) var(--m);background:#FFD23D}
@@ -487,11 +512,26 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
     <div class="go"><a class="btn" href="index.html#talk">微信咨询</a><a href="departments.html">系统功能</a><a href="pricing.html">报价说明</a></div></div>
     <div class="plan">
       <p>咨询时，请说明<wbr><span class="nb">所属行业、使用人数、</span><wbr><span class="nb">现有管理方式和主要问题。</span></p>
-      <button type="button" class="cp" data-t="你好，我想咨询定制 CRM。&#10;所属行业：&#10;使用人数：&#10;现有管理方式：&#10;主要问题：" aria-live="polite">复制咨询内容</button>
+      <button type="button" class="cp" aria-live="polite">复制咨询内容</button>
     </div>
   </section>
 </main>
 <footer><span>【公司名称】</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">【备案号待填】</a></footer>
+
+<!-- 微信咨询：在当前页打开；浏览器不支持小窗时，按钮仍然跳到首页末尾。改微信号、电话和二维码时，首页和各分页的这一段一起改。
+     二维码：把“二维码空位”换成 <img src="data:…" alt="微信二维码"> -->
+<dialog class="talk" aria-labelledby="zx">
+  <div class="zx">
+    <div class="zx-t"><h2 id="zx">微信咨询</h2><button type="button" class="zx-x" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="zx-id"><div class="zx-qr">二维码空位</div><div><dl><dt>微信</dt><dd class="wxid">【微信号待填】</dd><dt>电话</dt><dd>【电话待填】</dd></dl><button type="button" class="zx-wx" aria-live="polite">复制微信号</button></div></div>
+    <div class="zx-s"><p class="zx-say">你好，我看了“客户案例”，<wbr>想咨询定制&nbsp;CRM。
+所属行业：
+使用人数：
+现有管理方式：
+主要问题：</p><button type="button" class="cp" aria-live="polite">复制咨询内容</button></div>
+    <ol class="zx-n"><li>添加微信，<wbr>发送咨询内容。</li><li>初步沟通，<wbr>判断是否需要定制；<wbr>成品软件可以满足的，<wbr>直接说明。</li><li>适合定制的，<wbr>提供参考价格和梳理费。</li></ol>
+  </div>
+</dialog>
 
 <script>
 (() => {
@@ -539,13 +579,24 @@ $$('.deps .dep').forEach(dep => {
   $$('[data-r]', scr).forEach(b => bind(b, +b.dataset.r));
 });
 
-/* 结尾：点一下，复制要说明的几项，发到微信后填写 */
-const cp = document.querySelector('.cp');
-cp.addEventListener('click', async () => {
-  const t = cp.dataset.t; let ok = false;
-  try { await navigator.clipboard.writeText(t); ok = true } catch { const i = document.createElement('textarea'); i.value = t; i.style.cssText = 'position:fixed;opacity:0'; document.body.append(i); i.select(); try { ok = document.execCommand('copy') } catch {} i.remove() }
-  cp.textContent = ok ? '已复制，发到微信后填写' : '未能复制，请在微信中说明以上内容'; setTimeout(() => cp.textContent = '复制咨询内容', 4000);
-});
+/* 微信咨询：在当前页打开小窗。点关闭、点小窗外面都会收起；手机上小窗开着时，后面的页面不跟着滑 */
+const talk = document.querySelector('.talk'), held = on => document.documentElement.classList.toggle('held', on); let away = false;
+if (talk.showModal) {
+  document.querySelectorAll('a[href="index.html#talk"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); talk.showModal(); held(true) }));
+  talk.addEventListener('close', () => held(false));
+  talk.addEventListener('pointerdown', e => away = e.target === talk);
+  talk.addEventListener('click', e => { if (e.target.closest('.zx-x') || (away && e.target === talk)) talk.close() });
+}
+/* 复制：不支持新接口的浏览器，改用选中复制；小窗开着时，只能选中小窗里面的内容 */
+const copy = async t => {
+  try { await navigator.clipboard.writeText(t); return true } catch {}
+  const i = document.createElement('textarea'); i.value = t; i.style.cssText = 'position:fixed;opacity:0'; (talk.open ? talk : document.body).append(i); i.select();
+  let ok = false; try { ok = document.execCommand('copy') } catch {} i.remove(); return ok;
+};
+const tell = (b, text) => { const was = b.dataset.was || (b.dataset.was = b.textContent); b.textContent = text; clearTimeout(b.t); b.t = setTimeout(() => b.textContent = was, 4000) };
+/* 咨询内容写明从哪一页来，发到微信后填写；小窗里和页面结尾的按钮，复制的是同一段 */
+document.querySelectorAll('.talk .cp,.plan .cp').forEach(b => b.addEventListener('click', async () => tell(b, await copy(document.querySelector('.zx-say').textContent.replace(/\u00a0/g, ' ')) ? '已复制，发到微信后填写' : '未能复制，请在微信中说明以上内容')));
+document.querySelector('.zx-wx').addEventListener('click', async e => { const b = e.currentTarget; tell(b, await copy(document.querySelector('.wxid').textContent) ? '已复制' : '请长按微信号复制') });
 })();
 </script>
 </body>
