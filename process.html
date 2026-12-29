@@ -148,9 +148,8 @@ main{padding-top:var(--nav)}
 .fork{padding-top:.6em;text-align:center}
 .scr .fork>b{margin:0}
 .fork svg:not(.ic){display:block;width:100%;height:1.1em;fill:none;stroke:#111318;stroke-width:2}
-.fork p{display:grid;grid-template-columns:1fr 1fr;gap:.6em}
-.fork span{display:flex;justify-content:center;align-items:center;gap:.35em;height:2.4em;border:2px dashed #8D96A5;border-radius:8px;white-space:nowrap}
-.fork .yy{border:2px solid #111318;background:var(--k)}
+.fork p{display:grid;grid-template-columns:repeat(3,1fr);gap:.6em}
+.fork span{height:2.4em;border:2px solid #111318;border-radius:8px;background:#8CDCA4;line-height:calc(2.4em - 4px);white-space:nowrap}
 .sc3{display:grid;grid-template-columns:1fr 1.2fr 1.4fr;gap:.3em;text-align:center;white-space:nowrap}
 .sc3 span{height:2.2em;line-height:2.2em;border-radius:6px;background:#fff}
 .sc3 .on{background:#FFD23D;box-shadow:0 0 0 2px #111318}
@@ -482,19 +481,19 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
 
     <!-- 图里带 data-r 的是一块，数字对应左边第几条 -->
     <section class="dep band only-text" id="need">
-      <div class="hd"><span class="tag">沟通需求</span><h2>先判断<wbr>是否需要定制</h2></div>
+      <div class="hd"><span class="tag">沟通需求</span><h2>先了解业务，<br>再提供参考价格</h2></div>
       <div class="pic" aria-hidden="true"><div class="scr">
         <div class="top"><b>沟通需求</b><span>第一阶段</span></div>
         <div class="bd">
           <div class="cell two" data-r="1"><em class="n">1</em><p class="ln">所属行业<span class="v a1">制造、贸易、服务等</span></p><p class="ln">主要流程<span class="v a1">从接单到收款</span></p><p class="ln">管理方式<span class="v a2">Excel、纸质单据</span></p><p class="ln">现有问题<span class="v a2">数据分散，难以核对</span></p></div>
-          <div class="cell fork" data-r="2"><em class="n">2</em><b>是否适合定制</b><svg viewBox="0 0 100 10" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M50 0V5M24 10V5H76V10"/></svg><p><span class="yy a1">适合定制<svg class="ic"><use href="#i-ok"/></svg></span><span>无需定制</span></p></div>
+          <div class="cell fork" data-r="2"><em class="n">2</em><b>需要管理的业务</b><svg viewBox="0 0 100 10" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M50 0V10M16 10V5H84V10"/></svg><p><span class="a1">客户、订单</span><span class="a2">采购、库存</span><span class="a3">收款、付款</span></p></div>
           <div class="cell bx" data-r="3"><em class="n">3</em><b>参考价格</b><p class="sc3"><span>流程简单</span><span class="on a2">流程较多</span><span>流程复杂</span></p></div>
         </div>
       </div></div>
       <ol class="rows">
         <li><em class="n">1</em><b>了解</b><p>所属行业、主要流程、管理方式，以及待解决的问题。</p></li>
-        <li><em class="n">2</em><b>判断</b><p>成品软件可以满足的，直接说明，无需定制。</p></li>
-        <li><em class="n">3</em><b>报价</b><p>适合定制的，按流程复杂程度，提供参考价格和梳理费。</p></li>
+        <li><em class="n">2</em><b>范围</b><p>初步确定需要管理的业务，以及需要保留的软件。</p></li>
+        <li><em class="n">3</em><b>报价</b><p>按流程复杂程度，提供参考价格和梳理费。</p></li>
       </ol>
     </section>
 
@@ -692,7 +691,7 @@ footer a{text-decoration:none;padding:10px 0;margin:-10px 0}
 使用人数：
 现有管理方式：
 主要问题：</p><button type="button" class="cp" aria-live="polite">复制咨询内容</button></div>
-    <ol class="zx-n"><li>添加微信，<wbr>发送咨询内容。</li><li>初步沟通，<wbr>判断是否需要定制；<wbr>成品软件可以满足的，<wbr>直接说明。</li><li>适合定制的，<wbr>提供参考价格和梳理费。</li></ol>
+    <ol class="zx-n"><li>添加微信，<wbr>发送咨询内容。</li><li>初步沟通，<wbr>了解业务流程和主要问题。</li><li>提供参考价格和梳理费，<wbr>确认后开始梳理流程。</li></ol>
   </div>
 </dialog>
 
